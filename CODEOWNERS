@@ -1,2 +1,11 @@
-# All project members are code owners for all files
-* @all
+# Third year team
+/third_years/   @kazit @roscan @quja @ivascub
+
+# Second year team
+/second_years/  @hobbsco @mvarghes @arunn @riggir
+
+# Project admin
+/admin/         @arnedii @murphf20
+
+# Project owners of all files
+*   @admin @third_years
