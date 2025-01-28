@@ -1,0 +1,30 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and environment files
+logs/
+*.log
+.env
+.env.local
+# PyCharm project files
+.idea/
+
+# Workspace-specific settings
+*.iml
+*.ipr
+*.iws
+
+# Virtual environment (if created in the project directory)
+venv/
+env/
+
+# JetBrains-specific caches and logs
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/dictionaries/
+.idea/modules.xml
+.idea/inspectionProfiles/
+
+# Backend
+__pycache__
