@@ -26,5 +26,8 @@ env/
 .idea/modules.xml
 .idea/inspectionProfiles/
 
+# Vscode
+.vscode/
+
 # Backend
 __pycache__
