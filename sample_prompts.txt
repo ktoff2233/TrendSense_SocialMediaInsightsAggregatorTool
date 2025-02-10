@@ -1,0 +1,28 @@
+Categorisation:
+
+Given the following trending content, categorize it into one of these categories: News, Products, Internet Culture, Entertainment, Social Issues, Technology, Business, or Music.
+Return the most relevant category and a brief overview highlighting the key areas of focus.
+
+Content : "Kendrick Lamar and the whole Super Bowl stadium screaming “A Minor”"
+
+Sentiment analysis of a trend:
+
+Analyze the sentiment of the following social media content. Determine if the sentiment is Positive, Negative, or Neutral, and provide an in depth explanation.
+Content : "A lot of ppl think Kendrick was talking to drake, but he was really talking to trump the whole time U+1F602U+1F602..Samuel L.Jackson popping up out of nowhere solidified it U+1F602U+1F602U+1F602"
+
+Detecting emerging trends & virality potential:
+
+Based on the provided social media trend, assess its virality potential on a scale of 1 to 10 (1 = Low, 10 = High). Consider engagement metrics (likes, shares, comments), novelty, and relevance to ongoing cultural or industry discussions.
+Content: " Serena Williams crip walking to "Not like us" during the Superbowl Halftime Show"
+Metrics: Likes - {47000}, Comments - {1300}
+
+Trend Impact Analysis (Business & Marketing Perspective):
+
+Analyze how the following content, the people and items in the content could impact businesses, marketing strategies, or consumer behavior. Identify key opportunities or risks for brands.
+Content: "Drake calling his lawyers after the halftime show"
+
+Hashtag Analysis for Trend Categorization:
+
+"Classify the following hashtags based on their topic. Possible categories: News, Entertainment, Social Issues, Technology, Business, Lifestyle, Memes, Sports.
+If the hashtag is ambiguous, infer its meaning based on its common usage.
+Content: "#SuperBowlLIX #KendrickLamar #HalftimeShow #NotLikeUs #SZA #SerenaWilliams #SamuelLJackson"
