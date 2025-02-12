@@ -1,11 +1,13 @@
 import tweepy
 import json
+from dotenv import load_dotenv
+import os
 
-API_KEY = 'sc2vG2isOTxOImL3zLm0vtwx2'
-API_SECRET_KEY = 'gR2VOZkBC1b5OGsvQZ6HbeEOVpnOQwuuDh1Y0KUsulhOTWTmRP'
-ACCESS_TOKEN = '1889182284621684736-vn0yM1ACAE2azNP1B1SMZ9IQRCf4az'
-ACCESS_TOKEN_SECRET = 'HwfvwIkvO96GERiqsBuzxIGYLEhhTp6fHn1esTyxUcmdc'
-BEARER_TOKEN = 'AAAAAAAAAAAAAAAAAAAAAOU3zAEAAAAAukkJSH6tRMGnQkv81H928BZg5o8%3D3yNyhhKnhYAwpAzNGL3nP1nDUgWozfO9frQRP9tl09Qr7SUTR8'
+load_dotenv()
+API_KEY = os.environ.get("API_KEY")
+API_SECRET_KEY = os.environ.get("API_SECRET_KEY")
+ACCESS_TOKEN = os.environ.get("ACCESS_TOKEN")
+ACCESS_TOKEN_SECRET = os.environ.get("ACCESS_TOKEN_SECRET")
 
 # Authenticate to Twitter
 auth = tweepy.OAuth1UserHandler(API_KEY, API_SECRET_KEY, ACCESS_TOKEN, ACCESS_TOKEN_SECRET)
