@@ -14,11 +14,11 @@ content_4 = "Drake calling his lawyers after the halftime show"
 content_5 = "#SuperBowlLIX #KendrickLamar #HalftimeShow #NotLikeUs #SZA #SerenaWilliams #SamuelLJackson"
 
 # Assign system instructions to variables
-instruction_1 = "Categorize the following content into one of these categories: News, Products, Internet Culture, Entertainment, Social Issues, Technology, Business, or Music. Return the most relevant category and a brief overview highlighting the key areas of focus in 2 lines."
-instruction_2 = "Perform sentiment analysis on the provided trend content. Determine if the sentiment is Positive, Negative, or Neutral, and provide an in-depth explanation of why in 2 lines."
+instruction_1 = "Categorize the following content into one of these categories: News, Products, Internet Culture, Entertainment, Social Issues, Technology, Business, or Music. Return the most relevant category and a brief overview highlighting the key areas of focus."
+instruction_2 = "Perform sentiment analysis on the provided trend content. Determine if the sentiment is Positive, Negative, or Neutral, and provide an in-depth explanation of why."
 instruction_3 = "Assess the virality potential of the following trend. Rate it on a scale of 1 to 10 (1 = Low, 10 = High). Consider factors such as engagement metrics, novelty, and cultural relevance."
-instruction_4 = "Analyze the potential impact of the following content on businesses and marketing strategies. Identify key opportunities or risks for brands based on the people and items mentioned in 2 lines."
-instruction_5 = "Classify the following hashtags based on their topic into categories like News, Entertainment, Social Issues, Technology, Business, Lifestyle, Memes, or Sports. If the hashtag is ambiguous, infer its meaning based on common usage in 2 lines."
+instruction_4 = "Analyze the potential impact of the following content on businesses and marketing strategies. Identify key opportunities or risks for brands based on the people and items mentioned."
+instruction_5 = "Classify the following hashtags based on their topic into categories like News, Entertainment, Social Issues, Technology, Business, Lifestyle, Memes, or Sports. If the hashtag is ambiguous, infer its meaning based on common usage."
 
 # List of content pieces to analyze
 contents = [
