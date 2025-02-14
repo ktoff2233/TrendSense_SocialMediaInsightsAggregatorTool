@@ -1,5 +1,8 @@
 import os
 import time
+import pathlib
+import requests
+
 from datetime import date
 from google.genai import types
 
@@ -28,10 +31,10 @@ class AIModel:
     def __repr__(self):
         return f"AIModel(\n\tsystem_instructions={repr(self.system_instruction)}\n\tmodel_max_tokens={repr(self.model_max_tokens)}\n\ttemperature={self.temperature})"
 
-    def generate_content_analysis(self, prompt, log=False):
+    def generate_content_analysis(self, prompt, media=None, log=False):
         response = self.client.models.generate_content(
             model="gemini-2.0-flash",
-            contents=[prompt],
+            contents=[prompt, media],
             config=types.GenerateContentConfig(
                 system_instruction=self.system_instruction,
                 max_output_tokens = self.model_max_tokens,
@@ -68,4 +71,46 @@ model1 = AIModel(temperature=0.8, top_k=100 ,top_p=0.9)
 print(model1.generate_content_analysis(content_3))
 model2 = AIModel(system_instruction= instruction_1, temperature=0.4)
 print(model2.generate_content_analysis(content_2))
+'''
+
+'''
+# Using media
+
+## Model setup
+model = AIModel()
+
+## Images with URL
+imageURL = "https://t3.ftcdn.net/jpg/02/36/99/22/360_F_236992283_sNOxCVQeFLd5pdqaKGh8DRGMZy7P4XKm.jpg"
+image = types.Part.from_bytes(data=requests.get(imageURL).content, mime_type="image/jpeg")
+model.generate_content_analysis("What is the content of this image?", image, True)
+
+## Images with path
+image_path = "path/to/image.*"
+image = types.Part.from_bytes(data=pathlib.Path(image_path).read_bytes(), mime_type="image/*")
+model.generate_content_analysis("What is the content of this image?", image, True)
+# or
+file_ref = model.client.files.upload(file=image_path) # Up to 20GB for project, 2GB max single file, stored for 48h
+model.generate_content_analysis("What is the content of this image?", file_ref, True)
+# Remove image, probably not necessary since we have 20GB and they are delete in 48h
+model.client.files.delete(file_ref.name)
+
+## Videos
+# Upload video
+print("Uploading file...")
+video_path = "path/to/video.mp4"
+video_file = model.client.files.upload(file=video_path) # Up to 20GB for project, 2GB max single file, stored for 48h
+print(f"Completed upload: {video_file.uri}")
+
+# Wait for video to be available
+while video_file.state.name == "PROCESSING":
+    print('.', end='')
+    time.sleep(1)
+    video_file = model.client.files.get(name=video_file.name)
+    
+if video_file.state.name == "FAILED":
+    raise ValueError(video_file.state.name)
+
+model.generate_content_analysis("What is the content of the video?", video_file, True)
+# Remove video, probably not necessary since we have 20GB and they are delete in 48h
+model.client.files.delete(name=video_file.name)
 '''
