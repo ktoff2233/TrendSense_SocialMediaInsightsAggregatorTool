@@ -1,0 +1,17 @@
+stages:
+  - build
+
+# This job runs Maven in Docker to ensure that the React frontend builds correctly
+node_build:
+  stage: build
+  image: node:latest  # Use a Maven Docker image
+      
+  tags:
+    - maven  # Ensure this runner has the "Maven" tag
+  before_script:
+    - echo "Setting up Maven for React frontend build"
+    - cd webpage  # Navigate to your frontend folder, adjust if necessary
+    - npm install  # Install frontend dependencies
+  script:
+    - npm run build  # Build the React app to ensure it builds without errors
+  when: on_success
