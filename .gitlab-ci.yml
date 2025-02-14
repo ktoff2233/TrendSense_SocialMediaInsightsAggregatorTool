@@ -7,7 +7,7 @@ node_build:
   image: maven:3.8.1-openjdk-11  # Use a Maven Docker image
       
   tags:
-    - Maven  # Ensure this runner has the "Maven" tag
+    - maven  # Ensure this runner has the "Maven" tag
   before_script:
     - echo "Setting up Maven for React frontend build"
     - cd frontend  # Navigate to your frontend folder, adjust if necessary
