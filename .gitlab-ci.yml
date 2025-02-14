@@ -4,7 +4,7 @@ stages:
 # This job runs Maven in Docker to ensure that the React frontend builds correctly
 node_build:
   stage: build
-  image: maven:3.8.1-openjdk-11  # Use a Maven Docker image
+  image: node:latest  # Use a Maven Docker image
       
   tags:
     - maven  # Ensure this runner has the "Maven" tag
