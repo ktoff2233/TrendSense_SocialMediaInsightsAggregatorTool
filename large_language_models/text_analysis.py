@@ -1,4 +1,6 @@
 import os
+import time
+from datetime import date
 from google.genai import types
 
 from dotenv import load_dotenv
@@ -26,8 +28,8 @@ class AIModel:
     def __repr__(self):
         return f"AIModel(\n\tsystem_instructions={repr(self.system_instruction)}\n\tmodel_max_tokens={repr(self.model_max_tokens)}\n\ttemperature={self.temperature})"
 
-    def generate_content_analysis(self, prompt):
-        return self.client.models.generate_content(
+    def generate_content_analysis(self, prompt, log=False):
+        response = self.client.models.generate_content(
             model="gemini-2.0-flash",
             contents=[prompt],
             config=types.GenerateContentConfig(
@@ -37,6 +39,14 @@ class AIModel:
                 top_p = self.top_p,
                 top_k = self.top_k,
             )).text
+        
+        if log:
+            os.makedirs("output", exist_ok=True)
+            f = open(f"output/{time.strftime("%Y-%m-%d--%H-%M-%S")}.md", "w")
+            f.write(response)
+            f.close()
+        
+        return response
 
 '''
 Have to recheck the cached list after the 20th to see if gemini 2.0 has caching
