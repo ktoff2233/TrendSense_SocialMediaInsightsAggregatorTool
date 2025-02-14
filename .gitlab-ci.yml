@@ -10,8 +10,8 @@ node_build:
     - maven  # Ensure this runner has the "Maven" tag
   before_script:
     - echo "Setting up Maven for React frontend build"
-    - cd frontend  # Navigate to your frontend folder, adjust if necessary
+    - cd webpage  # Navigate to your frontend folder, adjust if necessary
     - npm install  # Install frontend dependencies
   script:
     - npm run build  # Build the React app to ensure it builds without errors
-  when: manual
+  when: on_success
