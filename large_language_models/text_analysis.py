@@ -29,19 +29,25 @@ class AIModel:
         self.client = genai.Client(api_key=GEMINI_API_KEY)
 
     def __repr__(self):
-        return f"AIModel(\n\tsystem_instructions={repr(self.system_instruction)}\n\tmodel_max_tokens={repr(self.model_max_tokens)}\n\ttemperature={self.temperature})"
+        return f"AIModel(\n\tsystem_instructions={repr(self.system_instruction)}\n\tmodel_max_tokens={repr(self.model_max_tokens)}\n\ttemperature={self.temperature}\n\ttop_p={self.top_p}\n\ttop_k={self.top_k})"
 
     def generate_content_analysis(self, prompt, media=None, log=False):
+        if not prompt or prompt == "":
+            raise ValueError("Please enter a valid prompt!")
+        contents = [prompt]
+        if media:
+            contents.append(media)
         response = self.client.models.generate_content(
             model="gemini-2.0-flash",
-            contents=[prompt, media],
+            contents=contents,
             config=types.GenerateContentConfig(
                 system_instruction=self.system_instruction,
                 max_output_tokens = self.model_max_tokens,
                 temperature = self.temperature,
                 top_p = self.top_p,
                 top_k = self.top_k,
-            )).text
+
+        )).text
         
         if log:
             os.makedirs("output", exist_ok=True)
@@ -68,9 +74,9 @@ content_3 = "Serena Williams crip walking to 'Not like us' during the Superbowl 
 content_4 = "Drake calling his lawyers after the halftime show"
 content_5 = "#SuperBowlLIX #KendrickLamar #HalftimeShow #NotLikeUs #SZA #SerenaWilliams #SamuelLJackson"
 model1 = AIModel(temperature=0.8, top_k=100 ,top_p=0.9)
-print(model1.generate_content_analysis(content_3))
-model2 = AIModel(system_instruction= instruction_1, temperature=0.4)
-print(model2.generate_content_analysis(content_2))
+print(model1.generate_content_analysis(""))
+#model2 = AIModel(system_instruction= instruction_1, temperature=0.4)
+#print(model2.generate_content_analysis(content_2))
 '''
 
 '''
