@@ -1,8 +1,8 @@
 import requests
 import json
 
-def get_trending_posts():
-    url = "https://twitter154.p.rapidapi.com/trends/?woeid=560743"
+def get_trending_posts(woeid):
+    url = "https://twitter154.p.rapidapi.com/trends/?woeid="+woeid
     headers = {
         "x-rapidapi-host": "twitter154.p.rapidapi.com",
         "x-rapidapi-key": "001d21b326msh71461b637c1460ap142af4jsn22781d7e9014"
@@ -16,7 +16,7 @@ def get_trending_posts():
 
 
 if __name__ == "__main__":
-    trending_posts = get_trending_posts()
+    trending_posts = get_trending_posts(1)
 
     if trending_posts:
         trends = trending_posts[0]['trends']
