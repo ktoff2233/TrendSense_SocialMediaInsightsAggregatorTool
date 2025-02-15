@@ -4,16 +4,23 @@ import requests
 import json
 
 
-def check_if_woeid_exists(woeid):
+def get_available_locations():
     response = requests.get(url + "trends/available", headers=headers)
     if response.status_code == 200:
         locations = response.json()
-        for loc in locations:
-            if loc["woeid"] == woeid:
-                return True
-        return False
+        with open('response/available_locations.json', 'w') as file:
+            json.dump(locations, file, indent=4)
+        print("Available locations saved to available_locations.json")
     else:
         print(f"{response.status_code}: {response.text}")
+
+
+def check_if_woeid_exists(woeid):
+    with open('response/available_locations.json', 'r') as file:
+        available_locations = json.load(file)
+        for loc in available_locations:
+            if loc['woeid'] == woeid:
+                return True
         return False
 
 def get_trending_posts(woeid):
@@ -27,6 +34,7 @@ def get_trending_posts(woeid):
     else:
         print(f"{response.status_code}: {response.text}")
         return None
+
 
 def handle_trending(woeid):
     trending_posts = get_trending_posts(woeid)
@@ -47,6 +55,7 @@ def handle_trending(woeid):
     else:
         print("Failed to retrieve trending posts")
 
+
 if __name__ == "__main__":
     load_dotenv()
     url = "https://twitter-v24.p.rapidapi.com/"
@@ -55,4 +64,5 @@ if __name__ == "__main__":
         "x-rapidapi-key": os.getenv("THEOLDBIRDV2_APIKEY")
     }
 
+    #get_available_locations()
     handle_trending(1)

@@ -6,223 +6,132 @@
                 "url": "http://twitter.com/search?q=Milei",
                 "promoted_content": null,
                 "query": "Milei",
-                "tweet_volume": 1307525
+                "tweet_volume": 1406146
             },
             {
                 "name": "Europe",
                 "url": "http://twitter.com/search?q=Europe",
                 "promoted_content": null,
                 "query": "Europe",
-                "tweet_volume": 944407
+                "tweet_volume": 972937
             },
             {
                 "name": "Presidente",
                 "url": "http://twitter.com/search?q=Presidente",
                 "promoted_content": null,
                 "query": "Presidente",
-                "tweet_volume": 803056
+                "tweet_volume": 846842
             },
             {
                 "name": "#Sanremo2025",
                 "url": "http://twitter.com/search?q=%23Sanremo2025",
                 "promoted_content": null,
                 "query": "%23Sanremo2025",
-                "tweet_volume": 457983
+                "tweet_volume": 379549
             },
             {
                 "name": "Zelensky",
                 "url": "http://twitter.com/search?q=Zelensky",
                 "promoted_content": null,
                 "query": "Zelensky",
-                "tweet_volume": 270701
-            },
-            {
-                "name": "Bellingham",
-                "url": "http://twitter.com/search?q=Bellingham",
-                "promoted_content": null,
-                "query": "Bellingham",
-                "tweet_volume": 169847
-            },
-            {
-                "name": "Be\u015fikta\u015f",
-                "url": "http://twitter.com/search?q=Be%C5%9Fikta%C5%9F",
-                "promoted_content": null,
-                "query": "Be%C5%9Fikta%C5%9F",
-                "tweet_volume": 120536
-            },
-            {
-                "name": "Osasuna",
-                "url": "http://twitter.com/search?q=Osasuna",
-                "promoted_content": null,
-                "query": "Osasuna",
-                "tweet_volume": 94435
+                "tweet_volume": 280982
             },
             {
                 "name": "Austria",
                 "url": "http://twitter.com/search?q=Austria",
                 "promoted_content": null,
                 "query": "Austria",
-                "tweet_volume": 73505
+                "tweet_volume": 94841
             },
             {
-                "name": "Negreira",
-                "url": "http://twitter.com/search?q=Negreira",
+                "name": "Giorgia",
+                "url": "http://twitter.com/search?q=Giorgia",
                 "promoted_content": null,
-                "query": "Negreira",
-                "tweet_volume": 53814
+                "query": "Giorgia",
+                "tweet_volume": 48185
             },
             {
-                "name": "Villach",
-                "url": "http://twitter.com/search?q=Villach",
+                "name": "#precure",
+                "url": "http://twitter.com/search?q=%23precure",
                 "promoted_content": null,
-                "query": "Villach",
-                "tweet_volume": 52753
+                "query": "%23precure",
+                "tweet_volume": 42083
             },
             {
-                "name": "Sheryl Crow",
-                "url": "http://twitter.com/search?q=%22Sheryl+Crow%22",
+                "name": "Hugo",
+                "url": "http://twitter.com/search?q=Hugo",
                 "promoted_content": null,
-                "query": "%22Sheryl+Crow%22",
-                "tweet_volume": 37006
+                "query": "Hugo",
+                "tweet_volume": 36532
             },
             {
                 "name": "Hulk",
                 "url": "http://twitter.com/search?q=Hulk",
                 "promoted_content": null,
                 "query": "Hulk",
-                "tweet_volume": 30919
-            },
-            {
-                "name": "Finland",
-                "url": "http://twitter.com/search?q=Finland",
-                "promoted_content": null,
-                "query": "Finland",
-                "tweet_volume": 30748
-            },
-            {
-                "name": "Olly",
-                "url": "http://twitter.com/search?q=Olly",
-                "promoted_content": null,
-                "query": "Olly",
-                "tweet_volume": 27802
-            },
-            {
-                "name": "\u015eenol",
-                "url": "http://twitter.com/search?q=%C5%9Eenol",
-                "promoted_content": null,
-                "query": "%C5%9Eenol",
-                "tweet_volume": 23927
+                "tweet_volume": 35891
             },
             {
                 "name": "Napoleon",
                 "url": "http://twitter.com/search?q=Napoleon",
                 "promoted_content": null,
                 "query": "Napoleon",
-                "tweet_volume": 23831
+                "tweet_volume": 34185
+            },
+            {
+                "name": "Olly",
+                "url": "http://twitter.com/search?q=Olly",
+                "promoted_content": null,
+                "query": "Olly",
+                "tweet_volume": 31282
             },
             {
                 "name": "\u0926\u093f\u0932\u094d\u0932\u0940 \u0930\u0947\u0932\u0935\u0947 \u0938\u094d\u091f\u0947\u0936\u0928",
                 "url": "http://twitter.com/search?q=%22%E0%A4%A6%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%80+%E0%A4%B0%E0%A5%87%E0%A4%B2%E0%A4%B5%E0%A5%87+%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A5%87%E0%A4%B6%E0%A4%A8%22",
                 "promoted_content": null,
                 "query": "%22%E0%A4%A6%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%80+%E0%A4%B0%E0%A5%87%E0%A4%B2%E0%A4%B5%E0%A5%87+%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A5%87%E0%A4%B6%E0%A4%A8%22",
-                "tweet_volume": 23600
+                "tweet_volume": 26877
             },
             {
-                "name": "Leverkusen",
-                "url": "http://twitter.com/search?q=Leverkusen",
+                "name": "#VengeanceDay",
+                "url": "http://twitter.com/search?q=%23VengeanceDay",
                 "promoted_content": null,
-                "query": "Leverkusen",
-                "tweet_volume": 18557
-            },
-            {
-                "name": "Beto",
-                "url": "http://twitter.com/search?q=Beto",
-                "promoted_content": null,
-                "query": "Beto",
-                "tweet_volume": 17351
-            },
-            {
-                "name": "Barrios",
-                "url": "http://twitter.com/search?q=Barrios",
-                "promoted_content": null,
-                "query": "Barrios",
-                "tweet_volume": 17113
-            },
-            {
-                "name": "\u0628\u0646\u0632\u064a\u0645\u0627",
-                "url": "http://twitter.com/search?q=%D8%A8%D9%86%D8%B2%D9%8A%D9%85%D8%A7",
-                "promoted_content": null,
-                "query": "%D8%A8%D9%86%D8%B2%D9%8A%D9%85%D8%A7",
-                "tweet_volume": 15268
-            },
-            {
-                "name": "Uyanda",
-                "url": "http://twitter.com/search?q=Uyanda",
-                "promoted_content": null,
-                "query": "Uyanda",
-                "tweet_volume": 15046
+                "query": "%23VengeanceDay",
+                "tweet_volume": 26350
             },
             {
                 "name": "Pinto da Costa",
                 "url": "http://twitter.com/search?q=%22Pinto+da+Costa%22",
                 "promoted_content": null,
                 "query": "%22Pinto+da+Costa%22",
-                "tweet_volume": 14077
+                "tweet_volume": 23512
             },
             {
-                "name": "Monsalve",
-                "url": "http://twitter.com/search?q=Monsalve",
+                "name": "Lucio Corsi",
+                "url": "http://twitter.com/search?q=%22Lucio+Corsi%22",
                 "promoted_content": null,
-                "query": "Monsalve",
-                "tweet_volume": 13816
+                "query": "%22Lucio+Corsi%22",
+                "tweet_volume": 21702
             },
             {
                 "name": "Auburn",
                 "url": "http://twitter.com/search?q=Auburn",
                 "promoted_content": null,
                 "query": "Auburn",
-                "tweet_volume": 13564
-            },
-            {
-                "name": "Leao",
-                "url": "http://twitter.com/search?q=Leao",
-                "promoted_content": null,
-                "query": "Leao",
-                "tweet_volume": 12382
+                "tweet_volume": 17860
             },
             {
                 "name": "\u5e74\u4e0b\u592b\u306e\u672a\u6765\u306e\u305f\u3081",
                 "url": "http://twitter.com/search?q=%E5%B9%B4%E4%B8%8B%E5%A4%AB%E3%81%AE%E6%9C%AA%E6%9D%A5%E3%81%AE%E3%81%9F%E3%82%81",
                 "promoted_content": null,
                 "query": "%E5%B9%B4%E4%B8%8B%E5%A4%AB%E3%81%AE%E6%9C%AA%E6%9D%A5%E3%81%AE%E3%81%9F%E3%82%81",
-                "tweet_volume": 11196
+                "tweet_volume": 15884
             },
             {
-                "name": "#\u0628\u0627\u062b_\u062a\u0637\u0628\u064a\u0642\u0646\u0627_\u0633\u0639\u0648\u062f\u064a_\u0628\u062f\u0644_\u0627\u0644\u062a\u0648\u064a\u062a\u0631",
-                "url": "http://twitter.com/search?q=%23%D8%A8%D8%A7%D8%AB_%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D9%86%D8%A7_%D8%B3%D8%B9%D9%88%D8%AF%D9%8A_%D8%A8%D8%AF%D9%84_%D8%A7%D9%84%D8%AA%D9%88%D9%8A%D8%AA%D8%B1",
+                "name": "Pedro Raul",
+                "url": "http://twitter.com/search?q=%22Pedro+Raul%22",
                 "promoted_content": null,
-                "query": "%23%D8%A8%D8%A7%D8%AB_%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D9%86%D8%A7_%D8%B3%D8%B9%D9%88%D8%AF%D9%8A_%D8%A8%D8%AF%D9%84_%D8%A7%D9%84%D8%AA%D9%88%D9%8A%D8%AA%D8%B1",
-                "tweet_volume": null
-            },
-            {
-                "name": "#\u0627\u0644\u0646\u0641\u0633\u064a\u0647_\u0645\u062d\u062a\u0627\u062c\u0647_\u0634\u0647\u0648\u062f_\u0648\u062a\u0648\u0642\u064a\u0639\ud80c\udf4a",
-                "url": "http://twitter.com/search?q=%23%D8%A7%D9%84%D9%86%D9%81%D8%B3%D9%8A%D9%87_%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%D9%87_%D8%B4%D9%87%D9%88%D8%AF_%D9%88%D8%AA%D9%88%D9%82%D9%8A%D8%B9%F0%93%8D%8A",
-                "promoted_content": null,
-                "query": "%23%D8%A7%D9%84%D9%86%D9%81%D8%B3%D9%8A%D9%87_%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%D9%87_%D8%B4%D9%87%D9%88%D8%AF_%D9%88%D8%AA%D9%88%D9%82%D9%8A%D8%B9%F0%93%8D%8A",
-                "tweet_volume": null
-            },
-            {
-                "name": "#\u0627\u0644\u0627\u0633\u062a\u063a\u0641\u0627\u0631_\u0645\u0641\u062a\u0627\u062d_\u0627\u0644\u062a\u0648\u0641\u064a\u0642",
-                "url": "http://twitter.com/search?q=%23%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%BA%D9%81%D8%A7%D8%B1_%D9%85%D9%81%D8%AA%D8%A7%D8%AD_%D8%A7%D9%84%D8%AA%D9%88%D9%81%D9%8A%D9%82",
-                "promoted_content": null,
-                "query": "%23%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%BA%D9%81%D8%A7%D8%B1_%D9%85%D9%81%D8%AA%D8%A7%D8%AD_%D8%A7%D9%84%D8%AA%D9%88%D9%81%D9%8A%D9%82",
-                "tweet_volume": null
-            },
-            {
-                "name": "#\u0634\u0639\u0648\u0631\u064a_\u0627\u0644\u064a\u0648\u0645",
-                "url": "http://twitter.com/search?q=%23%D8%B4%D8%B9%D9%88%D8%B1%D9%8A_%D8%A7%D9%84%D9%8A%D9%88%D9%85",
-                "promoted_content": null,
-                "query": "%23%D8%B4%D8%B9%D9%88%D8%B1%D9%8A_%D8%A7%D9%84%D9%8A%D9%88%D9%85",
+                "query": "%22Pedro+Raul%22",
                 "tweet_volume": null
             },
             {
@@ -233,87 +142,38 @@
                 "tweet_volume": null
             },
             {
-                "name": "$CHOCK",
-                "url": "http://twitter.com/search?q=%24CHOCK",
+                "name": "#\u0628\u0627\u062b_\u062a\u0637\u0628\u064a\u0642\u0646\u0627_\u0633\u0639\u0648\u062f\u064a_\u0628\u062f\u0644_\u0627\u0644\u062a\u0648\u064a\u062a\u0631",
+                "url": "http://twitter.com/search?q=%23%D8%A8%D8%A7%D8%AB_%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D9%86%D8%A7_%D8%B3%D8%B9%D9%88%D8%AF%D9%8A_%D8%A8%D8%AF%D9%84_%D8%A7%D9%84%D8%AA%D9%88%D9%8A%D8%AA%D8%B1",
                 "promoted_content": null,
-                "query": "%24CHOCK",
+                "query": "%23%D8%A8%D8%A7%D8%AB_%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D9%86%D8%A7_%D8%B3%D8%B9%D9%88%D8%AF%D9%8A_%D8%A8%D8%AF%D9%84_%D8%A7%D9%84%D8%AA%D9%88%D9%8A%D8%AA%D8%B1",
                 "tweet_volume": null
             },
             {
-                "name": "Alberto Angela",
-                "url": "http://twitter.com/search?q=%22Alberto+Angela%22",
+                "name": "#UFCVegas102",
+                "url": "http://twitter.com/search?q=%23UFCVegas102",
                 "promoted_content": null,
-                "query": "%22Alberto+Angela%22",
+                "query": "%23UFCVegas102",
                 "tweet_volume": null
             },
             {
-                "name": "Venditti",
-                "url": "http://twitter.com/search?q=Venditti",
+                "name": "Bama",
+                "url": "http://twitter.com/search?q=Bama",
                 "promoted_content": null,
-                "query": "Venditti",
+                "query": "Bama",
                 "tweet_volume": null
             },
             {
-                "name": "Musah",
-                "url": "http://twitter.com/search?q=Musah",
+                "name": "Stephanie Vaquer",
+                "url": "http://twitter.com/search?q=%22Stephanie+Vaquer%22",
                 "promoted_content": null,
-                "query": "Musah",
+                "query": "%22Stephanie+Vaquer%22",
                 "tweet_volume": null
             },
             {
-                "name": "Dynquedo",
-                "url": "http://twitter.com/search?q=Dynquedo",
+                "name": "Coronado",
+                "url": "http://twitter.com/search?q=Coronado",
                 "promoted_content": null,
-                "query": "Dynquedo",
-                "tweet_volume": null
-            },
-            {
-                "name": "Juventude",
-                "url": "http://twitter.com/search?q=Juventude",
-                "promoted_content": null,
-                "query": "Juventude",
-                "tweet_volume": null
-            },
-            {
-                "name": "Pepa",
-                "url": "http://twitter.com/search?q=Pepa",
-                "promoted_content": null,
-                "query": "Pepa",
-                "tweet_volume": null
-            },
-            {
-                "name": "Jo\u00e3o Fonseca",
-                "url": "http://twitter.com/search?q=%22Jo%C3%A3o+Fonseca%22",
-                "promoted_content": null,
-                "query": "%22Jo%C3%A3o+Fonseca%22",
-                "tweet_volume": null
-            },
-            {
-                "name": "Purdue",
-                "url": "http://twitter.com/search?q=Purdue",
-                "promoted_content": null,
-                "query": "Purdue",
-                "tweet_volume": null
-            },
-            {
-                "name": "Moyes",
-                "url": "http://twitter.com/search?q=Moyes",
-                "promoted_content": null,
-                "query": "Moyes",
-                "tweet_volume": null
-            },
-            {
-                "name": "Valter Walker",
-                "url": "http://twitter.com/search?q=%22Valter+Walker%22",
-                "promoted_content": null,
-                "query": "%22Valter+Walker%22",
-                "tweet_volume": null
-            },
-            {
-                "name": "\u0639\u0645\u0631\u0648",
-                "url": "http://twitter.com/search?q=%D8%B9%D9%85%D8%B1%D9%88",
-                "promoted_content": null,
-                "query": "%D8%B9%D9%85%D8%B1%D9%88",
+                "query": "Coronado",
                 "tweet_volume": null
             },
             {
@@ -324,17 +184,10 @@
                 "tweet_volume": null
             },
             {
-                "name": "Ant\u00f4nio Carlos",
-                "url": "http://twitter.com/search?q=%22Ant%C3%B4nio+Carlos%22",
+                "name": "UConn",
+                "url": "http://twitter.com/search?q=UConn",
                 "promoted_content": null,
-                "query": "%22Ant%C3%B4nio+Carlos%22",
-                "tweet_volume": null
-            },
-            {
-                "name": "San Siro",
-                "url": "http://twitter.com/search?q=%22San+Siro%22",
-                "promoted_content": null,
-                "query": "%22San+Siro%22",
+                "query": "UConn",
                 "tweet_volume": null
             },
             {
@@ -345,14 +198,161 @@
                 "tweet_volume": null
             },
             {
-                "name": "Polilla",
-                "url": "http://twitter.com/search?q=Polilla",
+                "name": "Donelli",
+                "url": "http://twitter.com/search?q=Donelli",
                 "promoted_content": null,
-                "query": "Polilla",
+                "query": "Donelli",
+                "tweet_volume": null
+            },
+            {
+                "name": "Catterall",
+                "url": "http://twitter.com/search?q=Catterall",
+                "promoted_content": null,
+                "query": "Catterall",
+                "tweet_volume": null
+            },
+            {
+                "name": "Seton Hall",
+                "url": "http://twitter.com/search?q=%22Seton+Hall%22",
+                "promoted_content": null,
+                "query": "%22Seton+Hall%22",
+                "tweet_volume": null
+            },
+            {
+                "name": "Fraxiom",
+                "url": "http://twitter.com/search?q=Fraxiom",
+                "promoted_content": null,
+                "query": "Fraxiom",
+                "tweet_volume": null
+            },
+            {
+                "name": "Mark Sears",
+                "url": "http://twitter.com/search?q=%22Mark+Sears%22",
+                "promoted_content": null,
+                "query": "%22Mark+Sears%22",
+                "tweet_volume": null
+            },
+            {
+                "name": "Venditti",
+                "url": "http://twitter.com/search?q=Venditti",
+                "promoted_content": null,
+                "query": "Venditti",
+                "tweet_volume": null
+            },
+            {
+                "name": "Arouca",
+                "url": "http://twitter.com/search?q=Arouca",
+                "promoted_content": null,
+                "query": "Arouca",
+                "tweet_volume": null
+            },
+            {
+                "name": "Broome",
+                "url": "http://twitter.com/search?q=Broome",
+                "promoted_content": null,
+                "query": "Broome",
+                "tweet_volume": null
+            },
+            {
+                "name": "Pat Adams",
+                "url": "http://twitter.com/search?q=%22Pat+Adams%22",
+                "promoted_content": null,
+                "query": "%22Pat+Adams%22",
+                "tweet_volume": null
+            },
+            {
+                "name": "Peirano",
+                "url": "http://twitter.com/search?q=Peirano",
+                "promoted_content": null,
+                "query": "Peirano",
+                "tweet_volume": null
+            },
+            {
+                "name": "Kris Wright",
+                "url": "http://twitter.com/search?q=%22Kris+Wright%22",
+                "promoted_content": null,
+                "query": "%22Kris+Wright%22",
+                "tweet_volume": null
+            },
+            {
+                "name": "\u3082\u308a\u3061\u3083\u3093",
+                "url": "http://twitter.com/search?q=%E3%82%82%E3%82%8A%E3%81%A1%E3%82%83%E3%82%93",
+                "promoted_content": null,
+                "query": "%E3%82%82%E3%82%8A%E3%81%A1%E3%82%83%E3%82%93",
+                "tweet_volume": null
+            },
+            {
+                "name": "Austin Hill",
+                "url": "http://twitter.com/search?q=%22Austin+Hill%22",
+                "promoted_content": null,
+                "query": "%22Austin+Hill%22",
+                "tweet_volume": null
+            },
+            {
+                "name": "Succar",
+                "url": "http://twitter.com/search?q=Succar",
+                "promoted_content": null,
+                "query": "Succar",
+                "tweet_volume": null
+            },
+            {
+                "name": "War Damn Eagle",
+                "url": "http://twitter.com/search?q=%22War+Damn+Eagle%22",
+                "promoted_content": null,
+                "query": "%22War+Damn+Eagle%22",
+                "tweet_volume": null
+            },
+            {
+                "name": "Remedi",
+                "url": "http://twitter.com/search?q=Remedi",
+                "promoted_content": null,
+                "query": "Remedi",
+                "tweet_volume": null
+            },
+            {
+                "name": "\u0641\u0644\u0627\u062a\u0647",
+                "url": "http://twitter.com/search?q=%D9%81%D9%84%D8%A7%D8%AA%D9%87",
+                "promoted_content": null,
+                "query": "%D9%81%D9%84%D8%A7%D8%AA%D9%87",
+                "tweet_volume": null
+            },
+            {
+                "name": "Angela Hill",
+                "url": "http://twitter.com/search?q=%22Angela+Hill%22",
+                "promoted_content": null,
+                "query": "%22Angela+Hill%22",
+                "tweet_volume": null
+            },
+            {
+                "name": "$CHOCK",
+                "url": "http://twitter.com/search?q=%24CHOCK",
+                "promoted_content": null,
+                "query": "%24CHOCK",
+                "tweet_volume": null
+            },
+            {
+                "name": "Pepa",
+                "url": "http://twitter.com/search?q=Pepa",
+                "promoted_content": null,
+                "query": "Pepa",
+                "tweet_volume": null
+            },
+            {
+                "name": "Terans",
+                "url": "http://twitter.com/search?q=Terans",
+                "promoted_content": null,
+                "query": "Terans",
+                "tweet_volume": null
+            },
+            {
+                "name": "Fallon Henley",
+                "url": "http://twitter.com/search?q=%22Fallon+Henley%22",
+                "promoted_content": null,
+                "query": "%22Fallon+Henley%22",
                 "tweet_volume": null
             }
         ],
-        "as_of": "2025-02-15T22:01:57Z",
+        "as_of": "2025-02-15T23:54:33Z",
         "created_at": "2025-02-14T10:43:41Z",
         "locations": [
             {
