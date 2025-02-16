@@ -1,0 +1,1483 @@
+[
+    {
+        "entryId": "tweet-1890887165069926468",
+        "sortIndex": "1890935585539882998",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890887165069926468",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoyMDI0MTYzNjI=",
+                                    "rest_id": "202416362",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": true,
+                                    "profile_image_shape": "Square",
+                                    "legacy": {
+                                        "can_dm": false,
+                                        "can_media_tag": true,
+                                        "created_at": "Thu Oct 14 00:27:19 +0000 2010",
+                                        "default_profile": false,
+                                        "default_profile_image": false,
+                                        "description": "The official NCAA March Madness destination for all things Division I NCAA Men's Basketball. #MarchMadness",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            },
+                                            "url": {
+                                                "urls": [
+                                                    {
+                                                        "display_url": "linktr.ee/marchmadnessmbb",
+                                                        "expanded_url": "https://linktr.ee/marchmadnessmbb",
+                                                        "url": "https://t.co/JfTs05s3fU",
+                                                        "indices": [
+                                                            0,
+                                                            23
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 2386,
+                                        "followers_count": 1722175,
+                                        "friends_count": 946,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 4517,
+                                        "location": "",
+                                        "media_count": 30621,
+                                        "name": "NCAA March Madness",
+                                        "normal_followers_count": 1722175,
+                                        "pinned_tweet_ids_str": [
+                                            "1777539470935605660"
+                                        ],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/202416362/1710731554",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1636206525201956868/WTCwhTUN_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "MarchMadnessMBB",
+                                        "statuses_count": 41864,
+                                        "translator_type": "none",
+                                        "url": "https://t.co/JfTs05s3fU",
+                                        "verified": false,
+                                        "verified_type": "Business",
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890887165069926468"
+                            ],
+                            "editable_until_msecs": "1739661205000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "191724",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+                        "legacy": {
+                            "bookmark_count": 62,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 22:13:25 +0000 2025",
+                            "conversation_id_str": "1890887165069926468",
+                            "display_text_range": [
+                                0,
+                                73
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/JPlyWNG0Up",
+                                        "expanded_url": "https://x.com/CBBonFOX/status/1890886984287084625/video/1",
+                                        "id_str": "1890886931870801920",
+                                        "indices": [
+                                            50,
+                                            73
+                                        ],
+                                        "media_key": "13_1890886931870801920",
+                                        "media_url_https": "https://pbs.twimg.com/media/Gj3HsI5WQAAFqMZ.jpg",
+                                        "source_status_id_str": "1890886984287084625",
+                                        "source_user_id_str": "2181233851",
+                                        "type": "video",
+                                        "url": "https://t.co/JPlyWNG0Up",
+                                        "additional_media_info": {
+                                            "embeddable": true,
+                                            "monetizable": false,
+                                            "source_user": {
+                                                "user_results": {
+                                                    "result": {
+                                                        "__typename": "User",
+                                                        "id": "VXNlcjoyMTgxMjMzODUx",
+                                                        "rest_id": "2181233851",
+                                                        "affiliates_highlighted_label": {
+                                                            "label": {
+                                                                "url": {
+                                                                    "url": "https://twitter.com/FOXSports",
+                                                                    "urlType": "DeepLink"
+                                                                },
+                                                                "badge": {
+                                                                    "url": "https://pbs.twimg.com/profile_images/1889000199693250560/qbKnois__bigger.jpg"
+                                                                },
+                                                                "description": "FOX Sports",
+                                                                "userLabelType": "BusinessLabel",
+                                                                "userLabelDisplayType": "Badge"
+                                                            }
+                                                        },
+                                                        "has_graduated_access": true,
+                                                        "is_blue_verified": true,
+                                                        "profile_image_shape": "Square",
+                                                        "legacy": {
+                                                            "can_dm": false,
+                                                            "can_media_tag": true,
+                                                            "created_at": "Fri Nov 08 01:39:36 +0000 2013",
+                                                            "default_profile": false,
+                                                            "default_profile_image": false,
+                                                            "description": "Official home of college basketball on FOX \ud83c\udfc0",
+                                                            "entities": {
+                                                                "description": {
+                                                                    "urls": []
+                                                                },
+                                                                "url": {
+                                                                    "urls": [
+                                                                        {
+                                                                            "display_url": "foxsports.com",
+                                                                            "expanded_url": "http://www.foxsports.com",
+                                                                            "url": "https://t.co/l6JLq7wdHt",
+                                                                            "indices": [
+                                                                                0,
+                                                                                23
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            },
+                                                            "fast_followers_count": 0,
+                                                            "favourites_count": 6616,
+                                                            "followers_count": 661405,
+                                                            "friends_count": 2055,
+                                                            "has_custom_timelines": true,
+                                                            "is_translator": false,
+                                                            "listed_count": 1496,
+                                                            "location": "",
+                                                            "media_count": 40230,
+                                                            "name": "FOX College Hoops",
+                                                            "normal_followers_count": 661405,
+                                                            "pinned_tweet_ids_str": [
+                                                                "1890886984287084625"
+                                                            ],
+                                                            "possibly_sensitive": false,
+                                                            "profile_banner_url": "https://pbs.twimg.com/profile_banners/2181233851/1734231329",
+                                                            "profile_image_url_https": "https://pbs.twimg.com/profile_images/1607868240276951041/nnhhSnVY_normal.jpg",
+                                                            "profile_interstitial_type": "",
+                                                            "screen_name": "CBBonFOX",
+                                                            "statuses_count": 51459,
+                                                            "translator_type": "none",
+                                                            "url": "https://t.co/l6JLq7wdHt",
+                                                            "verified": false,
+                                                            "verified_type": "Business",
+                                                            "want_retweets": false,
+                                                            "withheld_in_countries": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1080,
+                                                "w": 1920,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 675,
+                                                "w": 1200,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 383,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1080,
+                                            "width": 1920,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                16,
+                                                9
+                                            ],
+                                            "duration_millis": 38314,
+                                            "variants": [
+                                                {
+                                                    "content_type": "application/x-mpegURL",
+                                                    "url": "https://video.twimg.com/amplify_video/1890886931870801920/pl/QwKzKh6AUtza7RO-.m3u8?tag=16&v=02f"
+                                                },
+                                                {
+                                                    "bitrate": 288000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890886931870801920/vid/avc1/480x270/BozezJeHRpg389og.mp4?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 832000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890886931870801920/vid/avc1/640x360/jNc7VZrXrb9nSFBw.mp4?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 2176000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890886931870801920/vid/avc1/1280x720/hEVGEl_UWhkwEhZ-.mp4?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 10368000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890886931870801920/vid/avc1/1920x1080/EsqjIGvKH3SvUcF0.mp4?tag=16"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [
+                                    {
+                                        "id_str": "2181233851",
+                                        "name": "FOX College Hoops",
+                                        "screen_name": "CBBonFOX",
+                                        "indices": [
+                                            37,
+                                            46
+                                        ]
+                                    }
+                                ],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/JPlyWNG0Up",
+                                        "expanded_url": "https://x.com/CBBonFOX/status/1890886984287084625/video/1",
+                                        "id_str": "1890886931870801920",
+                                        "indices": [
+                                            50,
+                                            73
+                                        ],
+                                        "media_key": "13_1890886931870801920",
+                                        "media_url_https": "https://pbs.twimg.com/media/Gj3HsI5WQAAFqMZ.jpg",
+                                        "source_status_id_str": "1890886984287084625",
+                                        "source_user_id_str": "2181233851",
+                                        "type": "video",
+                                        "url": "https://t.co/JPlyWNG0Up",
+                                        "additional_media_info": {
+                                            "embeddable": true,
+                                            "monetizable": false,
+                                            "source_user": {
+                                                "user_results": {
+                                                    "result": {
+                                                        "__typename": "User",
+                                                        "id": "VXNlcjoyMTgxMjMzODUx",
+                                                        "rest_id": "2181233851",
+                                                        "affiliates_highlighted_label": {
+                                                            "label": {
+                                                                "url": {
+                                                                    "url": "https://twitter.com/FOXSports",
+                                                                    "urlType": "DeepLink"
+                                                                },
+                                                                "badge": {
+                                                                    "url": "https://pbs.twimg.com/profile_images/1889000199693250560/qbKnois__bigger.jpg"
+                                                                },
+                                                                "description": "FOX Sports",
+                                                                "userLabelType": "BusinessLabel",
+                                                                "userLabelDisplayType": "Badge"
+                                                            }
+                                                        },
+                                                        "has_graduated_access": true,
+                                                        "is_blue_verified": true,
+                                                        "profile_image_shape": "Square",
+                                                        "legacy": {
+                                                            "can_dm": false,
+                                                            "can_media_tag": true,
+                                                            "created_at": "Fri Nov 08 01:39:36 +0000 2013",
+                                                            "default_profile": false,
+                                                            "default_profile_image": false,
+                                                            "description": "Official home of college basketball on FOX \ud83c\udfc0",
+                                                            "entities": {
+                                                                "description": {
+                                                                    "urls": []
+                                                                },
+                                                                "url": {
+                                                                    "urls": [
+                                                                        {
+                                                                            "display_url": "foxsports.com",
+                                                                            "expanded_url": "http://www.foxsports.com",
+                                                                            "url": "https://t.co/l6JLq7wdHt",
+                                                                            "indices": [
+                                                                                0,
+                                                                                23
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            },
+                                                            "fast_followers_count": 0,
+                                                            "favourites_count": 6616,
+                                                            "followers_count": 661405,
+                                                            "friends_count": 2055,
+                                                            "has_custom_timelines": true,
+                                                            "is_translator": false,
+                                                            "listed_count": 1496,
+                                                            "location": "",
+                                                            "media_count": 40230,
+                                                            "name": "FOX College Hoops",
+                                                            "normal_followers_count": 661405,
+                                                            "pinned_tweet_ids_str": [
+                                                                "1890886984287084625"
+                                                            ],
+                                                            "possibly_sensitive": false,
+                                                            "profile_banner_url": "https://pbs.twimg.com/profile_banners/2181233851/1734231329",
+                                                            "profile_image_url_https": "https://pbs.twimg.com/profile_images/1607868240276951041/nnhhSnVY_normal.jpg",
+                                                            "profile_interstitial_type": "",
+                                                            "screen_name": "CBBonFOX",
+                                                            "statuses_count": 51459,
+                                                            "translator_type": "none",
+                                                            "url": "https://t.co/l6JLq7wdHt",
+                                                            "verified": false,
+                                                            "verified_type": "Business",
+                                                            "want_retweets": false,
+                                                            "withheld_in_countries": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1080,
+                                                "w": 1920,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 675,
+                                                "w": 1200,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 383,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1080,
+                                            "width": 1920,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                16,
+                                                9
+                                            ],
+                                            "duration_millis": 38314,
+                                            "variants": [
+                                                {
+                                                    "content_type": "application/x-mpegURL",
+                                                    "url": "https://video.twimg.com/amplify_video/1890886931870801920/pl/QwKzKh6AUtza7RO-.m3u8?tag=16&v=02f"
+                                                },
+                                                {
+                                                    "bitrate": 288000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890886931870801920/vid/avc1/480x270/BozezJeHRpg389og.mp4?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 832000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890886931870801920/vid/avc1/640x360/jNc7VZrXrb9nSFBw.mp4?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 2176000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890886931870801920/vid/avc1/1280x720/hEVGEl_UWhkwEhZ-.mp4?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 10368000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890886931870801920/vid/avc1/1920x1080/EsqjIGvKH3SvUcF0.mp4?tag=16"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 2255,
+                            "favorited": false,
+                            "full_text": "SETON HALL STUNS UCONN IN OT \ud83d\ude31\n\n(via @CBBonFOX) \n https://t.co/JPlyWNG0Up",
+                            "is_quote_status": false,
+                            "lang": "de",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 70,
+                            "reply_count": 103,
+                            "retweet_count": 164,
+                            "retweeted": false,
+                            "user_id_str": "202416362",
+                            "id_str": "1890887165069926468"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 17,
+                            "endIndex": 22
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgAC4CHH1+YByScLAAMAAAAFVUNvbm4KAAU1igbs+XvSjggABgAAAAEKAAc3mTH0og1ZNgAAAAAA"
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890891685468463280",
+        "sortIndex": "1890935585539882988",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890891685468463280",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoyMjYzNzk3NA==",
+                                    "rest_id": "22637974",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": true,
+                                    "profile_image_shape": "Square",
+                                    "legacy": {
+                                        "can_dm": false,
+                                        "can_media_tag": true,
+                                        "created_at": "Tue Mar 03 16:01:13 +0000 2009",
+                                        "default_profile": false,
+                                        "default_profile_image": false,
+                                        "description": "Viva La Stool",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            },
+                                            "url": {
+                                                "urls": [
+                                                    {
+                                                        "display_url": "Barstoolsports.com",
+                                                        "expanded_url": "http://Barstoolsports.com",
+                                                        "url": "https://t.co/jbn01glCsp",
+                                                        "indices": [
+                                                            0,
+                                                            23
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 5708,
+                                        "followers_count": 6285288,
+                                        "friends_count": 709,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 8710,
+                                        "location": "America",
+                                        "media_count": 143887,
+                                        "name": "Barstool Sports",
+                                        "normal_followers_count": 6285288,
+                                        "pinned_tweet_ids_str": [],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/22637974/1723410578",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1222128514624892935/zC0ABl3m_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "barstoolsports",
+                                        "statuses_count": 167176,
+                                        "translator_type": "none",
+                                        "url": "https://t.co/jbn01glCsp",
+                                        "verified": false,
+                                        "verified_type": "Business",
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    },
+                                    "professional": {
+                                        "rest_id": "1463152831179886596",
+                                        "professional_type": "Business",
+                                        "category": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890891685468463280"
+                            ],
+                            "editable_until_msecs": "1739662283000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "690371",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+                        "legacy": {
+                            "bookmark_count": 113,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 22:31:23 +0000 2025",
+                            "conversation_id_str": "1890891685468463280",
+                            "display_text_range": [
+                                0,
+                                85
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/oQL07LhVD8",
+                                        "expanded_url": "https://x.com/MattPiperJenks/status/1890890983371309426/video/1",
+                                        "id_str": "1890890884587171840",
+                                        "indices": [
+                                            62,
+                                            85
+                                        ],
+                                        "media_key": "7_1890890884587171840",
+                                        "media_url_https": "https://pbs.twimg.com/ext_tw_video_thumb/1890890884587171840/pu/img/ka7EvVdEzM_un2Hi.jpg",
+                                        "source_status_id_str": "1890890983371309426",
+                                        "source_user_id_str": "447376905",
+                                        "type": "video",
+                                        "url": "https://t.co/oQL07LhVD8",
+                                        "additional_media_info": {
+                                            "monetizable": false,
+                                            "source_user": {
+                                                "user_results": {
+                                                    "result": {
+                                                        "__typename": "User",
+                                                        "id": "VXNlcjo0NDczNzY5MDU=",
+                                                        "rest_id": "447376905",
+                                                        "affiliates_highlighted_label": {},
+                                                        "has_graduated_access": true,
+                                                        "is_blue_verified": true,
+                                                        "profile_image_shape": "Circle",
+                                                        "legacy": {
+                                                            "can_dm": true,
+                                                            "can_media_tag": true,
+                                                            "created_at": "Mon Dec 26 20:36:06 +0000 2011",
+                                                            "default_profile": true,
+                                                            "default_profile_image": false,
+                                                            "description": "insta: https://t.co/wrbwwOPsVz",
+                                                            "entities": {
+                                                                "description": {
+                                                                    "urls": [
+                                                                        {
+                                                                            "display_url": "instagram.com/jenksmatteo?ig\u2026",
+                                                                            "expanded_url": "https://www.instagram.com/jenksmatteo?igsh=OGlnN2hzczFnMnNw&utm_source=qr",
+                                                                            "url": "https://t.co/wrbwwOPsVz",
+                                                                            "indices": [
+                                                                                7,
+                                                                                30
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                },
+                                                                "url": {
+                                                                    "urls": [
+                                                                        {
+                                                                            "display_url": "youtube.com/@mattpiperjenk\u2026",
+                                                                            "expanded_url": "https://youtube.com/@mattpiperjenks?si=y-uZjA4epO6uneiP",
+                                                                            "url": "https://t.co/h86S08ee0y",
+                                                                            "indices": [
+                                                                                0,
+                                                                                23
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            },
+                                                            "fast_followers_count": 0,
+                                                            "favourites_count": 55513,
+                                                            "followers_count": 41561,
+                                                            "friends_count": 2240,
+                                                            "has_custom_timelines": false,
+                                                            "is_translator": false,
+                                                            "listed_count": 64,
+                                                            "location": "",
+                                                            "media_count": 3598,
+                                                            "name": "Matthew Piper Jenks \ud83e\uddf2",
+                                                            "normal_followers_count": 41561,
+                                                            "pinned_tweet_ids_str": [
+                                                                "1889132108851147048"
+                                                            ],
+                                                            "possibly_sensitive": false,
+                                                            "profile_banner_url": "https://pbs.twimg.com/profile_banners/447376905/1719820721",
+                                                            "profile_image_url_https": "https://pbs.twimg.com/profile_images/1822739878230020096/ehm5BbyZ_normal.jpg",
+                                                            "profile_interstitial_type": "",
+                                                            "screen_name": "MattPiperJenks",
+                                                            "statuses_count": 18826,
+                                                            "translator_type": "none",
+                                                            "url": "https://t.co/h86S08ee0y",
+                                                            "verified": false,
+                                                            "want_retweets": false,
+                                                            "withheld_in_countries": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1280,
+                                                "w": 720,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 1200,
+                                                "w": 675,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 680,
+                                                "w": 383,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1280,
+                                            "width": 720,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                9,
+                                                16
+                                            ],
+                                            "duration_millis": 25590,
+                                            "variants": [
+                                                {
+                                                    "content_type": "application/x-mpegURL",
+                                                    "url": "https://video.twimg.com/ext_tw_video/1890890884587171840/pu/pl/y631z-6mLgFj9ZTn.m3u8?tag=12&v=cfc"
+                                                },
+                                                {
+                                                    "bitrate": 632000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/ext_tw_video/1890890884587171840/pu/vid/avc1/320x568/4EKxjuEGP_qkdjrp.mp4?tag=12"
+                                                },
+                                                {
+                                                    "bitrate": 950000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/ext_tw_video/1890890884587171840/pu/vid/avc1/480x852/uFG-dbEuJin9ZyeW.mp4?tag=12"
+                                                },
+                                                {
+                                                    "bitrate": 2176000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/ext_tw_video/1890890884587171840/pu/vid/avc1/720x1280/fqFq6Ynj2MNNm7Bq.mp4?tag=12"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [
+                                    {
+                                        "id_str": "374772424",
+                                        "name": "Frank Fleming",
+                                        "screen_name": "NjTank99",
+                                        "indices": [
+                                            40,
+                                            49
+                                        ]
+                                    }
+                                ],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/oQL07LhVD8",
+                                        "expanded_url": "https://x.com/MattPiperJenks/status/1890890983371309426/video/1",
+                                        "id_str": "1890890884587171840",
+                                        "indices": [
+                                            62,
+                                            85
+                                        ],
+                                        "media_key": "7_1890890884587171840",
+                                        "media_url_https": "https://pbs.twimg.com/ext_tw_video_thumb/1890890884587171840/pu/img/ka7EvVdEzM_un2Hi.jpg",
+                                        "source_status_id_str": "1890890983371309426",
+                                        "source_user_id_str": "447376905",
+                                        "type": "video",
+                                        "url": "https://t.co/oQL07LhVD8",
+                                        "additional_media_info": {
+                                            "monetizable": false,
+                                            "source_user": {
+                                                "user_results": {
+                                                    "result": {
+                                                        "__typename": "User",
+                                                        "id": "VXNlcjo0NDczNzY5MDU=",
+                                                        "rest_id": "447376905",
+                                                        "affiliates_highlighted_label": {},
+                                                        "has_graduated_access": true,
+                                                        "is_blue_verified": true,
+                                                        "profile_image_shape": "Circle",
+                                                        "legacy": {
+                                                            "can_dm": true,
+                                                            "can_media_tag": true,
+                                                            "created_at": "Mon Dec 26 20:36:06 +0000 2011",
+                                                            "default_profile": true,
+                                                            "default_profile_image": false,
+                                                            "description": "insta: https://t.co/wrbwwOPsVz",
+                                                            "entities": {
+                                                                "description": {
+                                                                    "urls": [
+                                                                        {
+                                                                            "display_url": "instagram.com/jenksmatteo?ig\u2026",
+                                                                            "expanded_url": "https://www.instagram.com/jenksmatteo?igsh=OGlnN2hzczFnMnNw&utm_source=qr",
+                                                                            "url": "https://t.co/wrbwwOPsVz",
+                                                                            "indices": [
+                                                                                7,
+                                                                                30
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                },
+                                                                "url": {
+                                                                    "urls": [
+                                                                        {
+                                                                            "display_url": "youtube.com/@mattpiperjenk\u2026",
+                                                                            "expanded_url": "https://youtube.com/@mattpiperjenks?si=y-uZjA4epO6uneiP",
+                                                                            "url": "https://t.co/h86S08ee0y",
+                                                                            "indices": [
+                                                                                0,
+                                                                                23
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            },
+                                                            "fast_followers_count": 0,
+                                                            "favourites_count": 55513,
+                                                            "followers_count": 41561,
+                                                            "friends_count": 2240,
+                                                            "has_custom_timelines": false,
+                                                            "is_translator": false,
+                                                            "listed_count": 64,
+                                                            "location": "",
+                                                            "media_count": 3598,
+                                                            "name": "Matthew Piper Jenks \ud83e\uddf2",
+                                                            "normal_followers_count": 41561,
+                                                            "pinned_tweet_ids_str": [
+                                                                "1889132108851147048"
+                                                            ],
+                                                            "possibly_sensitive": false,
+                                                            "profile_banner_url": "https://pbs.twimg.com/profile_banners/447376905/1719820721",
+                                                            "profile_image_url_https": "https://pbs.twimg.com/profile_images/1822739878230020096/ehm5BbyZ_normal.jpg",
+                                                            "profile_interstitial_type": "",
+                                                            "screen_name": "MattPiperJenks",
+                                                            "statuses_count": 18826,
+                                                            "translator_type": "none",
+                                                            "url": "https://t.co/h86S08ee0y",
+                                                            "verified": false,
+                                                            "want_retweets": false,
+                                                            "withheld_in_countries": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1280,
+                                                "w": 720,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 1200,
+                                                "w": 675,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 680,
+                                                "w": 383,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1280,
+                                            "width": 720,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                9,
+                                                16
+                                            ],
+                                            "duration_millis": 25590,
+                                            "variants": [
+                                                {
+                                                    "content_type": "application/x-mpegURL",
+                                                    "url": "https://video.twimg.com/ext_tw_video/1890890884587171840/pu/pl/y631z-6mLgFj9ZTn.m3u8?tag=12&v=cfc"
+                                                },
+                                                {
+                                                    "bitrate": 632000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/ext_tw_video/1890890884587171840/pu/vid/avc1/320x568/4EKxjuEGP_qkdjrp.mp4?tag=12"
+                                                },
+                                                {
+                                                    "bitrate": 950000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/ext_tw_video/1890890884587171840/pu/vid/avc1/480x852/uFG-dbEuJin9ZyeW.mp4?tag=12"
+                                                },
+                                                {
+                                                    "bitrate": 2176000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/ext_tw_video/1890890884587171840/pu/vid/avc1/720x1280/fqFq6Ynj2MNNm7Bq.mp4?tag=12"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 6037,
+                            "favorited": false,
+                            "full_text": "SETON HALL STUNS UCONN IN OT \n\nThey got @NjTank99 MOVING!!! \n https://t.co/oQL07LhVD8",
+                            "is_quote_status": false,
+                            "lang": "en",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 12,
+                            "reply_count": 67,
+                            "retweet_count": 114,
+                            "retweeted": false,
+                            "user_id_str": "22637974",
+                            "id_str": "1890891685468463280"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 17,
+                            "endIndex": 22
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgAC4CHH1+YByScLAAMAAAAFVUNvbm4KAAU1igbs+XvSjggABgAAAAEKAAc3mTH0og1ZNgAAAAAA"
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "promoted-tweet-1878809727985164505-62ea0088260b2ca",
+        "sortIndex": "1890935585539882978",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1878809727985164505",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxNTgxOTg2NjY4MzY5OTAzNjE4",
+                                    "rest_id": "1581986668369903618",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": true,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": false,
+                                        "can_media_tag": true,
+                                        "created_at": "Mon Oct 17 12:33:21 +0000 2022",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "Kvarn X \u2013 Trade with the lowest fees in the Nordics and access 160+ cryptocurrencies. Your professional partner for every step of your crypto journey.",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            },
+                                            "url": {
+                                                "urls": [
+                                                    {
+                                                        "display_url": "kvarnx.com/en",
+                                                        "expanded_url": "https://www.kvarnx.com/en",
+                                                        "url": "https://t.co/nQWQwFQi50",
+                                                        "indices": [
+                                                            0,
+                                                            23
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 356,
+                                        "followers_count": 972,
+                                        "friends_count": 206,
+                                        "has_custom_timelines": false,
+                                        "is_translator": false,
+                                        "listed_count": 5,
+                                        "location": "Finland",
+                                        "media_count": 422,
+                                        "name": "Kvarn X - Buy and Trade crypto easily and reliably",
+                                        "normal_followers_count": 972,
+                                        "pinned_tweet_ids_str": [],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1581986668369903618/1724950590",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1709455113050337280/1V70YFJP_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "KvarnX",
+                                        "statuses_count": 1431,
+                                        "translator_type": "none",
+                                        "url": "https://t.co/nQWQwFQi50",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    },
+                                    "professional": {
+                                        "rest_id": "1581988711365070848",
+                                        "professional_type": "Business",
+                                        "category": [
+                                            {
+                                                "id": 192,
+                                                "name": "Financial Services",
+                                                "icon_name": "IconBriefcaseStroke"
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        },
+                        "card": {
+                            "rest_id": "card://1878808596034592768",
+                            "legacy": {
+                                "binding_values": [
+                                    {
+                                        "key": "unified_card",
+                                        "value": {
+                                            "string_value": "{\"type\":\"image_website\",\"component_objects\":{\"details_1\":{\"type\":\"details\",\"data\":{\"title\":{\"content\":\"Aloita sijoittaminen kryptoihin turvallisesti suomalaisella Kvarnilla\",\"is_rtl\":false},\"subtitle\":{\"content\":\"kvarnx.com\",\"is_rtl\":false},\"destination\":\"browser_1\"}},\"media_1\":{\"type\":\"media\",\"data\":{\"id\":\"3_1878789973610266624\",\"destination\":\"browser_1\"}}},\"destination_objects\":{\"browser_1\":{\"type\":\"browser\",\"data\":{\"url_data\":{\"url\":\"https://www.kvarnx.com/token-valikoima?utm_source=x&utm_medium=paid-social&utm_campaign=x-fi-uudet-tokenit\",\"vanity\":\"kvarnx.com\"}}}},\"components\":[\"media_1\",\"details_1\"],\"media_entities\":{\"3_1878789973610266624\":{\"id\":1878789973610266624,\"id_str\":\"1878789973610266624\",\"indices\":[0,0],\"media_url\":\"\",\"media_url_https\":\"https://pbs.twimg.com/media/GhLNhtibAAAqJJ3.jpg\",\"url\":\"\",\"display_url\":\"\",\"expanded_url\":\"\",\"type\":\"photo\",\"original_info\":{\"width\":1200,\"height\":1200,\"focus_rects\":[{\"x\":0,\"y\":54,\"h\":672,\"w\":1200},{\"x\":0,\"y\":0,\"h\":1200,\"w\":1200},{\"x\":74,\"y\":0,\"h\":1200,\"w\":1053},{\"x\":300,\"y\":0,\"h\":1200,\"w\":600},{\"x\":0,\"y\":0,\"h\":1200,\"w\":1200}]},\"sizes\":{\"small\":{\"w\":680,\"h\":680,\"resize\":\"fit\"},\"medium\":{\"w\":1200,\"h\":1200,\"resize\":\"fit\"},\"thumb\":{\"w\":150,\"h\":150,\"resize\":\"crop\"},\"large\":{\"w\":1200,\"h\":1200,\"resize\":\"fit\"}},\"source_user_id\":1581986668369903618,\"source_user_id_str\":\"1581986668369903618\",\"media_key\":\"3_1878789973610266624\",\"ext\":{\"mediaColor\":{\"r\":{\"ok\":{\"palette\":[{\"rgb\":{\"red\":244,\"green\":244,\"blue\":244},\"percentage\":87.59},{\"rgb\":{\"red\":1,\"green\":152,\"blue\":235},\"percentage\":6.48},{\"rgb\":{\"red\":111,\"green\":199,\"blue\":185},\"percentage\":1.21},{\"rgb\":{\"red\":207,\"green\":19,\"blue\":19},\"percentage\":0.96},{\"rgb\":{\"red\":245,\"green\":220,\"blue\":206},\"percentage\":0.76}]}},\"ttl\":-1}}}}}",
+                                            "type": "STRING"
+                                        }
+                                    },
+                                    {
+                                        "key": "card_url",
+                                        "value": {
+                                            "scribe_key": "card_url",
+                                            "string_value": "https://twitter.com",
+                                            "type": "STRING"
+                                        }
+                                    }
+                                ],
+                                "card_platform": {
+                                    "platform": {
+                                        "audience": {
+                                            "name": "production"
+                                        },
+                                        "device": {
+                                            "name": "Swift",
+                                            "version": "12"
+                                        }
+                                    }
+                                },
+                                "name": "unified_card",
+                                "url": "card://1878808596034592768",
+                                "user_refs_results": []
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1878809727985164505"
+                            ],
+                            "editable_until_msecs": "1736781720000",
+                            "is_edit_eligible": false,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": true,
+                        "views": {
+                            "count": "317602",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"https://help.twitter.com/en/using-twitter/how-to-tweet#source-labels\" rel=\"nofollow\">advertiser-interface</a>",
+                        "legacy": {
+                            "bookmark_count": 0,
+                            "bookmarked": false,
+                            "created_at": "Mon Jan 13 14:22:00 +0000 2025",
+                            "conversation_id_str": "1878809727985164505",
+                            "display_text_range": [
+                                0,
+                                170
+                            ],
+                            "entities": {
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "favorite_count": 312,
+                            "favorited": false,
+                            "full_text": "Nyt sinulla on entist\u00e4 enemm\u00e4n vaihtoehtoja, sill\u00e4 lis\u00e4simme lokakuussa useita uusia tokeneita kuten TON, RENDER, SYRUP, KAS ja MANTLE.\n\nYli 160 kryptovaluutan valikoima!",
+                            "is_quote_status": false,
+                            "lang": "fi",
+                            "quote_count": 0,
+                            "reply_count": 4,
+                            "retweet_count": 11,
+                            "retweeted": false,
+                            "scopes": {
+                                "followers": false
+                            },
+                            "user_id_str": "1581986668369903618",
+                            "id_str": "1878809727985164505"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "promotedMetadata": {
+                    "advertiser_results": {
+                        "result": {
+                            "__typename": "User",
+                            "id": "VXNlcjoxNTgxOTg2NjY4MzY5OTAzNjE4",
+                            "rest_id": "1581986668369903618",
+                            "affiliates_highlighted_label": {},
+                            "has_graduated_access": true,
+                            "is_blue_verified": true,
+                            "profile_image_shape": "Circle",
+                            "legacy": {
+                                "can_dm": false,
+                                "can_media_tag": true,
+                                "created_at": "Mon Oct 17 12:33:21 +0000 2022",
+                                "default_profile": true,
+                                "default_profile_image": false,
+                                "description": "Kvarn X \u2013 Trade with the lowest fees in the Nordics and access 160+ cryptocurrencies. Your professional partner for every step of your crypto journey.",
+                                "entities": {
+                                    "description": {
+                                        "urls": []
+                                    },
+                                    "url": {
+                                        "urls": [
+                                            {
+                                                "display_url": "kvarnx.com/en",
+                                                "expanded_url": "https://www.kvarnx.com/en",
+                                                "url": "https://t.co/nQWQwFQi50",
+                                                "indices": [
+                                                    0,
+                                                    23
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                },
+                                "fast_followers_count": 0,
+                                "favourites_count": 356,
+                                "followers_count": 972,
+                                "friends_count": 206,
+                                "has_custom_timelines": false,
+                                "is_translator": false,
+                                "listed_count": 5,
+                                "location": "Finland",
+                                "media_count": 422,
+                                "name": "Kvarn X - Buy and Trade crypto easily and reliably",
+                                "normal_followers_count": 972,
+                                "pinned_tweet_ids_str": [],
+                                "possibly_sensitive": false,
+                                "profile_banner_url": "https://pbs.twimg.com/profile_banners/1581986668369903618/1724950590",
+                                "profile_image_url_https": "https://pbs.twimg.com/profile_images/1709455113050337280/1V70YFJP_normal.jpg",
+                                "profile_interstitial_type": "",
+                                "screen_name": "KvarnX",
+                                "statuses_count": 1431,
+                                "translator_type": "none",
+                                "url": "https://t.co/nQWQwFQi50",
+                                "verified": false,
+                                "want_retweets": false,
+                                "withheld_in_countries": []
+                            },
+                            "professional": {
+                                "rest_id": "1581988711365070848",
+                                "professional_type": "Business",
+                                "category": [
+                                    {
+                                        "id": 192,
+                                        "name": "Financial Services",
+                                        "icon_name": "IconBriefcaseStroke"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "adMetadataContainer": {},
+                    "disclosureType": "NoDisclosure",
+                    "experimentValues": [
+                        {
+                            "key": "website_card_variation",
+                            "value": "0"
+                        }
+                    ],
+                    "impressionId": "62ea0088260b2ca",
+                    "impressionString": "62ea0088260b2ca",
+                    "clickTrackingInfo": {
+                        "urlParams": [
+                            {
+                                "key": "twclid",
+                                "value": "2-1v4rqsc3ww88794mpgj9yd76d"
+                            }
+                        ]
+                    }
+                }
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4CHH1+YByScLAAMAAAAFVUNvbm4KAAU1igbs+XvSjggABgAAAAEKAAc3mTH0og1ZNgAAAAAA"
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890891872165360029",
+        "sortIndex": "1890935585539882968",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890891872165360029",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxNDU0ODcwODIwMjQxNzc2NjU0",
+                                    "rest_id": "1454870820241776654",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": false,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": true,
+                                        "can_media_tag": false,
+                                        "created_at": "Sun Oct 31 18:00:25 +0000 2021",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "Fan of the 6-Time National Champion UConn Huskies. Atlanta Braves, Miami Dolphins, Miami Heat",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 74818,
+                                        "followers_count": 1038,
+                                        "friends_count": 861,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 14,
+                                        "location": "Fort Lauderdale, FL",
+                                        "media_count": 4517,
+                                        "name": "UConnDude",
+                                        "normal_followers_count": 1038,
+                                        "pinned_tweet_ids_str": [],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1454870820241776654/1712795270",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1795891254108024832/D0CUnBWG_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "uconndude23",
+                                        "statuses_count": 15013,
+                                        "translator_type": "none",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890891872165360029"
+                            ],
+                            "editable_until_msecs": "1739662328000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "3951",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+                        "legacy": {
+                            "bookmark_count": 1,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 22:32:08 +0000 2025",
+                            "conversation_id_str": "1890891872165360029",
+                            "display_text_range": [
+                                0,
+                                63
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/CQP7nHeBIZ",
+                                        "expanded_url": "https://x.com/uconndude23/status/1890891872165360029/photo/1",
+                                        "ext_alt_text": "Hang First Time GIF",
+                                        "id_str": "1890891866486272000",
+                                        "indices": [
+                                            64,
+                                            87
+                                        ],
+                                        "media_key": "16_1890891866486272000",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj3MIlqW8AACYHa.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/CQP7nHeBIZ",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 280,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 280,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 280,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 280,
+                                            "width": 498,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                249,
+                                                140
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj3MIlqW8AACYHa.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/CQP7nHeBIZ",
+                                        "expanded_url": "https://x.com/uconndude23/status/1890891872165360029/photo/1",
+                                        "ext_alt_text": "Hang First Time GIF",
+                                        "id_str": "1890891866486272000",
+                                        "indices": [
+                                            64,
+                                            87
+                                        ],
+                                        "media_key": "16_1890891866486272000",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj3MIlqW8AACYHa.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/CQP7nHeBIZ",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 280,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 280,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 280,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 280,
+                                            "width": 498,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                249,
+                                                140
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj3MIlqW8AACYHa.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 83,
+                            "favorited": false,
+                            "full_text": "Me to the new UConn fans after surviving the 2015-2018 stretch: https://t.co/CQP7nHeBIZ",
+                            "is_quote_status": false,
+                            "lang": "en",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 0,
+                            "reply_count": 9,
+                            "retweet_count": 6,
+                            "retweeted": false,
+                            "user_id_str": "1454870820241776654",
+                            "id_str": "1890891872165360029"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 14,
+                            "endIndex": 19
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAEgAAAAAwAAgoAAQAAAAAAAAABCgAC4CHH1+YByScLAAMAAAAFVUNvbm4KAAU1igbs+XvSjggABgAAAAEKAAc3mTH0og1ZNgAAAAAA"
+                    }
+                }
+            }
+        }
+    }
+]

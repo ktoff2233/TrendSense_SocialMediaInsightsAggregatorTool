@@ -1,0 +1,1161 @@
+[
+    {
+        "entryId": "tweet-1890792499494457505",
+        "sortIndex": "1890935665311350774",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890792499494457505",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoyMjA0MDczOTQ=",
+                                    "rest_id": "220407394",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": false,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": true,
+                                        "can_media_tag": false,
+                                        "created_at": "Sat Nov 27 18:00:21 +0000 2010",
+                                        "default_profile": false,
+                                        "default_profile_image": false,
+                                        "description": "Barner.",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 4327,
+                                        "followers_count": 421,
+                                        "friends_count": 436,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 5,
+                                        "location": "",
+                                        "media_count": 721,
+                                        "name": "Olivia",
+                                        "normal_followers_count": 421,
+                                        "pinned_tweet_ids_str": [
+                                            "1883368354867712276"
+                                        ],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/220407394/1355334653",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1780753746986774528/OhYdY4fs_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "oliviacwhat",
+                                        "statuses_count": 8019,
+                                        "translator_type": "none",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890792499494457505"
+                            ],
+                            "editable_until_msecs": "1739638635000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "10019",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+                        "quoted_status_result": {
+                            "result": {
+                                "__typename": "Tweet",
+                                "rest_id": "1890784408535195962",
+                                "core": {
+                                    "user_results": {
+                                        "result": {
+                                            "__typename": "User",
+                                            "id": "VXNlcjo2MzY5MTIyNDU=",
+                                            "rest_id": "636912245",
+                                            "affiliates_highlighted_label": {},
+                                            "has_graduated_access": true,
+                                            "is_blue_verified": true,
+                                            "profile_image_shape": "Circle",
+                                            "legacy": {
+                                                "can_dm": false,
+                                                "can_media_tag": true,
+                                                "created_at": "Mon Jul 16 11:54:17 +0000 2012",
+                                                "default_profile": true,
+                                                "default_profile_image": false,
+                                                "description": "Reporter for @auburnvillager | Auburn University '24 | Former Assistant Sports Editor for @TheAUPlainsman and Intern for @Auburn247",
+                                                "entities": {
+                                                    "description": {
+                                                        "urls": []
+                                                    }
+                                                },
+                                                "fast_followers_count": 0,
+                                                "favourites_count": 1172,
+                                                "followers_count": 407,
+                                                "friends_count": 200,
+                                                "has_custom_timelines": true,
+                                                "is_translator": false,
+                                                "listed_count": 7,
+                                                "location": "",
+                                                "media_count": 697,
+                                                "name": "Matthew Wallace",
+                                                "normal_followers_count": 407,
+                                                "pinned_tweet_ids_str": [],
+                                                "possibly_sensitive": false,
+                                                "profile_banner_url": "https://pbs.twimg.com/profile_banners/636912245/1644989684",
+                                                "profile_image_url_https": "https://pbs.twimg.com/profile_images/1694520892401836032/EEW2Saiw_normal.jpg",
+                                                "profile_interstitial_type": "",
+                                                "screen_name": "mattwallaceAU",
+                                                "statuses_count": 5436,
+                                                "translator_type": "none",
+                                                "verified": false,
+                                                "want_retweets": false,
+                                                "withheld_in_countries": []
+                                            }
+                                        }
+                                    }
+                                },
+                                "unmention_data": {},
+                                "edit_control": {
+                                    "initial_tweet_id": "1890784325219541333",
+                                    "edit_control_initial": {
+                                        "edit_tweet_ids": [
+                                            "1890784325219541333",
+                                            "1890784408535195962"
+                                        ],
+                                        "editable_until_msecs": "1739636686000",
+                                        "is_edit_eligible": true,
+                                        "edits_remaining": "4"
+                                    }
+                                },
+                                "previous_counts": {
+                                    "bookmark_count": 0,
+                                    "favorite_count": 0,
+                                    "quote_count": 0,
+                                    "reply_count": 0,
+                                    "retweet_count": 0
+                                },
+                                "is_translatable": false,
+                                "views": {
+                                    "count": "66120",
+                                    "state": "EnabledWithCount"
+                                },
+                                "source": "<a href=\"https://twitter.com\" rel=\"nofollow\">TweetDeck Web App</a>",
+                                "legacy": {
+                                    "bookmark_count": 2,
+                                    "bookmarked": false,
+                                    "created_at": "Sat Feb 15 15:25:06 +0000 2025",
+                                    "conversation_id_str": "1890784408535195962",
+                                    "display_text_range": [
+                                        0,
+                                        116
+                                    ],
+                                    "entities": {
+                                        "user_mentions": [],
+                                        "urls": [],
+                                        "hashtags": [
+                                            {
+                                                "indices": [
+                                                    41,
+                                                    48
+                                                ],
+                                                "text": "Auburn"
+                                            }
+                                        ],
+                                        "symbols": []
+                                    },
+                                    "favorite_count": 61,
+                                    "favorited": false,
+                                    "full_text": "Officials for today's game between No. 1 #Auburn and No. 2 Alabama are:\n\nPat Adams\nJoe Lindsay\nVladimir Voyard-Tadal",
+                                    "is_quote_status": false,
+                                    "lang": "en",
+                                    "quote_count": 78,
+                                    "reply_count": 44,
+                                    "retweet_count": 7,
+                                    "retweeted": false,
+                                    "user_id_str": "636912245",
+                                    "id_str": "1890784408535195962"
+                                }
+                            }
+                        },
+                        "legacy": {
+                            "bookmark_count": 0,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 15:57:15 +0000 2025",
+                            "conversation_id_str": "1890792499494457505",
+                            "display_text_range": [
+                                0,
+                                58
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/jDN6mh4dQD",
+                                        "expanded_url": "https://x.com/oliviacwhat/status/1890792499494457505/photo/1",
+                                        "ext_alt_text": "Stretching Kevin Gates GIF",
+                                        "id_str": "1890792494553571328",
+                                        "indices": [
+                                            59,
+                                            82
+                                        ],
+                                        "media_key": "16_1890792494553571328",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj1xwYXXIAASyoN.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/jDN6mh4dQD",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 124,
+                                                "w": 220,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 124,
+                                                "w": 220,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 124,
+                                                "w": 220,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 124,
+                                                "w": 124,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 124,
+                                            "width": 220,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                55,
+                                                31
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj1xwYXXIAASyoN.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/jDN6mh4dQD",
+                                        "expanded_url": "https://x.com/oliviacwhat/status/1890792499494457505/photo/1",
+                                        "ext_alt_text": "Stretching Kevin Gates GIF",
+                                        "id_str": "1890792494553571328",
+                                        "indices": [
+                                            59,
+                                            82
+                                        ],
+                                        "media_key": "16_1890792494553571328",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj1xwYXXIAASyoN.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/jDN6mh4dQD",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 124,
+                                                "w": 220,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 124,
+                                                "w": 220,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 124,
+                                                "w": 220,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 124,
+                                                "w": 124,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 124,
+                                            "width": 220,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                55,
+                                                31
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj1xwYXXIAASyoN.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 137,
+                            "favorited": false,
+                            "full_text": "Pat Adams somewhere getting ready to be the main character https://t.co/jDN6mh4dQD",
+                            "is_quote_status": true,
+                            "lang": "en",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 0,
+                            "quoted_status_id_str": "1890784408535195962",
+                            "quoted_status_permalink": {
+                                "url": "https://t.co/C7CnRPBagV",
+                                "expanded": "https://twitter.com/mattwallaceau/status/1890784408535195962",
+                                "display": "x.com/mattwallaceau/\u2026"
+                            },
+                            "reply_count": 4,
+                            "retweet_count": 8,
+                            "retweeted": false,
+                            "user_id_str": "220407394",
+                            "id_str": "1890792499494457505"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 0,
+                            "endIndex": 3
+                        },
+                        {
+                            "startIndex": 4,
+                            "endIndex": 9
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgACzSIQAR+yrokLAAMAAAAJUGF0IEFkYW1zCgAFTTGAOGCVbDYIAAYAAAABCgAH3XjAFXtqAoQAAAAAAA=="
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890877559883055301",
+        "sortIndex": "1890935665311350764",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890877559883055301",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxNzY2NjgwMDUzNTI4NTI2ODQ5",
+                                    "rest_id": "1766680053528526849",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": false,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": false,
+                                        "can_media_tag": true,
+                                        "created_at": "Sun Mar 10 04:18:56 +0000 2024",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "au \u201826",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 6347,
+                                        "followers_count": 118,
+                                        "friends_count": 164,
+                                        "has_custom_timelines": false,
+                                        "is_translator": false,
+                                        "listed_count": 0,
+                                        "location": "",
+                                        "media_count": 360,
+                                        "name": "Brad Mintz \u2708\ufe0f",
+                                        "normal_followers_count": 118,
+                                        "pinned_tweet_ids_str": [],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1766680053528526849/1734495580",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1889496770851262465/M_qHpIP__normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "cthethirdd",
+                                        "statuses_count": 2081,
+                                        "translator_type": "none",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890877559883055301"
+                            ],
+                            "editable_until_msecs": "1739658915000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "1181",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+                        "legacy": {
+                            "bookmark_count": 0,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 21:35:15 +0000 2025",
+                            "conversation_id_str": "1890877559883055301",
+                            "display_text_range": [
+                                0,
+                                46
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/2nzmFWAjcI",
+                                        "expanded_url": "https://x.com/cthethirdd/status/1890877559883055301/photo/1",
+                                        "ext_alt_text": "Deadpool And Wolverine Daw GIF",
+                                        "id_str": "1890877554963128320",
+                                        "indices": [
+                                            47,
+                                            70
+                                        ],
+                                        "media_key": "16_1890877554963128320",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj2_HjFWIAAoFFK.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/2nzmFWAjcI",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 208,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 208,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 208,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 208,
+                                            "width": 498,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                249,
+                                                104
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj2_HjFWIAAoFFK.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/2nzmFWAjcI",
+                                        "expanded_url": "https://x.com/cthethirdd/status/1890877559883055301/photo/1",
+                                        "ext_alt_text": "Deadpool And Wolverine Daw GIF",
+                                        "id_str": "1890877554963128320",
+                                        "indices": [
+                                            47,
+                                            70
+                                        ],
+                                        "media_key": "16_1890877554963128320",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj2_HjFWIAAoFFK.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/2nzmFWAjcI",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 208,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 208,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 208,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 208,
+                                            "width": 498,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                249,
+                                                104
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj2_HjFWIAAoFFK.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 11,
+                            "favorited": false,
+                            "full_text": "Pat Adams in the biggest game he\u2019s ever reffed https://t.co/2nzmFWAjcI",
+                            "is_quote_status": false,
+                            "lang": "en",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 0,
+                            "reply_count": 2,
+                            "retweet_count": 1,
+                            "retweeted": false,
+                            "user_id_str": "1766680053528526849",
+                            "id_str": "1890877559883055301"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 0,
+                            "endIndex": 3
+                        },
+                        {
+                            "startIndex": 4,
+                            "endIndex": 9
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGiAAAAAwAAgoAAQAAAAAAAAABCgACzSIQAR+yrokLAAMAAAAJUGF0IEFkYW1zCgAFTTGAOGCVbDYIAAYAAAABCgAH3XjAFXtqAoQAAAAAAA=="
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890866035470819539",
+        "sortIndex": "1890935665311350754",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890866035470819539",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxNDYyOTc5NTU2MzI4MDY3MDcz",
+                                    "rest_id": "1462979556328067073",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": true,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": false,
+                                        "can_media_tag": true,
+                                        "created_at": "Tue Nov 23 03:01:32 +0000 2021",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "Wife to a bammer \ud83d\udc4e\ud83c\udffb \u26ab\ufe0fMomma\u26ab\ufe0fData Analyst\u26ab\ufe0f WDE \ud83e\udde1\ud83e\udd85\ud83d\udc99\ud83e\udd85\ud83e\udd9a\ud83c\udd7f\ufe0f\u26ab\ufe0f\ud83d\ude4f\ud83c\udffb",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 35409,
+                                        "followers_count": 2823,
+                                        "friends_count": 2131,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 13,
+                                        "location": "",
+                                        "media_count": 2605,
+                                        "name": "Heather",
+                                        "normal_followers_count": 2823,
+                                        "pinned_tweet_ids_str": [
+                                            "1491764688136425477"
+                                        ],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1462979556328067073/1690722292",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1735293823297720320/dSvkl59n_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "Heather_ishh",
+                                        "statuses_count": 14033,
+                                        "translator_type": "none",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890866035470819539"
+                            ],
+                            "editable_until_msecs": "1739656168000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "3944",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+                        "legacy": {
+                            "bookmark_count": 0,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 20:49:28 +0000 2025",
+                            "conversation_id_str": "1890866035470819539",
+                            "display_text_range": [
+                                0,
+                                89
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/QXVy4jc1cu",
+                                        "expanded_url": "https://x.com/Heather_ishh/status/1890866035470819539/photo/1",
+                                        "ext_alt_text": "Ben Stiller Swag GIF",
+                                        "id_str": "1890866030362099712",
+                                        "indices": [
+                                            90,
+                                            113
+                                        ],
+                                        "media_key": "16_1890866030362099712",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj20oumWAAA4WgM.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/QXVy4jc1cu",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 214,
+                                                "w": 320,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 214,
+                                                "w": 320,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 214,
+                                                "w": 320,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 214,
+                                            "width": 320,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                160,
+                                                107
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj20oumWAAA4WgM.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/QXVy4jc1cu",
+                                        "expanded_url": "https://x.com/Heather_ishh/status/1890866035470819539/photo/1",
+                                        "ext_alt_text": "Ben Stiller Swag GIF",
+                                        "id_str": "1890866030362099712",
+                                        "indices": [
+                                            90,
+                                            113
+                                        ],
+                                        "media_key": "16_1890866030362099712",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj20oumWAAA4WgM.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/QXVy4jc1cu",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 214,
+                                                "w": 320,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 214,
+                                                "w": 320,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 214,
+                                                "w": 320,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 214,
+                                            "width": 320,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                160,
+                                                107
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj20oumWAAA4WgM.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 25,
+                            "favorited": false,
+                            "full_text": "Pat Adams when he forgets he has a wife and tries to screw Auburn or Bama today. Or both. https://t.co/QXVy4jc1cu",
+                            "is_quote_status": false,
+                            "lang": "en",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 1,
+                            "reply_count": 1,
+                            "retweet_count": 1,
+                            "retweeted": false,
+                            "user_id_str": "1462979556328067073",
+                            "id_str": "1890866035470819539"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 0,
+                            "endIndex": 3
+                        },
+                        {
+                            "startIndex": 4,
+                            "endIndex": 9
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgACzSIQAR+yrokLAAMAAAAJUGF0IEFkYW1zCgAFTTGAOGCVbDYIAAYAAAABCgAH3XjAFXtqAoQAAAAAAA=="
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890899773504270811",
+        "sortIndex": "1890935665311350744",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890899773504270811",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjo0OTA5NjgxODc=",
+                                    "rest_id": "490968187",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": true,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": true,
+                                        "can_media_tag": true,
+                                        "created_at": "Mon Feb 13 03:25:52 +0000 2012",
+                                        "default_profile": false,
+                                        "default_profile_image": false,
+                                        "description": "UA Alum. Dolphins, Braves, and Alabama sports. Officially the second most famous Riley O\u2019Brien | The Morning Shift",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 290815,
+                                        "followers_count": 10047,
+                                        "friends_count": 4478,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 43,
+                                        "location": "",
+                                        "media_count": 10326,
+                                        "name": "Riley",
+                                        "normal_followers_count": 10047,
+                                        "pinned_tweet_ids_str": [
+                                            "1745952445727990175"
+                                        ],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/490968187/1447101805",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1726846987473973248/wy5Ref-o_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "Ri_S_OB",
+                                        "statuses_count": 45446,
+                                        "translator_type": "none",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890899773504270811"
+                            ],
+                            "editable_until_msecs": "1739664211000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "1431",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+                        "legacy": {
+                            "bookmark_count": 2,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 23:03:31 +0000 2025",
+                            "conversation_id_str": "1890899773504270811",
+                            "display_text_range": [
+                                0,
+                                69
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/dkUIOynUfX",
+                                        "expanded_url": "https://x.com/Ri_S_OB/status/1890899773504270811/photo/1",
+                                        "ext_alt_text": "Picklejuicelover69 GIF",
+                                        "id_str": "1890899767913275392",
+                                        "indices": [
+                                            70,
+                                            93
+                                        ],
+                                        "media_key": "16_1890899767913275392",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj3TUgxW4AArPK3.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/dkUIOynUfX",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 384,
+                                                "w": 306,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 384,
+                                                "w": 306,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 384,
+                                                "w": 306,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 384,
+                                            "width": 306,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                51,
+                                                64
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj3TUgxW4AArPK3.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/dkUIOynUfX",
+                                        "expanded_url": "https://x.com/Ri_S_OB/status/1890899773504270811/photo/1",
+                                        "ext_alt_text": "Picklejuicelover69 GIF",
+                                        "id_str": "1890899767913275392",
+                                        "indices": [
+                                            70,
+                                            93
+                                        ],
+                                        "media_key": "16_1890899767913275392",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj3TUgxW4AArPK3.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/dkUIOynUfX",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 384,
+                                                "w": 306,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 384,
+                                                "w": 306,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 384,
+                                                "w": 306,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 384,
+                                            "width": 306,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                51,
+                                                64
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj3TUgxW4AArPK3.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 28,
+                            "favorited": false,
+                            "full_text": "IF YOU CAN HEAR ME. SAVE US PAT ADAMS. WE PAID YOU WELL. SAVE US PAT. https://t.co/dkUIOynUfX",
+                            "is_quote_status": false,
+                            "lang": "en",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 0,
+                            "reply_count": 1,
+                            "retweet_count": 1,
+                            "retweeted": false,
+                            "user_id_str": "490968187",
+                            "id_str": "1890899773504270811"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 28,
+                            "endIndex": 31
+                        },
+                        {
+                            "startIndex": 32,
+                            "endIndex": 37
+                        },
+                        {
+                            "startIndex": 65,
+                            "endIndex": 68
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgACzSIQAR+yrokLAAMAAAAJUGF0IEFkYW1zCgAFTTGAOGCVbDYIAAYAAAABCgAH3XjAFXtqAoQAAAAAAA=="
+                    }
+                }
+            }
+        }
+    }
+]

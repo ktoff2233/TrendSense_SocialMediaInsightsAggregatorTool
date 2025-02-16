@@ -1,0 +1,1229 @@
+[
+    {
+        "entryId": "tweet-1890880844924940422",
+        "sortIndex": "1890935753916022774",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890880844924940422",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxNTY0MzkzNTgwNjU1MDA1Njk3",
+                                    "rest_id": "1564393580655005697",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": false,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": false,
+                                        "can_media_tag": true,
+                                        "created_at": "Mon Aug 29 23:24:36 +0000 2022",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "aqui entende de bola",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            },
+                                            "url": {
+                                                "urls": [
+                                                    {
+                                                        "display_url": "instagram.com/nycolas1905",
+                                                        "expanded_url": "https://www.instagram.com/nycolas1905",
+                                                        "url": "https://t.co/nSrxJa35DF",
+                                                        "indices": [
+                                                            0,
+                                                            23
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 10949,
+                                        "followers_count": 2854,
+                                        "friends_count": 2009,
+                                        "has_custom_timelines": false,
+                                        "is_translator": false,
+                                        "listed_count": 3,
+                                        "location": "",
+                                        "media_count": 2234,
+                                        "name": "Nycolas",
+                                        "normal_followers_count": 2854,
+                                        "pinned_tweet_ids_str": [
+                                            "1777682593858654695"
+                                        ],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1564393580655005697/1737516251",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1871679077955862528/gyoHPCdP_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "nycolas1905",
+                                        "statuses_count": 14461,
+                                        "translator_type": "none",
+                                        "url": "https://t.co/nSrxJa35DF",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890880844924940422"
+                            ],
+                            "editable_until_msecs": "1739659698000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": true,
+                        "views": {
+                            "count": "13644",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/android\" rel=\"nofollow\">Twitter for Android</a>",
+                        "legacy": {
+                            "bookmark_count": 12,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 21:48:18 +0000 2025",
+                            "conversation_id_str": "1890880844924940422",
+                            "display_text_range": [
+                                0,
+                                222
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/x003qASlSF",
+                                        "expanded_url": "https://x.com/nycolas1905/status/1890880844924940422/photo/1",
+                                        "id_str": "1890880842865475584",
+                                        "indices": [
+                                            223,
+                                            246
+                                        ],
+                                        "media_key": "3_1890880842865475584",
+                                        "media_url_https": "https://pbs.twimg.com/media/Gj3CG7eWgAAb_N0.jpg",
+                                        "type": "photo",
+                                        "url": "https://t.co/x003qASlSF",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "features": {
+                                            "large": {
+                                                "faces": [
+                                                    {
+                                                        "x": 358,
+                                                        "y": 93,
+                                                        "h": 243,
+                                                        "w": 243
+                                                    }
+                                                ]
+                                            },
+                                            "medium": {
+                                                "faces": [
+                                                    {
+                                                        "x": 358,
+                                                        "y": 93,
+                                                        "h": 243,
+                                                        "w": 243
+                                                    }
+                                                ]
+                                            },
+                                            "small": {
+                                                "faces": [
+                                                    {
+                                                        "x": 247,
+                                                        "y": 64,
+                                                        "h": 167,
+                                                        "w": 167
+                                                    }
+                                                ]
+                                            },
+                                            "orig": {
+                                                "faces": [
+                                                    {
+                                                        "x": 358,
+                                                        "y": 93,
+                                                        "h": 243,
+                                                        "w": 243
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 656,
+                                                "w": 984,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 656,
+                                                "w": 984,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 453,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 656,
+                                            "width": 984,
+                                            "focus_rects": [
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 984,
+                                                    "h": 551
+                                                },
+                                                {
+                                                    "x": 139,
+                                                    "y": 0,
+                                                    "w": 656,
+                                                    "h": 656
+                                                },
+                                                {
+                                                    "x": 180,
+                                                    "y": 0,
+                                                    "w": 575,
+                                                    "h": 656
+                                                },
+                                                {
+                                                    "x": 303,
+                                                    "y": 0,
+                                                    "w": 328,
+                                                    "h": 656
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 984,
+                                                    "h": 656
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/x003qASlSF",
+                                        "expanded_url": "https://x.com/nycolas1905/status/1890880844924940422/photo/1",
+                                        "id_str": "1890880842865475584",
+                                        "indices": [
+                                            223,
+                                            246
+                                        ],
+                                        "media_key": "3_1890880842865475584",
+                                        "media_url_https": "https://pbs.twimg.com/media/Gj3CG7eWgAAb_N0.jpg",
+                                        "type": "photo",
+                                        "url": "https://t.co/x003qASlSF",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "features": {
+                                            "large": {
+                                                "faces": [
+                                                    {
+                                                        "x": 358,
+                                                        "y": 93,
+                                                        "h": 243,
+                                                        "w": 243
+                                                    }
+                                                ]
+                                            },
+                                            "medium": {
+                                                "faces": [
+                                                    {
+                                                        "x": 358,
+                                                        "y": 93,
+                                                        "h": 243,
+                                                        "w": 243
+                                                    }
+                                                ]
+                                            },
+                                            "small": {
+                                                "faces": [
+                                                    {
+                                                        "x": 247,
+                                                        "y": 64,
+                                                        "h": 167,
+                                                        "w": 167
+                                                    }
+                                                ]
+                                            },
+                                            "orig": {
+                                                "faces": [
+                                                    {
+                                                        "x": 358,
+                                                        "y": 93,
+                                                        "h": 243,
+                                                        "w": 243
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 656,
+                                                "w": 984,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 656,
+                                                "w": 984,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 453,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 656,
+                                            "width": 984,
+                                            "focus_rects": [
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 984,
+                                                    "h": 551
+                                                },
+                                                {
+                                                    "x": 139,
+                                                    "y": 0,
+                                                    "w": 656,
+                                                    "h": 656
+                                                },
+                                                {
+                                                    "x": 180,
+                                                    "y": 0,
+                                                    "w": 575,
+                                                    "h": 656
+                                                },
+                                                {
+                                                    "x": 303,
+                                                    "y": 0,
+                                                    "w": 328,
+                                                    "h": 656
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 984,
+                                                    "h": 656
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 486,
+                            "favorited": false,
+                            "full_text": "- 6 anos sem perder pro n\u00e1utico na ilha\n- 5 anos sem perder pro Santa Cruz \n- Nunca havia perdido pro fortaleza na ilha \n- desde 2020 sem perder 2 cl\u00e1ssicos no mesmo ano \nPepa conseguiu quebrar tudo isso em menos de 1 m\u00eas. https://t.co/x003qASlSF",
+                            "is_quote_status": false,
+                            "lang": "pt",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 34,
+                            "reply_count": 33,
+                            "retweet_count": 71,
+                            "retweeted": false,
+                            "user_id_str": "1564393580655005697",
+                            "id_str": "1890880844924940422"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 171,
+                            "endIndex": 175
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgACJ4ixbNTFmowLAAMAAAAEUGVwYQoABWXPFy6sH5pdCAAGAAAAAQoABxRbYtfAOOIWAAAAAAA="
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890879995548987836",
+        "sortIndex": "1890935753916022764",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890879995548987836",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjo0NjM4MzAwMg==",
+                                    "rest_id": "46383002",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": false,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": false,
+                                        "can_media_tag": true,
+                                        "created_at": "Thu Jun 11 13:13:40 +0000 2009",
+                                        "default_profile": false,
+                                        "default_profile_image": false,
+                                        "description": "",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            },
+                                            "url": {
+                                                "urls": [
+                                                    {
+                                                        "display_url": "bsky.app/profile/caiojm\u2026",
+                                                        "expanded_url": "https://bsky.app/profile/caiojms.bsky.social",
+                                                        "url": "https://t.co/utRvhEaMXQ",
+                                                        "indices": [
+                                                            0,
+                                                            23
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 252021,
+                                        "followers_count": 10098,
+                                        "friends_count": 2727,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 43,
+                                        "location": "Recife, Brasil",
+                                        "media_count": 8373,
+                                        "name": "Caio",
+                                        "normal_followers_count": 10098,
+                                        "pinned_tweet_ids_str": [
+                                            "704758173480177664"
+                                        ],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/46383002/1472156630",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1424515558977019904/W6Lm8-l1_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "caiojms_",
+                                        "statuses_count": 263583,
+                                        "translator_type": "regular",
+                                        "url": "https://t.co/utRvhEaMXQ",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890879995548987836"
+                            ],
+                            "editable_until_msecs": "1739659496000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": true,
+                        "views": {
+                            "count": "5945",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+                        "legacy": {
+                            "bookmark_count": 3,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 21:44:56 +0000 2025",
+                            "conversation_id_str": "1890879995548987836",
+                            "display_text_range": [
+                                0,
+                                51
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/YJSqr1gWTx",
+                                        "expanded_url": "https://x.com/caiojms_/status/1890879995548987836/photo/1",
+                                        "id_str": "1890879964158816256",
+                                        "indices": [
+                                            52,
+                                            75
+                                        ],
+                                        "media_key": "16_1890879964158816256",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj3BTyCW8AAKY8r.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/YJSqr1gWTx",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 446,
+                                                "w": 800,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 446,
+                                                "w": 800,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 379,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 446,
+                                            "width": 800,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                400,
+                                                223
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj3BTyCW8AAKY8r.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/YJSqr1gWTx",
+                                        "expanded_url": "https://x.com/caiojms_/status/1890879995548987836/photo/1",
+                                        "id_str": "1890879964158816256",
+                                        "indices": [
+                                            52,
+                                            75
+                                        ],
+                                        "media_key": "16_1890879964158816256",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj3BTyCW8AAKY8r.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/YJSqr1gWTx",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 446,
+                                                "w": 800,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 446,
+                                                "w": 800,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 379,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 446,
+                                            "width": 800,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                400,
+                                                223
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj3BTyCW8AAKY8r.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 131,
+                            "favorited": false,
+                            "full_text": "a cidad\u00e3 ali atr\u00e1s muito feliz com o Professor Pepa https://t.co/YJSqr1gWTx",
+                            "is_quote_status": false,
+                            "lang": "pt",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 1,
+                            "reply_count": 7,
+                            "retweet_count": 10,
+                            "retweeted": false,
+                            "user_id_str": "46383002",
+                            "id_str": "1890879995548987836"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 47,
+                            "endIndex": 51
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgACJ4ixbNTFmowLAAMAAAAEUGVwYQoABWXPFy6sH5pdCAAGAAAAAQoABxRbYtfAOOIWAAAAAAA="
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890875777807196391",
+        "sortIndex": "1890935753916022754",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890875777807196391",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxMzM1ODgyOTg2OTMyMzY3MzYw",
+                                    "rest_id": "1335882986932367360",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": false,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": true,
+                                        "can_media_tag": false,
+                                        "created_at": "Mon Dec 07 09:45:07 +0000 2020",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "Aqui falaremos de futebol de forma  s\u00e9ria e divertidamente, Direito Desportivo, inclusive contra SAF. https://t.co/vkiNuxgtJp",
+                                        "entities": {
+                                            "description": {
+                                                "urls": [
+                                                    {
+                                                        "display_url": "youtube.com/@rabiscandospo\u2026",
+                                                        "expanded_url": "http://youtube.com/@rabiscandosport",
+                                                        "url": "https://t.co/vkiNuxgtJp",
+                                                        "indices": [
+                                                            102,
+                                                            125
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 25902,
+                                        "followers_count": 1384,
+                                        "friends_count": 2055,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 4,
+                                        "location": "",
+                                        "media_count": 8641,
+                                        "name": "CAZALINO \ud83e\udd81\ud83c\udfdf\ufe0f\u26bd\ud83c\udfc6\ud83c\udfa9",
+                                        "normal_followers_count": 1384,
+                                        "pinned_tweet_ids_str": [],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1335882986932367360/1739177465",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1889509129649000448/RmoyAbrf_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "CAZALINO87",
+                                        "statuses_count": 63909,
+                                        "translator_type": "none",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    },
+                                    "professional": {
+                                        "rest_id": "1475076691110371338",
+                                        "professional_type": "Creator",
+                                        "category": [
+                                            {
+                                                "id": 800,
+                                                "name": "Sports, Fitness & Recreation",
+                                                "icon_name": "IconBriefcaseStroke"
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890875777807196391"
+                            ],
+                            "editable_until_msecs": "1739658490000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "27259",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/android\" rel=\"nofollow\">Twitter for Android</a>",
+                        "legacy": {
+                            "bookmark_count": 35,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 21:28:10 +0000 2025",
+                            "conversation_id_str": "1890875777807196391",
+                            "display_text_range": [
+                                0,
+                                9
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/2COTeQxE8C",
+                                        "expanded_url": "https://x.com/CAZALINO87/status/1890875777807196391/video/1",
+                                        "id_str": "1890875751622234112",
+                                        "indices": [
+                                            10,
+                                            33
+                                        ],
+                                        "media_key": "7_1890875751622234112",
+                                        "media_url_https": "https://pbs.twimg.com/ext_tw_video_thumb/1890875751622234112/pu/img/l_8KBaIw3qbGs6cF.jpg",
+                                        "type": "video",
+                                        "url": "https://t.co/2COTeQxE8C",
+                                        "additional_media_info": {
+                                            "monetizable": false
+                                        },
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1280,
+                                                "w": 720,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 1200,
+                                                "w": 675,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 680,
+                                                "w": 383,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1280,
+                                            "width": 720,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                9,
+                                                16
+                                            ],
+                                            "duration_millis": 8829,
+                                            "variants": [
+                                                {
+                                                    "content_type": "application/x-mpegURL",
+                                                    "url": "https://video.twimg.com/ext_tw_video/1890875751622234112/pu/pl/p0VP0wDm_GKwgaFB.m3u8?tag=12"
+                                                },
+                                                {
+                                                    "bitrate": 632000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/ext_tw_video/1890875751622234112/pu/vid/avc1/320x568/VP7wf7j7teqnSz6Z.mp4?tag=12"
+                                                },
+                                                {
+                                                    "bitrate": 950000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/ext_tw_video/1890875751622234112/pu/vid/avc1/480x852/PrXj_pmUarcGNdaG.mp4?tag=12"
+                                                },
+                                                {
+                                                    "bitrate": 2176000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/ext_tw_video/1890875751622234112/pu/vid/avc1/720x1280/_MxDw5W-q0dSuRYa.mp4?tag=12"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/2COTeQxE8C",
+                                        "expanded_url": "https://x.com/CAZALINO87/status/1890875777807196391/video/1",
+                                        "id_str": "1890875751622234112",
+                                        "indices": [
+                                            10,
+                                            33
+                                        ],
+                                        "media_key": "7_1890875751622234112",
+                                        "media_url_https": "https://pbs.twimg.com/ext_tw_video_thumb/1890875751622234112/pu/img/l_8KBaIw3qbGs6cF.jpg",
+                                        "type": "video",
+                                        "url": "https://t.co/2COTeQxE8C",
+                                        "additional_media_info": {
+                                            "monetizable": false
+                                        },
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1280,
+                                                "w": 720,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 1200,
+                                                "w": 675,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 680,
+                                                "w": 383,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1280,
+                                            "width": 720,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                9,
+                                                16
+                                            ],
+                                            "duration_millis": 8829,
+                                            "variants": [
+                                                {
+                                                    "content_type": "application/x-mpegURL",
+                                                    "url": "https://video.twimg.com/ext_tw_video/1890875751622234112/pu/pl/p0VP0wDm_GKwgaFB.m3u8?tag=12"
+                                                },
+                                                {
+                                                    "bitrate": 632000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/ext_tw_video/1890875751622234112/pu/vid/avc1/320x568/VP7wf7j7teqnSz6Z.mp4?tag=12"
+                                                },
+                                                {
+                                                    "bitrate": 950000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/ext_tw_video/1890875751622234112/pu/vid/avc1/480x852/PrXj_pmUarcGNdaG.mp4?tag=12"
+                                                },
+                                                {
+                                                    "bitrate": 2176000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/ext_tw_video/1890875751622234112/pu/vid/avc1/720x1280/_MxDw5W-q0dSuRYa.mp4?tag=12"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 504,
+                            "favorited": false,
+                            "full_text": "Fora pepa https://t.co/2COTeQxE8C",
+                            "is_quote_status": false,
+                            "lang": "in",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 69,
+                            "reply_count": 77,
+                            "retweet_count": 127,
+                            "retweeted": false,
+                            "user_id_str": "1335882986932367360",
+                            "id_str": "1890875777807196391"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 5,
+                            "endIndex": 9
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgACJ4ixbNTFmowLAAMAAAAEUGVwYQoABWXPFy6sH5pdCAAGAAAAAQoABxRbYtfAOOIWAAAAAAA="
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890887240965886252",
+        "sortIndex": "1890935753916022744",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890887240965886252",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxMzI1Nzg4NzQ3ODUwNTM5MDEx",
+                                    "rest_id": "1325788747850539011",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": false,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": true,
+                                        "can_media_tag": false,
+                                        "created_at": "Mon Nov 09 13:14:13 +0000 2020",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "tenho 17 anos e desenho",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            },
+                                            "url": {
+                                                "urls": [
+                                                    {
+                                                        "display_url": "boxd.it/3vH7z",
+                                                        "expanded_url": "http://boxd.it/3vH7z",
+                                                        "url": "https://t.co/lVzzNaEVNy",
+                                                        "indices": [
+                                                            0,
+                                                            23
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 20161,
+                                        "followers_count": 1172,
+                                        "friends_count": 1088,
+                                        "has_custom_timelines": false,
+                                        "is_translator": false,
+                                        "listed_count": 2,
+                                        "location": "recife \u2737",
+                                        "media_count": 3486,
+                                        "name": "bruno fran\u00e7a",
+                                        "normal_followers_count": 1172,
+                                        "pinned_tweet_ids_str": [],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1325788747850539011/1703224857",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1844073497657581568/stlCRrgN_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "brunocanetinha",
+                                        "statuses_count": 27167,
+                                        "translator_type": "none",
+                                        "url": "https://t.co/lVzzNaEVNy",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890887240965886252"
+                            ],
+                            "editable_until_msecs": "1739661223000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": true,
+                        "views": {
+                            "count": "1723",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/android\" rel=\"nofollow\">Twitter for Android</a>",
+                        "legacy": {
+                            "bookmark_count": 0,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 22:13:43 +0000 2025",
+                            "conversation_id_str": "1890887240965886252",
+                            "display_text_range": [
+                                0,
+                                152
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/lWCN3I49eZ",
+                                        "expanded_url": "https://x.com/brunocanetinha/status/1890887240965886252/photo/1",
+                                        "id_str": "1890887232648630273",
+                                        "indices": [
+                                            153,
+                                            176
+                                        ],
+                                        "media_key": "16_1890887232648630273",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj3H63RX0AEfTHc.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/lWCN3I49eZ",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 268,
+                                                "w": 480,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 268,
+                                                "w": 480,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 268,
+                                                "w": 480,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 268,
+                                            "width": 480,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                120,
+                                                67
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj3H63RX0AEfTHc.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/lWCN3I49eZ",
+                                        "expanded_url": "https://x.com/brunocanetinha/status/1890887240965886252/photo/1",
+                                        "id_str": "1890887232648630273",
+                                        "indices": [
+                                            153,
+                                            176
+                                        ],
+                                        "media_key": "16_1890887232648630273",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj3H63RX0AEfTHc.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/lWCN3I49eZ",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 268,
+                                                "w": 480,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 268,
+                                                "w": 480,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 268,
+                                                "w": 480,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 268,
+                                            "width": 480,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                120,
+                                                67
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj3H63RX0AEfTHc.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 12,
+                            "favorited": false,
+                            "full_text": "pepa indo buscar mais um portugu\u00eas de 30 e poucos anos que jogou em 3 times diferentes na europa nos \u00faltimos 2 meses e tem o total de 9 gols na carreira https://t.co/lWCN3I49eZ",
+                            "is_quote_status": false,
+                            "lang": "pt",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 0,
+                            "reply_count": 1,
+                            "retweet_count": 2,
+                            "retweeted": false,
+                            "user_id_str": "1325788747850539011",
+                            "id_str": "1890887240965886252"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 0,
+                            "endIndex": 4
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAEgAAAAAwAAgoAAQAAAAAAAAABCgACJ4ixbNTFmowLAAMAAAAEUGVwYQoABWXPFy6sH5pdCAAGAAAAAQoABxRbYtfAOOIWAAAAAAA="
+                    }
+                }
+            }
+        }
+    }
+]

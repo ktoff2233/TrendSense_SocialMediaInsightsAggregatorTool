@@ -1,0 +1,1057 @@
+[
+    {
+        "entryId": "tweet-1890851122996191330",
+        "sortIndex": "1890935745493860342",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890851122996191330",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxODYzMzk4OTY0NzIyMDI4NTQ1",
+                                    "rest_id": "1863398964722028545",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": true,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": true,
+                                        "can_media_tag": true,
+                                        "created_at": "Mon Dec 02 01:45:19 +0000 2024",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "Tech enthusiast\ud83d\udcbb | Crypto trader\ud83d\udcc8 | Navigating the political landscape since Trump's White House win\ud83d\udc40",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 5443,
+                                        "followers_count": 3707,
+                                        "friends_count": 6341,
+                                        "has_custom_timelines": false,
+                                        "is_translator": false,
+                                        "listed_count": 5,
+                                        "location": "",
+                                        "media_count": 1014,
+                                        "name": "Drew\u2694\ufe0f",
+                                        "normal_followers_count": 3707,
+                                        "pinned_tweet_ids_str": [
+                                            "1890908869020295582"
+                                        ],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1863398964722028545/1738883632",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1876406700762152960/y8kuFXMO_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "theRAIDer01",
+                                        "statuses_count": 10487,
+                                        "translator_type": "none",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890851122996191330"
+                            ],
+                            "editable_until_msecs": "1739652612000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "2526",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+                        "legacy": {
+                            "bookmark_count": 0,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 19:50:12 +0000 2025",
+                            "conversation_id_str": "1890851122996191330",
+                            "display_text_range": [
+                                0,
+                                123
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/XpZMCMD5xn",
+                                        "expanded_url": "https://x.com/theRAIDer01/status/1890851122996191330/photo/1",
+                                        "id_str": "1890851115492667394",
+                                        "indices": [
+                                            124,
+                                            147
+                                        ],
+                                        "media_key": "16_1890851115492667394",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj2nEkYXcAIH-or.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/XpZMCMD5xn",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 448,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 448,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 448,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 448,
+                                            "width": 498,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                249,
+                                                224
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj2nEkYXcAIH-or.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": [
+                                    {
+                                        "indices": [
+                                            83,
+                                            89
+                                        ],
+                                        "text": "CHOCK"
+                                    }
+                                ]
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/XpZMCMD5xn",
+                                        "expanded_url": "https://x.com/theRAIDer01/status/1890851122996191330/photo/1",
+                                        "id_str": "1890851115492667394",
+                                        "indices": [
+                                            124,
+                                            147
+                                        ],
+                                        "media_key": "16_1890851115492667394",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj2nEkYXcAIH-or.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/XpZMCMD5xn",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 448,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 448,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 448,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 448,
+                                            "width": 498,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                249,
+                                                224
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj2nEkYXcAIH-or.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 4,
+                            "favorited": false,
+                            "full_text": "\ud83d\udea8TICKER: Here comes another one. Just keep it safe and don't get libirated. DYOR.\n\n$CHOCK - 2k tweets in the last 5 mins.\ud83d\udd25\ud83d\ude80 https://t.co/XpZMCMD5xn",
+                            "is_quote_status": false,
+                            "lang": "en",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 0,
+                            "reply_count": 6,
+                            "retweet_count": 1,
+                            "retweeted": false,
+                            "user_id_str": "1863398964722028545",
+                            "id_str": "1890851122996191330"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 83,
+                            "endIndex": 89
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgAC9Fr6ARKknWQLAAMAAAAGJENIT0NLCgAFQQB+mThvvsoIAAYAAAABCgAHJUaVoK3gYPEAAAAAAA=="
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890844030486958298",
+        "sortIndex": "1890935745493860332",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890844030486958298",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxODYzMzk4OTY0NzIyMDI4NTQ1",
+                                    "rest_id": "1863398964722028545",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": true,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": true,
+                                        "can_media_tag": true,
+                                        "created_at": "Mon Dec 02 01:45:19 +0000 2024",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "Tech enthusiast\ud83d\udcbb | Crypto trader\ud83d\udcc8 | Navigating the political landscape since Trump's White House win\ud83d\udc40",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 5443,
+                                        "followers_count": 3707,
+                                        "friends_count": 6341,
+                                        "has_custom_timelines": false,
+                                        "is_translator": false,
+                                        "listed_count": 5,
+                                        "location": "",
+                                        "media_count": 1014,
+                                        "name": "Drew\u2694\ufe0f",
+                                        "normal_followers_count": 3707,
+                                        "pinned_tweet_ids_str": [
+                                            "1890908869020295582"
+                                        ],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1863398964722028545/1738883632",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1876406700762152960/y8kuFXMO_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "theRAIDer01",
+                                        "statuses_count": 10487,
+                                        "translator_type": "none",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890844030486958298"
+                            ],
+                            "editable_until_msecs": "1739650921000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "2912",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+                        "legacy": {
+                            "bookmark_count": 0,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 19:22:01 +0000 2025",
+                            "conversation_id_str": "1890844030486958298",
+                            "display_text_range": [
+                                0,
+                                56
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/FaY4YnTRwW",
+                                        "expanded_url": "https://x.com/theRAIDer01/status/1890844030486958298/photo/1",
+                                        "id_str": "1890844022882648064",
+                                        "indices": [
+                                            57,
+                                            80
+                                        ],
+                                        "media_key": "16_1890844022882648064",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj2gnuWXQAAI_1D.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/FaY4YnTRwW",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 448,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 448,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 448,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 448,
+                                            "width": 498,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                249,
+                                                224
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj2gnuWXQAAI_1D.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": [
+                                    {
+                                        "indices": [
+                                            21,
+                                            27
+                                        ],
+                                        "text": "CHOCK"
+                                    }
+                                ]
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/FaY4YnTRwW",
+                                        "expanded_url": "https://x.com/theRAIDer01/status/1890844030486958298/photo/1",
+                                        "id_str": "1890844022882648064",
+                                        "indices": [
+                                            57,
+                                            80
+                                        ],
+                                        "media_key": "16_1890844022882648064",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj2gnuWXQAAI_1D.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/FaY4YnTRwW",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 448,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 448,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 448,
+                                                "w": 498,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 448,
+                                            "width": 498,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                249,
+                                                224
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj2gnuWXQAAI_1D.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 15,
+                            "favorited": false,
+                            "full_text": "HIGHER AND HIGHERRRR $CHOCK\n\nTHIS IS GOING TO BLOW UP\ud83d\ude80\ud83d\ude80\ud83d\ude80 https://t.co/FaY4YnTRwW",
+                            "is_quote_status": false,
+                            "lang": "en",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 0,
+                            "reply_count": 8,
+                            "retweet_count": 9,
+                            "retweeted": false,
+                            "user_id_str": "1863398964722028545",
+                            "id_str": "1890844030486958298"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 21,
+                            "endIndex": 27
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgAC9Fr6ARKknWQLAAMAAAAGJENIT0NLCgAFQQB+mThvvsoIAAYAAAABCgAHJUaVoK3gYPEAAAAAAA=="
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890845660523491447",
+        "sortIndex": "1890935745493860322",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890845660523491447",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxODYzMzk4OTY0NzIyMDI4NTQ1",
+                                    "rest_id": "1863398964722028545",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": true,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": true,
+                                        "can_media_tag": true,
+                                        "created_at": "Mon Dec 02 01:45:19 +0000 2024",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "Tech enthusiast\ud83d\udcbb | Crypto trader\ud83d\udcc8 | Navigating the political landscape since Trump's White House win\ud83d\udc40",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 5443,
+                                        "followers_count": 3707,
+                                        "friends_count": 6341,
+                                        "has_custom_timelines": false,
+                                        "is_translator": false,
+                                        "listed_count": 5,
+                                        "location": "",
+                                        "media_count": 1014,
+                                        "name": "Drew\u2694\ufe0f",
+                                        "normal_followers_count": 3707,
+                                        "pinned_tweet_ids_str": [
+                                            "1890908869020295582"
+                                        ],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1863398964722028545/1738883632",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1876406700762152960/y8kuFXMO_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "theRAIDer01",
+                                        "statuses_count": 10487,
+                                        "translator_type": "none",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890845660523491447"
+                            ],
+                            "editable_until_msecs": "1739651310000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "2743",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+                        "legacy": {
+                            "bookmark_count": 1,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 19:28:30 +0000 2025",
+                            "conversation_id_str": "1890845660523491447",
+                            "display_text_range": [
+                                0,
+                                105
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/jiuMlOpPyV",
+                                        "expanded_url": "https://x.com/theRAIDer01/status/1890845660523491447/photo/1",
+                                        "id_str": "1890845655985242113",
+                                        "indices": [
+                                            106,
+                                            129
+                                        ],
+                                        "media_key": "16_1890845655985242113",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj2iGyIXQAEtbKd.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/jiuMlOpPyV",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 480,
+                                                "w": 480,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 480,
+                                                "w": 480,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 480,
+                                                "w": 480,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 480,
+                                            "width": 480,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                1,
+                                                1
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj2iGyIXQAEtbKd.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": [
+                                    {
+                                        "indices": [
+                                            12,
+                                            18
+                                        ],
+                                        "text": "CHOCK"
+                                    }
+                                ]
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/jiuMlOpPyV",
+                                        "expanded_url": "https://x.com/theRAIDer01/status/1890845660523491447/photo/1",
+                                        "id_str": "1890845655985242113",
+                                        "indices": [
+                                            106,
+                                            129
+                                        ],
+                                        "media_key": "16_1890845655985242113",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj2iGyIXQAEtbKd.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/jiuMlOpPyV",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 480,
+                                                "w": 480,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 480,
+                                                "w": 480,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 480,
+                                                "w": 480,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 480,
+                                            "width": 480,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                1,
+                                                1
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj2iGyIXQAEtbKd.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 10,
+                            "favorited": false,
+                            "full_text": "HERE IT IS\n\n$CHOCK just launched and is on fire \ud83d\ude80\n\n#1 on trending \ud83d\udcca\n\nChart is ready to explode anytime \ud83d\udd25\ud83d\udd25 https://t.co/jiuMlOpPyV",
+                            "is_quote_status": false,
+                            "lang": "en",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 0,
+                            "reply_count": 8,
+                            "retweet_count": 4,
+                            "retweeted": false,
+                            "user_id_str": "1863398964722028545",
+                            "id_str": "1890845660523491447"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 12,
+                            "endIndex": 18
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgAC9Fr6ARKknWQLAAMAAAAGJENIT0NLCgAFQQB+mThvvsoIAAYAAAABCgAHJUaVoK3gYPEAAAAAAA=="
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890848998832878006",
+        "sortIndex": "1890935745493860312",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890848998832878006",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxNTk3MTcxNjA2OTY2NzUxMjM0",
+                                    "rest_id": "1597171606966751234",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": true,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": false,
+                                        "can_media_tag": true,
+                                        "created_at": "Mon Nov 28 10:13:03 +0000 2022",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "Always in the trenches \ud83e\udee1 \u2022 lover \ud83c\udfc1 \u2022 my tweets are NFA\n\nIf you lose, you lose!",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 8704,
+                                        "followers_count": 899,
+                                        "friends_count": 3472,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 1,
+                                        "location": "New York",
+                                        "media_count": 62,
+                                        "name": "Yeeetel",
+                                        "normal_followers_count": 899,
+                                        "pinned_tweet_ids_str": [],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1597171606966751234/1713544739",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1889750117286289408/aejUVL6z_normal.png",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "yeeetel",
+                                        "statuses_count": 6111,
+                                        "translator_type": "none",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890848998832878006"
+                            ],
+                            "editable_until_msecs": "1739652106000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "697",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+                        "legacy": {
+                            "bookmark_count": 0,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 19:41:46 +0000 2025",
+                            "conversation_id_str": "1890848998832878006",
+                            "display_text_range": [
+                                0,
+                                141
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/weCIqRocli",
+                                        "expanded_url": "https://x.com/yeeetel/status/1890848998832878006/photo/1",
+                                        "ext_alt_text": "Chill Guy My New Character GIF",
+                                        "id_str": "1890848989102100480",
+                                        "indices": [
+                                            142,
+                                            165
+                                        ],
+                                        "media_key": "16_1890848989102100480",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj2lIy9WUAAXD1W.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/weCIqRocli",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 498,
+                                                "w": 452,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 498,
+                                                "w": 452,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 498,
+                                                "w": 452,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 498,
+                                            "width": 452,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                226,
+                                                249
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj2lIy9WUAAXD1W.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": [
+                                    {
+                                        "indices": [
+                                            0,
+                                            6
+                                        ],
+                                        "text": "CHOCK"
+                                    },
+                                    {
+                                        "indices": [
+                                            82,
+                                            88
+                                        ],
+                                        "text": "CHOCK"
+                                    }
+                                ]
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/weCIqRocli",
+                                        "expanded_url": "https://x.com/yeeetel/status/1890848998832878006/photo/1",
+                                        "ext_alt_text": "Chill Guy My New Character GIF",
+                                        "id_str": "1890848989102100480",
+                                        "indices": [
+                                            142,
+                                            165
+                                        ],
+                                        "media_key": "16_1890848989102100480",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj2lIy9WUAAXD1W.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/weCIqRocli",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 498,
+                                                "w": 452,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 498,
+                                                "w": 452,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 498,
+                                                "w": 452,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 498,
+                                            "width": 452,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                226,
+                                                249
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj2lIy9WUAAXD1W.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 91,
+                            "favorited": false,
+                            "full_text": "$CHOCK aint here waiting for you\n\nits just gonna keep going higher and higher...\n\n$CHOCK HIGHER\n\n5wx1DgEQ2KaTU8zvS8VkthsCxGsoxh4Tbz4iZqTApump https://t.co/weCIqRocli",
+                            "is_quote_status": false,
+                            "lang": "en",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 0,
+                            "reply_count": 32,
+                            "retweet_count": 57,
+                            "retweeted": false,
+                            "user_id_str": "1597171606966751234",
+                            "id_str": "1890848998832878006"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 0,
+                            "endIndex": 6
+                        },
+                        {
+                            "startIndex": 82,
+                            "endIndex": 88
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgAC9Fr6ARKknWQLAAMAAAAGJENIT0NLCgAFQQB+mThvvsoIAAYAAAABCgAHJUaVoK3gYPEAAAAAAA=="
+                    }
+                }
+            }
+        }
+    }
+]

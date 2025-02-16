@@ -1,0 +1,1340 @@
+[
+    {
+        "entryId": "tweet-1890875073805877697",
+        "sortIndex": "1890935479784701942",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890875073805877697",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoyMTM5MDY3NA==",
+                                    "rest_id": "21390674",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": false,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": false,
+                                        "can_media_tag": true,
+                                        "created_at": "Fri Feb 20 11:43:03 +0000 2009",
+                                        "default_profile": false,
+                                        "default_profile_image": false,
+                                        "description": "\ud835\uddd4 \ud835\udde9\ud835\uddf2\ud835\uddfb\ud835\uddf0\ud835\uddf2\ud835\uddff \ud835\uddf1\ud835\uddf2\ud835\ude00\ud835\uddf1\ud835\uddf2 \ud835\udfed\ud835\udff4\ud835\udff5\ud835\udfef \ud83d\udc99",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            },
+                                            "url": {
+                                                "urls": [
+                                                    {
+                                                        "display_url": "linktr.ee/fcporto",
+                                                        "expanded_url": "https://linktr.ee/fcporto",
+                                                        "url": "https://t.co/X6yawHE17S",
+                                                        "indices": [
+                                                            0,
+                                                            23
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 984,
+                                        "followers_count": 1631694,
+                                        "friends_count": 58,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 2713,
+                                        "location": "Drag\u00e3o, Porto, Portugal",
+                                        "media_count": 67478,
+                                        "name": "FC Porto",
+                                        "normal_followers_count": 1631694,
+                                        "pinned_tweet_ids_str": [],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/21390674/1739652924",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1890865741613670400/haDetGmz_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "FCPorto",
+                                        "statuses_count": 112513,
+                                        "translator_type": "regular",
+                                        "url": "https://t.co/X6yawHE17S",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    },
+                                    "professional": {
+                                        "rest_id": "1591192857871884309",
+                                        "professional_type": "Business",
+                                        "category": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890875073805877697"
+                            ],
+                            "editable_until_msecs": "1739658323000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": true,
+                        "views": {
+                            "count": "109842",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"https://studio.twitter.com\" rel=\"nofollow\">Twitter Media Studio</a>",
+                        "legacy": {
+                            "bookmark_count": 327,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 21:25:23 +0000 2025",
+                            "conversation_id_str": "1890875073805877697",
+                            "display_text_range": [
+                                0,
+                                72
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/o8pSYOz8Bl",
+                                        "expanded_url": "https://x.com/FCPorto/status/1890875073805877697/video/1",
+                                        "id_str": "1890873788776005632",
+                                        "indices": [
+                                            73,
+                                            96
+                                        ],
+                                        "media_key": "13_1890873788776005632",
+                                        "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/1890873788776005632/img/kF2eY5HDYgcxMrZw.jpg",
+                                        "type": "video",
+                                        "url": "https://t.co/o8pSYOz8Bl",
+                                        "additional_media_info": {
+                                            "title": "",
+                                            "description": "",
+                                            "embeddable": true,
+                                            "monetizable": false
+                                        },
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1080,
+                                                "w": 1920,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 675,
+                                                "w": 1200,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 383,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1080,
+                                            "width": 1920,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                16,
+                                                9
+                                            ],
+                                            "duration_millis": 326120,
+                                            "variants": [
+                                                {
+                                                    "content_type": "application/x-mpegURL",
+                                                    "url": "https://video.twimg.com/amplify_video/1890873788776005632/pl/H0Umbxcdi2vFOTuE.m3u8?tag=14"
+                                                },
+                                                {
+                                                    "bitrate": 288000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890873788776005632/vid/avc1/480x270/jALoSkJLR5Q5pObR.mp4?tag=14"
+                                                },
+                                                {
+                                                    "bitrate": 832000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890873788776005632/vid/avc1/640x360/jflewIbCAvfvrE1_.mp4?tag=14"
+                                                },
+                                                {
+                                                    "bitrate": 2176000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890873788776005632/vid/avc1/1280x720/qd_cJ_fcYb9iIkSe.mp4?tag=14"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/o8pSYOz8Bl",
+                                        "expanded_url": "https://x.com/FCPorto/status/1890875073805877697/video/1",
+                                        "id_str": "1890873788776005632",
+                                        "indices": [
+                                            73,
+                                            96
+                                        ],
+                                        "media_key": "13_1890873788776005632",
+                                        "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/1890873788776005632/img/kF2eY5HDYgcxMrZw.jpg",
+                                        "type": "video",
+                                        "url": "https://t.co/o8pSYOz8Bl",
+                                        "additional_media_info": {
+                                            "title": "",
+                                            "description": "",
+                                            "embeddable": true,
+                                            "monetizable": false
+                                        },
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1080,
+                                                "w": 1920,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 675,
+                                                "w": 1200,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 383,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1080,
+                                            "width": 1920,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                16,
+                                                9
+                                            ],
+                                            "duration_millis": 326120,
+                                            "variants": [
+                                                {
+                                                    "content_type": "application/x-mpegURL",
+                                                    "url": "https://video.twimg.com/amplify_video/1890873788776005632/pl/H0Umbxcdi2vFOTuE.m3u8?tag=14"
+                                                },
+                                                {
+                                                    "bitrate": 288000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890873788776005632/vid/avc1/480x270/jALoSkJLR5Q5pObR.mp4?tag=14"
+                                                },
+                                                {
+                                                    "bitrate": 832000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890873788776005632/vid/avc1/640x360/jflewIbCAvfvrE1_.mp4?tag=14"
+                                                },
+                                                {
+                                                    "bitrate": 2176000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890873788776005632/vid/avc1/1280x720/qd_cJ_fcYb9iIkSe.mp4?tag=14"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 6340,
+                            "favorited": false,
+                            "full_text": "Jorge Nuno Pinto da Costa: uma vida dedicada ao Futebol Clube do Porto \ud83d\udc99 https://t.co/o8pSYOz8Bl",
+                            "is_quote_status": false,
+                            "lang": "pt",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 105,
+                            "reply_count": 55,
+                            "retweet_count": 2033,
+                            "retweeted": false,
+                            "user_id_str": "21390674",
+                            "id_str": "1890875073805877697"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 11,
+                            "endIndex": 16
+                        },
+                        {
+                            "startIndex": 17,
+                            "endIndex": 19
+                        },
+                        {
+                            "startIndex": 20,
+                            "endIndex": 25
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgAC4XetzXU3pnkLAAMAAAAOUGludG8gZGEgQ29zdGEKAAVKUZ2ehMM43ggABgAAAAEKAAeSPpQCkN1Y/gAAAAAA"
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890921205756006798",
+        "sortIndex": "1890935479784701932",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890921205756006798",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoyMTM5MDY3NA==",
+                                    "rest_id": "21390674",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": false,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": false,
+                                        "can_media_tag": true,
+                                        "created_at": "Fri Feb 20 11:43:03 +0000 2009",
+                                        "default_profile": false,
+                                        "default_profile_image": false,
+                                        "description": "\ud835\uddd4 \ud835\udde9\ud835\uddf2\ud835\uddfb\ud835\uddf0\ud835\uddf2\ud835\uddff \ud835\uddf1\ud835\uddf2\ud835\ude00\ud835\uddf1\ud835\uddf2 \ud835\udfed\ud835\udff4\ud835\udff5\ud835\udfef \ud83d\udc99",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            },
+                                            "url": {
+                                                "urls": [
+                                                    {
+                                                        "display_url": "linktr.ee/fcporto",
+                                                        "expanded_url": "https://linktr.ee/fcporto",
+                                                        "url": "https://t.co/X6yawHE17S",
+                                                        "indices": [
+                                                            0,
+                                                            23
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 984,
+                                        "followers_count": 1631694,
+                                        "friends_count": 58,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 2713,
+                                        "location": "Drag\u00e3o, Porto, Portugal",
+                                        "media_count": 67478,
+                                        "name": "FC Porto",
+                                        "normal_followers_count": 1631694,
+                                        "pinned_tweet_ids_str": [],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/21390674/1739652924",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1890865741613670400/haDetGmz_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "FCPorto",
+                                        "statuses_count": 112513,
+                                        "translator_type": "regular",
+                                        "url": "https://t.co/X6yawHE17S",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    },
+                                    "professional": {
+                                        "rest_id": "1591192857871884309",
+                                        "professional_type": "Business",
+                                        "category": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890921205756006798"
+                            ],
+                            "editable_until_msecs": "1739669321000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": true,
+                        "views": {
+                            "count": "25637",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+                        "legacy": {
+                            "bookmark_count": 51,
+                            "bookmarked": false,
+                            "created_at": "Sun Feb 16 00:28:41 +0000 2025",
+                            "conversation_id_str": "1890921205756006798",
+                            "display_text_range": [
+                                0,
+                                95
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/VK42XnK7fj",
+                                        "expanded_url": "https://x.com/FCPorto/status/1890921205756006798/video/1",
+                                        "id_str": "1890921139536347136",
+                                        "indices": [
+                                            96,
+                                            119
+                                        ],
+                                        "media_key": "13_1890921139536347136",
+                                        "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/1890921139536347136/img/Cwnv1w7DEFs7C7N6.jpg",
+                                        "type": "video",
+                                        "url": "https://t.co/VK42XnK7fj",
+                                        "additional_media_info": {
+                                            "monetizable": false
+                                        },
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1080,
+                                                "w": 720,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 1080,
+                                                "w": 720,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 680,
+                                                "w": 453,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1080,
+                                            "width": 720,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                2,
+                                                3
+                                            ],
+                                            "duration_millis": 25100,
+                                            "variants": [
+                                                {
+                                                    "content_type": "application/x-mpegURL",
+                                                    "url": "https://video.twimg.com/amplify_video/1890921139536347136/pl/T0ZFpVFiJoidGR9K.m3u8?tag=16&v=96a"
+                                                },
+                                                {
+                                                    "bitrate": 632000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890921139536347136/vid/avc1/320x480/JwsqEoX-til9_0MG.mp4?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 950000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890921139536347136/vid/avc1/480x720/_iRmdokyfnAavtKW.mp4?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 2176000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890921139536347136/vid/avc1/720x1080/dcM9c_omhj9xn0G8.mp4?tag=16"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/VK42XnK7fj",
+                                        "expanded_url": "https://x.com/FCPorto/status/1890921205756006798/video/1",
+                                        "id_str": "1890921139536347136",
+                                        "indices": [
+                                            96,
+                                            119
+                                        ],
+                                        "media_key": "13_1890921139536347136",
+                                        "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/1890921139536347136/img/Cwnv1w7DEFs7C7N6.jpg",
+                                        "type": "video",
+                                        "url": "https://t.co/VK42XnK7fj",
+                                        "additional_media_info": {
+                                            "monetizable": false
+                                        },
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1080,
+                                                "w": 720,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 1080,
+                                                "w": 720,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 680,
+                                                "w": 453,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1080,
+                                            "width": 720,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                2,
+                                                3
+                                            ],
+                                            "duration_millis": 25100,
+                                            "variants": [
+                                                {
+                                                    "content_type": "application/x-mpegURL",
+                                                    "url": "https://video.twimg.com/amplify_video/1890921139536347136/pl/T0ZFpVFiJoidGR9K.m3u8?tag=16&v=96a"
+                                                },
+                                                {
+                                                    "bitrate": 632000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890921139536347136/vid/avc1/320x480/JwsqEoX-til9_0MG.mp4?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 950000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890921139536347136/vid/avc1/480x720/_iRmdokyfnAavtKW.mp4?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 2176000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890921139536347136/vid/avc1/720x1080/dcM9c_omhj9xn0G8.mp4?tag=16"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 2250,
+                            "favorited": false,
+                            "full_text": "Jorge Nuno Pinto da Costa \ud83d\udc99 \n\nA homenagem ao homem que tornou mais forte a pron\u00fancia do Norte \ud83d\ude4c https://t.co/VK42XnK7fj",
+                            "is_quote_status": false,
+                            "lang": "pt",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 19,
+                            "reply_count": 16,
+                            "retweet_count": 431,
+                            "retweeted": false,
+                            "user_id_str": "21390674",
+                            "id_str": "1890921205756006798"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 11,
+                            "endIndex": 16
+                        },
+                        {
+                            "startIndex": 17,
+                            "endIndex": 19
+                        },
+                        {
+                            "startIndex": 20,
+                            "endIndex": 25
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgAC4XetzXU3pnkLAAMAAAAOUGludG8gZGEgQ29zdGEKAAVKUZ2ehMM43ggABgAAAAEKAAeSPpQCkN1Y/gAAAAAA"
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890859641006969174",
+        "sortIndex": "1890935479784701922",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890859641006969174",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjo0MDAxOTE1NA==",
+                                    "rest_id": "40019154",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": true,
+                                    "profile_image_shape": "Square",
+                                    "legacy": {
+                                        "can_dm": false,
+                                        "can_media_tag": true,
+                                        "created_at": "Thu May 14 15:46:39 +0000 2009",
+                                        "default_profile": false,
+                                        "default_profile_image": false,
+                                        "description": "\ud83c\uddf5\ud83c\uddf9 a casa dos teus her\u00f3is\n\ud83d\udc47 direto \u00e0 emo\u00e7\u00e3o",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            },
+                                            "url": {
+                                                "urls": [
+                                                    {
+                                                        "display_url": "sporttv.pt",
+                                                        "expanded_url": "http://www.sporttv.pt",
+                                                        "url": "https://t.co/EXdjdksli9",
+                                                        "indices": [
+                                                            0,
+                                                            23
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 2234,
+                                        "followers_count": 707764,
+                                        "friends_count": 462,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 855,
+                                        "location": "Portugal",
+                                        "media_count": 45298,
+                                        "name": "sport tv",
+                                        "normal_followers_count": 707764,
+                                        "pinned_tweet_ids_str": [],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/40019154/1721732393",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1715144618474450944/u5wf_-oQ_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "sporttvportugal",
+                                        "statuses_count": 57768,
+                                        "translator_type": "none",
+                                        "url": "https://t.co/EXdjdksli9",
+                                        "verified": false,
+                                        "verified_type": "Business",
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    },
+                                    "professional": {
+                                        "rest_id": "1508771498328305666",
+                                        "professional_type": "Business",
+                                        "category": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890859641006969174"
+                            ],
+                            "editable_until_msecs": "1739654643000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": true,
+                        "views": {
+                            "count": "91299",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+                        "legacy": {
+                            "bookmark_count": 44,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 20:24:03 +0000 2025",
+                            "conversation_id_str": "1890859641006969174",
+                            "display_text_range": [
+                                0,
+                                213
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/Auzl8YAlgi",
+                                        "expanded_url": "https://x.com/sporttvportugal/status/1890859641006969174/photo/1",
+                                        "id_str": "1890859630810578944",
+                                        "indices": [
+                                            214,
+                                            237
+                                        ],
+                                        "media_key": "3_1890859630810578944",
+                                        "media_url_https": "https://pbs.twimg.com/media/Gj2u0OaXQAAI1t8.jpg",
+                                        "type": "photo",
+                                        "url": "https://t.co/Auzl8YAlgi",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "features": {
+                                            "large": {
+                                                "faces": [
+                                                    {
+                                                        "x": 478,
+                                                        "y": 313,
+                                                        "h": 100,
+                                                        "w": 100
+                                                    }
+                                                ]
+                                            },
+                                            "medium": {
+                                                "faces": [
+                                                    {
+                                                        "x": 424,
+                                                        "y": 278,
+                                                        "h": 88,
+                                                        "w": 88
+                                                    }
+                                                ]
+                                            },
+                                            "small": {
+                                                "faces": [
+                                                    {
+                                                        "x": 240,
+                                                        "y": 157,
+                                                        "h": 50,
+                                                        "w": 50
+                                                    }
+                                                ]
+                                            },
+                                            "orig": {
+                                                "faces": [
+                                                    {
+                                                        "x": 478,
+                                                        "y": 313,
+                                                        "h": 100,
+                                                        "w": 100
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1350,
+                                                "w": 1080,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 1200,
+                                                "w": 960,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 680,
+                                                "w": 544,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1350,
+                                            "width": 1080,
+                                            "focus_rects": [
+                                                {
+                                                    "x": 0,
+                                                    "y": 745,
+                                                    "w": 1080,
+                                                    "h": 605
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 270,
+                                                    "w": 1080,
+                                                    "h": 1080
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 119,
+                                                    "w": 1080,
+                                                    "h": 1231
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 675,
+                                                    "h": 1350
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 1080,
+                                                    "h": 1350
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [
+                                    {
+                                        "indices": [
+                                            197,
+                                            213
+                                        ],
+                                        "text": "sporttvportugal"
+                                    }
+                                ],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/Auzl8YAlgi",
+                                        "expanded_url": "https://x.com/sporttvportugal/status/1890859641006969174/photo/1",
+                                        "id_str": "1890859630810578944",
+                                        "indices": [
+                                            214,
+                                            237
+                                        ],
+                                        "media_key": "3_1890859630810578944",
+                                        "media_url_https": "https://pbs.twimg.com/media/Gj2u0OaXQAAI1t8.jpg",
+                                        "type": "photo",
+                                        "url": "https://t.co/Auzl8YAlgi",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "features": {
+                                            "large": {
+                                                "faces": [
+                                                    {
+                                                        "x": 478,
+                                                        "y": 313,
+                                                        "h": 100,
+                                                        "w": 100
+                                                    }
+                                                ]
+                                            },
+                                            "medium": {
+                                                "faces": [
+                                                    {
+                                                        "x": 424,
+                                                        "y": 278,
+                                                        "h": 88,
+                                                        "w": 88
+                                                    }
+                                                ]
+                                            },
+                                            "small": {
+                                                "faces": [
+                                                    {
+                                                        "x": 240,
+                                                        "y": 157,
+                                                        "h": 50,
+                                                        "w": 50
+                                                    }
+                                                ]
+                                            },
+                                            "orig": {
+                                                "faces": [
+                                                    {
+                                                        "x": 478,
+                                                        "y": 313,
+                                                        "h": 100,
+                                                        "w": 100
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1350,
+                                                "w": 1080,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 1200,
+                                                "w": 960,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 680,
+                                                "w": 544,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1350,
+                                            "width": 1080,
+                                            "focus_rects": [
+                                                {
+                                                    "x": 0,
+                                                    "y": 745,
+                                                    "w": 1080,
+                                                    "h": 605
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 270,
+                                                    "w": 1080,
+                                                    "h": 1080
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 119,
+                                                    "w": 1080,
+                                                    "h": 1231
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 675,
+                                                    "h": 1350
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 1080,
+                                                    "h": 1350
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 2979,
+                            "favorited": false,
+                            "full_text": "Hoje, deixou-nos uma figura que o futebol jamais esquecer\u00e1 \ud83d\udc99\n\nUm presidente que escreveu o seu nome no futebol portugu\u00eas e que ser\u00e1 sempre uma refer\u00eancia. At\u00e9 sempre, Jorge Nuno Pinto Da Costa \ud83d\udd4a\ufe0f\n\n#sporttvportugal https://t.co/Auzl8YAlgi",
+                            "is_quote_status": false,
+                            "lang": "pt",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 31,
+                            "reply_count": 105,
+                            "retweet_count": 395,
+                            "retweeted": false,
+                            "user_id_str": "40019154",
+                            "id_str": "1890859641006969174"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 178,
+                            "endIndex": 183
+                        },
+                        {
+                            "startIndex": 184,
+                            "endIndex": 186
+                        },
+                        {
+                            "startIndex": 187,
+                            "endIndex": 192
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgAC4XetzXU3pnkLAAMAAAAOUGludG8gZGEgQ29zdGEKAAVKUZ2ehMM43ggABgAAAAEKAAeSPpQCkN1Y/gAAAAAA"
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890857296604926435",
+        "sortIndex": "1890935479784701912",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890857296604926435",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxMjU3Nzg4NDI1ODM2NjQyMzE2",
+                                    "rest_id": "1257788425836642316",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": false,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": false,
+                                        "can_media_tag": true,
+                                        "created_at": "Tue May 05 21:45:14 +0000 2020",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "low life @FCPorto @cristiano @realmadrid @trvisXX @MotoGP @F1 @ufc",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 21787,
+                                        "followers_count": 119,
+                                        "friends_count": 376,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 0,
+                                        "location": "Porto",
+                                        "media_count": 101,
+                                        "name": "pereira \ud83c\udded\ud83c\uddf3",
+                                        "normal_followers_count": 119,
+                                        "pinned_tweet_ids_str": [
+                                            "1890857296604926435"
+                                        ],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1257788425836642316/1726866152",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1888739423891709952/tJ33wEqb_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "goncaloo42",
+                                        "statuses_count": 3366,
+                                        "translator_type": "none",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890857296604926435"
+                            ],
+                            "editable_until_msecs": "1739654084000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": true,
+                        "views": {
+                            "count": "105675",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+                        "legacy": {
+                            "bookmark_count": 165,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 20:14:44 +0000 2025",
+                            "conversation_id_str": "1890857296604926435",
+                            "display_text_range": [
+                                0,
+                                51
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/T89s81KWGV",
+                                        "expanded_url": "https://x.com/goncaloo42/status/1890857296604926435/video/1",
+                                        "id_str": "1890857234902536192",
+                                        "indices": [
+                                            52,
+                                            75
+                                        ],
+                                        "media_key": "13_1890857234902536192",
+                                        "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/1890857234902536192/img/sgiRNhfdydgVQ3ib.jpg",
+                                        "type": "video",
+                                        "url": "https://t.co/T89s81KWGV",
+                                        "additional_media_info": {
+                                            "monetizable": false
+                                        },
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 768,
+                                                "w": 576,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 768,
+                                                "w": 576,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 680,
+                                                "w": 510,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 768,
+                                            "width": 576,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                3,
+                                                4
+                                            ],
+                                            "duration_millis": 30033,
+                                            "variants": [
+                                                {
+                                                    "content_type": "application/x-mpegURL",
+                                                    "url": "https://video.twimg.com/amplify_video/1890857234902536192/pl/VtQNSZ8QnnYsLPwv.m3u8?tag=14"
+                                                },
+                                                {
+                                                    "bitrate": 632000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890857234902536192/vid/avc1/320x426/0XBAhV0zurPsOmiC.mp4?tag=14"
+                                                },
+                                                {
+                                                    "bitrate": 950000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890857234902536192/vid/avc1/480x640/knMTUNShuLMoL0lB.mp4?tag=14"
+                                                },
+                                                {
+                                                    "bitrate": 2176000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890857234902536192/vid/avc1/576x768/GbJjOBbNIdhpuLy3.mp4?tag=14"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/T89s81KWGV",
+                                        "expanded_url": "https://x.com/goncaloo42/status/1890857296604926435/video/1",
+                                        "id_str": "1890857234902536192",
+                                        "indices": [
+                                            52,
+                                            75
+                                        ],
+                                        "media_key": "13_1890857234902536192",
+                                        "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/1890857234902536192/img/sgiRNhfdydgVQ3ib.jpg",
+                                        "type": "video",
+                                        "url": "https://t.co/T89s81KWGV",
+                                        "additional_media_info": {
+                                            "monetizable": false
+                                        },
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 768,
+                                                "w": 576,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 768,
+                                                "w": 576,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 680,
+                                                "w": 510,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 768,
+                                            "width": 576,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                3,
+                                                4
+                                            ],
+                                            "duration_millis": 30033,
+                                            "variants": [
+                                                {
+                                                    "content_type": "application/x-mpegURL",
+                                                    "url": "https://video.twimg.com/amplify_video/1890857234902536192/pl/VtQNSZ8QnnYsLPwv.m3u8?tag=14"
+                                                },
+                                                {
+                                                    "bitrate": 632000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890857234902536192/vid/avc1/320x426/0XBAhV0zurPsOmiC.mp4?tag=14"
+                                                },
+                                                {
+                                                    "bitrate": 950000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890857234902536192/vid/avc1/480x640/knMTUNShuLMoL0lB.mp4?tag=14"
+                                                },
+                                                {
+                                                    "bitrate": 2176000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890857234902536192/vid/avc1/576x768/GbJjOBbNIdhpuLy3.mp4?tag=14"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 3601,
+                            "favorited": false,
+                            "full_text": "Faleceu o Pinto da Costa \ud83d\udc94\nMorre parte do FC Porto. https://t.co/T89s81KWGV",
+                            "is_quote_status": false,
+                            "lang": "pt",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 27,
+                            "reply_count": 29,
+                            "retweet_count": 781,
+                            "retweeted": false,
+                            "user_id_str": "1257788425836642316",
+                            "id_str": "1890857296604926435"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 10,
+                            "endIndex": 15
+                        },
+                        {
+                            "startIndex": 16,
+                            "endIndex": 18
+                        },
+                        {
+                            "startIndex": 19,
+                            "endIndex": 24
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgAC4XetzXU3pnkLAAMAAAAOUGludG8gZGEgQ29zdGEKAAVKUZ2ehMM43ggABgAAAAEKAAeSPpQCkN1Y/gAAAAAA"
+                    }
+                }
+            }
+        }
+    }
+]
