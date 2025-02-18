@@ -2,6 +2,9 @@ import os
 import time
 import pathlib
 import requests
+import wget
+import urllib.request
+import urllib.parse
 
 from datetime import date
 from google.genai import types
@@ -31,12 +34,40 @@ class AIModel:
     def __repr__(self):
         return f"AIModel(\n\tsystem_instructions={repr(self.system_instruction)}\n\tmodel_max_tokens={repr(self.model_max_tokens)}\n\ttemperature={self.temperature}\n\ttop_p={self.top_p}\n\ttop_k={self.top_k})"
 
-    def generate_content_analysis(self, prompt, media=None, log=False):
+    def generate_content_analysis(self, prompt, content=None, log=False):
+        """
+        Queries the model with a prompt and content
+        
+        Args:
+            self: AIModel ref
+            prompt: String query
+            content: Either text or a valid url to an image or video
+            log: Save response to a file
+        
+        Returns:
+            string: Model response
+        """
         if not prompt or prompt == "":
             raise ValueError("Please enter a valid prompt!")
         contents = [prompt]
-        if media:
-            contents.append(media)
+        
+        content_path = None
+        # If content is a url upload to client files
+        if uri_validator(content):
+            content_path = wget.download(content) # Download locally
+            content = self.client.files.upload(file=content_path) # Up to 20GB for project, 2GB max single file, stored for 48h
+
+            # Wait for media to be available
+            while content.state.name == "PROCESSING":
+                time.sleep(1)
+                content = self.client.files.get(name=content.name)
+
+            if content.state.name == "FAILED":
+                raise ValueError(content.state.name)
+        
+        if content:
+            contents.append(content)
+            
         response = self.client.models.generate_content(
             model="gemini-2.0-flash",
             contents=contents,
@@ -49,6 +80,9 @@ class AIModel:
 
         )).text
         
+        # Prevent clutter from local download
+        if content_path: os.remove(content_path)
+        
         if log:
             os.makedirs("output", exist_ok=True)
             f = open(f"output/{time.strftime("%Y-%m-%d--%H-%M-%S")}.md", "w")
@@ -56,6 +90,13 @@ class AIModel:
             f.close()
         
         return response
+    
+def uri_validator(uri):
+    try:
+        result = urllib.parse.urlparse(uri)
+        return all([result.scheme, result.netloc])
+    except AttributeError:
+        return False
 
 '''
 Have to recheck the cached list after the 20th to see if gemini 2.0 has caching
