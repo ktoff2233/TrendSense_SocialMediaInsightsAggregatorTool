@@ -1,0 +1,1589 @@
+[
+    {
+        "entryId": "tweet-1890904980917223558",
+        "sortIndex": "1890935558809583606",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890904980917223558",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjo3NTE3MjIy",
+                                    "rest_id": "7517222",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": true,
+                                    "profile_image_shape": "Square",
+                                    "legacy": {
+                                        "can_dm": false,
+                                        "can_media_tag": false,
+                                        "created_at": "Mon Jul 16 21:38:03 +0000 2007",
+                                        "default_profile": false,
+                                        "default_profile_image": false,
+                                        "description": "| Raw: Mondays at 8ET/5PT on Netflix \n| NXT: Tuesdays at 8ET/7CT on The CW \n| SmackDown: Fridays at 8ET/7CT on USA Network",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            },
+                                            "url": {
+                                                "urls": [
+                                                    {
+                                                        "display_url": "ticketmaster.com/wwe-wrestleman\u2026",
+                                                        "expanded_url": "https://www.ticketmaster.com/wwe-wrestlemania-tickets/artist/853853",
+                                                        "url": "https://t.co/Zx77stwPfR",
+                                                        "indices": [
+                                                            0,
+                                                            23
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 2098,
+                                        "followers_count": 14445180,
+                                        "friends_count": 394,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 19274,
+                                        "location": "Stamford, CT",
+                                        "media_count": 140667,
+                                        "name": "WWE",
+                                        "normal_followers_count": 14445180,
+                                        "pinned_tweet_ids_str": [
+                                            "1890849531102654951"
+                                        ],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/7517222/1738509690",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1383079031805972485/3sWoMX-R_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "WWE",
+                                        "statuses_count": 349070,
+                                        "translator_type": "regular",
+                                        "url": "https://t.co/Zx77stwPfR",
+                                        "verified": false,
+                                        "verified_type": "Business",
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    },
+                                    "professional": {
+                                        "rest_id": "1496575128892751880",
+                                        "professional_type": "Business",
+                                        "category": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890904980917223558"
+                            ],
+                            "editable_until_msecs": "1739665453000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "868908",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://grabyo.com\" rel=\"nofollow\">Grabyo</a>",
+                        "legacy": {
+                            "bookmark_count": 1597,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 23:24:13 +0000 2025",
+                            "conversation_id_str": "1890904980917223558",
+                            "display_text_range": [
+                                0,
+                                116
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/CzwfTtKOL9",
+                                        "expanded_url": "https://x.com/WWE/status/1890904980917223558/video/1",
+                                        "id_str": "1890904909198831618",
+                                        "indices": [
+                                            117,
+                                            140
+                                        ],
+                                        "media_key": "13_1890904909198831618",
+                                        "media_url_https": "https://pbs.twimg.com/media/Gj3YB8SXcAAUZIA.jpg",
+                                        "type": "video",
+                                        "url": "https://t.co/CzwfTtKOL9",
+                                        "additional_media_info": {
+                                            "monetizable": false
+                                        },
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1080,
+                                                "w": 1920,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 675,
+                                                "w": 1200,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 383,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1080,
+                                            "width": 1920,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                16,
+                                                9
+                                            ],
+                                            "duration_millis": 42368,
+                                            "variants": [
+                                                {
+                                                    "content_type": "application/x-mpegURL",
+                                                    "url": "https://video.twimg.com/amplify_video/1890904909198831618/pl/u0goUqSTawCHH3OK.m3u8?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 288000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890904909198831618/vid/avc1/480x270/iVaYSsQ9-ERbY3OZ.mp4?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 832000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890904909198831618/vid/avc1/640x360/wdFIWco2QNekV05o.mp4?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 2176000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890904909198831618/vid/avc1/1280x720/fdLj1no_oiawBQso.mp4?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 10368000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890904909198831618/vid/avc1/1920x1080/kS8WVmhHwOP0sazu.mp4?tag=16"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [
+                                    {
+                                        "id_str": "716025846482362368",
+                                        "name": "Stephanie Vaquer",
+                                        "screen_name": "Steph_Vaquer",
+                                        "indices": [
+                                            89,
+                                            102
+                                        ]
+                                    }
+                                ],
+                                "urls": [],
+                                "hashtags": [
+                                    {
+                                        "indices": [
+                                            45,
+                                            52
+                                        ],
+                                        "text": "WWENXT"
+                                    },
+                                    {
+                                        "indices": [
+                                            103,
+                                            116
+                                        ],
+                                        "text": "VengeanceDay"
+                                    }
+                                ],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/CzwfTtKOL9",
+                                        "expanded_url": "https://x.com/WWE/status/1890904980917223558/video/1",
+                                        "id_str": "1890904909198831618",
+                                        "indices": [
+                                            117,
+                                            140
+                                        ],
+                                        "media_key": "13_1890904909198831618",
+                                        "media_url_https": "https://pbs.twimg.com/media/Gj3YB8SXcAAUZIA.jpg",
+                                        "type": "video",
+                                        "url": "https://t.co/CzwfTtKOL9",
+                                        "additional_media_info": {
+                                            "monetizable": false
+                                        },
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1080,
+                                                "w": 1920,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 675,
+                                                "w": 1200,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 383,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1080,
+                                            "width": 1920,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                16,
+                                                9
+                                            ],
+                                            "duration_millis": 42368,
+                                            "variants": [
+                                                {
+                                                    "content_type": "application/x-mpegURL",
+                                                    "url": "https://video.twimg.com/amplify_video/1890904909198831618/pl/u0goUqSTawCHH3OK.m3u8?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 288000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890904909198831618/vid/avc1/480x270/iVaYSsQ9-ERbY3OZ.mp4?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 832000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890904909198831618/vid/avc1/640x360/wdFIWco2QNekV05o.mp4?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 2176000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890904909198831618/vid/avc1/1280x720/fdLj1no_oiawBQso.mp4?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 10368000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890904909198831618/vid/avc1/1920x1080/kS8WVmhHwOP0sazu.mp4?tag=16"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 26182,
+                            "favorited": false,
+                            "full_text": "AND NEWWWWWWWW!\n\nSTEPHANIE VAQUER IS THE NEW #WWENXT WOMEN'S NORTH AMERICAN CHAMPION!!!\n\n@Steph_Vaquer #VengeanceDay https://t.co/CzwfTtKOL9",
+                            "is_quote_status": false,
+                            "lang": "en",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 688,
+                            "reply_count": 468,
+                            "retweet_count": 4128,
+                            "retweeted": false,
+                            "user_id_str": "7517222",
+                            "id_str": "1890904980917223558"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 17,
+                            "endIndex": 26
+                        },
+                        {
+                            "startIndex": 27,
+                            "endIndex": 33
+                        },
+                        {
+                            "startIndex": 96,
+                            "endIndex": 102
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgACX0bZutMG73sLAAMAAAAQU3RlcGhhbmllIFZhcXVlcgoABTN56kBa5TTYCAAGAAAAAQoAB9wc3mrwffH0AAAAAAA="
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890905784696905989",
+        "sortIndex": "1890935558809583596",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890905784696905989",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxMzI3NjMwNzgyMDM1MzQxMzE0",
+                                    "rest_id": "1327630782035341314",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": true,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": true,
+                                        "can_media_tag": false,
+                                        "created_at": "Sat Nov 14 15:13:47 +0000 2020",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "Follow If You Like Wrestling. Official | wrestleops1910@gmail.com",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            },
+                                            "url": {
+                                                "urls": [
+                                                    {
+                                                        "display_url": "docs.google.com/spreadsheets/u\u2026",
+                                                        "expanded_url": "http://docs.google.com/spreadsheets/u/0/d/1HFii9B644ZjZxsdYAPCEjzf1QU1L8z5aQrSUvsO9BzU/htmlview#gid=",
+                                                        "url": "https://t.co/Duwrvn4qGZ",
+                                                        "indices": [
+                                                            0,
+                                                            23
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 90278,
+                                        "followers_count": 354539,
+                                        "friends_count": 602,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 763,
+                                        "location": "",
+                                        "media_count": 11540,
+                                        "name": "Wrestle Ops",
+                                        "normal_followers_count": 354539,
+                                        "pinned_tweet_ids_str": [],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1327630782035341314/1722036375",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1425648404072370180/hGR0Yxlv_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "WrestleOps",
+                                        "statuses_count": 26958,
+                                        "translator_type": "none",
+                                        "url": "https://t.co/Duwrvn4qGZ",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    },
+                                    "professional": {
+                                        "rest_id": "1460696588012212224",
+                                        "professional_type": "Creator",
+                                        "category": [
+                                            {
+                                                "id": 15,
+                                                "name": "Entertainment & Recreation",
+                                                "icon_name": "IconBriefcaseStroke"
+                                            }
+                                        ]
+                                    },
+                                    "super_follow_eligible": true
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890905784696905989"
+                            ],
+                            "editable_until_msecs": "1739665645000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "218821",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+                        "legacy": {
+                            "bookmark_count": 279,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 23:27:25 +0000 2025",
+                            "conversation_id_str": "1890905784696905989",
+                            "display_text_range": [
+                                0,
+                                98
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/WOKgL7yi5u",
+                                        "expanded_url": "https://x.com/WrestleOps/status/1890905784696905989/photo/1",
+                                        "id_str": "1890905779718258689",
+                                        "indices": [
+                                            99,
+                                            122
+                                        ],
+                                        "media_key": "3_1890905779718258689",
+                                        "media_url_https": "https://pbs.twimg.com/media/Gj3YycfXAAE76UA.jpg",
+                                        "type": "photo",
+                                        "url": "https://t.co/WOKgL7yi5u",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "features": {
+                                            "large": {
+                                                "faces": [
+                                                    {
+                                                        "x": 483,
+                                                        "y": 84,
+                                                        "h": 144,
+                                                        "w": 144
+                                                    }
+                                                ]
+                                            },
+                                            "medium": {
+                                                "faces": [
+                                                    {
+                                                        "x": 449,
+                                                        "y": 78,
+                                                        "h": 133,
+                                                        "w": 133
+                                                    }
+                                                ]
+                                            },
+                                            "small": {
+                                                "faces": [
+                                                    {
+                                                        "x": 254,
+                                                        "y": 44,
+                                                        "h": 75,
+                                                        "w": 75
+                                                    }
+                                                ]
+                                            },
+                                            "orig": {
+                                                "faces": [
+                                                    {
+                                                        "x": 483,
+                                                        "y": 84,
+                                                        "h": 144,
+                                                        "w": 144
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 722,
+                                                "w": 1290,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 672,
+                                                "w": 1200,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 381,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 722,
+                                            "width": 1290,
+                                            "focus_rects": [
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 1289,
+                                                    "h": 722
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 722,
+                                                    "h": 722
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 633,
+                                                    "h": 722
+                                                },
+                                                {
+                                                    "x": 45,
+                                                    "y": 0,
+                                                    "w": 361,
+                                                    "h": 722
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 1290,
+                                                    "h": 722
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [
+                                    {
+                                        "indices": [
+                                            85,
+                                            98
+                                        ],
+                                        "text": "VengeanceDay"
+                                    }
+                                ],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/WOKgL7yi5u",
+                                        "expanded_url": "https://x.com/WrestleOps/status/1890905784696905989/photo/1",
+                                        "id_str": "1890905779718258689",
+                                        "indices": [
+                                            99,
+                                            122
+                                        ],
+                                        "media_key": "3_1890905779718258689",
+                                        "media_url_https": "https://pbs.twimg.com/media/Gj3YycfXAAE76UA.jpg",
+                                        "type": "photo",
+                                        "url": "https://t.co/WOKgL7yi5u",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "features": {
+                                            "large": {
+                                                "faces": [
+                                                    {
+                                                        "x": 483,
+                                                        "y": 84,
+                                                        "h": 144,
+                                                        "w": 144
+                                                    }
+                                                ]
+                                            },
+                                            "medium": {
+                                                "faces": [
+                                                    {
+                                                        "x": 449,
+                                                        "y": 78,
+                                                        "h": 133,
+                                                        "w": 133
+                                                    }
+                                                ]
+                                            },
+                                            "small": {
+                                                "faces": [
+                                                    {
+                                                        "x": 254,
+                                                        "y": 44,
+                                                        "h": 75,
+                                                        "w": 75
+                                                    }
+                                                ]
+                                            },
+                                            "orig": {
+                                                "faces": [
+                                                    {
+                                                        "x": 483,
+                                                        "y": 84,
+                                                        "h": 144,
+                                                        "w": 144
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 722,
+                                                "w": 1290,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 672,
+                                                "w": 1200,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 381,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 722,
+                                            "width": 1290,
+                                            "focus_rects": [
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 1289,
+                                                    "h": 722
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 722,
+                                                    "h": 722
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 633,
+                                                    "h": 722
+                                                },
+                                                {
+                                                    "x": 45,
+                                                    "y": 0,
+                                                    "w": 361,
+                                                    "h": 722
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 1290,
+                                                    "h": 722
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 10617,
+                            "favorited": false,
+                            "full_text": "Stephanie Vaquer is now the first ever South American born Champion in WWE history.\n\n#VengeanceDay https://t.co/WOKgL7yi5u",
+                            "is_quote_status": false,
+                            "lang": "en",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 75,
+                            "reply_count": 94,
+                            "retweet_count": 961,
+                            "retweeted": false,
+                            "user_id_str": "1327630782035341314",
+                            "id_str": "1890905784696905989"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 0,
+                            "endIndex": 9
+                        },
+                        {
+                            "startIndex": 10,
+                            "endIndex": 16
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgACX0bZutMG73sLAAMAAAAQU3RlcGhhbmllIFZhcXVlcgoABTN56kBa5TTYCAAGAAAAAQoAB9wc3mrwffH0AAAAAAA="
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890904991784681694",
+        "sortIndex": "1890935558809583586",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890904991784681694",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxMzI3NjMwNzgyMDM1MzQxMzE0",
+                                    "rest_id": "1327630782035341314",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": true,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": true,
+                                        "can_media_tag": false,
+                                        "created_at": "Sat Nov 14 15:13:47 +0000 2020",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "Follow If You Like Wrestling. Official | wrestleops1910@gmail.com",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            },
+                                            "url": {
+                                                "urls": [
+                                                    {
+                                                        "display_url": "docs.google.com/spreadsheets/u\u2026",
+                                                        "expanded_url": "http://docs.google.com/spreadsheets/u/0/d/1HFii9B644ZjZxsdYAPCEjzf1QU1L8z5aQrSUvsO9BzU/htmlview#gid=",
+                                                        "url": "https://t.co/Duwrvn4qGZ",
+                                                        "indices": [
+                                                            0,
+                                                            23
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 90278,
+                                        "followers_count": 354539,
+                                        "friends_count": 602,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 763,
+                                        "location": "",
+                                        "media_count": 11540,
+                                        "name": "Wrestle Ops",
+                                        "normal_followers_count": 354539,
+                                        "pinned_tweet_ids_str": [],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1327630782035341314/1722036375",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1425648404072370180/hGR0Yxlv_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "WrestleOps",
+                                        "statuses_count": 26958,
+                                        "translator_type": "none",
+                                        "url": "https://t.co/Duwrvn4qGZ",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    },
+                                    "professional": {
+                                        "rest_id": "1460696588012212224",
+                                        "professional_type": "Creator",
+                                        "category": [
+                                            {
+                                                "id": 15,
+                                                "name": "Entertainment & Recreation",
+                                                "icon_name": "IconBriefcaseStroke"
+                                            }
+                                        ]
+                                    },
+                                    "super_follow_eligible": true
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890904991784681694"
+                            ],
+                            "editable_until_msecs": "1739665456000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "276705",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+                        "legacy": {
+                            "bookmark_count": 405,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 23:24:16 +0000 2025",
+                            "conversation_id_str": "1890904991784681694",
+                            "display_text_range": [
+                                0,
+                                88
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/PbGiKAdAI6",
+                                        "expanded_url": "https://x.com/WrestleOps/status/1890904991784681694/photo/1",
+                                        "id_str": "1890904987921719296",
+                                        "indices": [
+                                            89,
+                                            112
+                                        ],
+                                        "media_key": "3_1890904987921719296",
+                                        "media_url_https": "https://pbs.twimg.com/media/Gj3YEW0WoAA8UkK.jpg",
+                                        "type": "photo",
+                                        "url": "https://t.co/PbGiKAdAI6",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "features": {
+                                            "large": {
+                                                "faces": [
+                                                    {
+                                                        "x": 431,
+                                                        "y": 326,
+                                                        "h": 154,
+                                                        "w": 154
+                                                    }
+                                                ]
+                                            },
+                                            "medium": {
+                                                "faces": [
+                                                    {
+                                                        "x": 431,
+                                                        "y": 326,
+                                                        "h": 154,
+                                                        "w": 154
+                                                    }
+                                                ]
+                                            },
+                                            "small": {
+                                                "faces": [
+                                                    {
+                                                        "x": 254,
+                                                        "y": 192,
+                                                        "h": 91,
+                                                        "w": 91
+                                                    }
+                                                ]
+                                            },
+                                            "orig": {
+                                                "faces": [
+                                                    {
+                                                        "x": 431,
+                                                        "y": 326,
+                                                        "h": 154,
+                                                        "w": 154
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 662,
+                                                "w": 1150,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 662,
+                                                "w": 1150,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 391,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 662,
+                                            "width": 1150,
+                                            "focus_rects": [
+                                                {
+                                                    "x": 0,
+                                                    "y": 18,
+                                                    "w": 1150,
+                                                    "h": 644
+                                                },
+                                                {
+                                                    "x": 157,
+                                                    "y": 0,
+                                                    "w": 662,
+                                                    "h": 662
+                                                },
+                                                {
+                                                    "x": 198,
+                                                    "y": 0,
+                                                    "w": 581,
+                                                    "h": 662
+                                                },
+                                                {
+                                                    "x": 323,
+                                                    "y": 0,
+                                                    "w": 331,
+                                                    "h": 662
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 1150,
+                                                    "h": 662
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [
+                                    {
+                                        "indices": [
+                                            75,
+                                            88
+                                        ],
+                                        "text": "VengeanceDay"
+                                    }
+                                ],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/PbGiKAdAI6",
+                                        "expanded_url": "https://x.com/WrestleOps/status/1890904991784681694/photo/1",
+                                        "id_str": "1890904987921719296",
+                                        "indices": [
+                                            89,
+                                            112
+                                        ],
+                                        "media_key": "3_1890904987921719296",
+                                        "media_url_https": "https://pbs.twimg.com/media/Gj3YEW0WoAA8UkK.jpg",
+                                        "type": "photo",
+                                        "url": "https://t.co/PbGiKAdAI6",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "features": {
+                                            "large": {
+                                                "faces": [
+                                                    {
+                                                        "x": 431,
+                                                        "y": 326,
+                                                        "h": 154,
+                                                        "w": 154
+                                                    }
+                                                ]
+                                            },
+                                            "medium": {
+                                                "faces": [
+                                                    {
+                                                        "x": 431,
+                                                        "y": 326,
+                                                        "h": 154,
+                                                        "w": 154
+                                                    }
+                                                ]
+                                            },
+                                            "small": {
+                                                "faces": [
+                                                    {
+                                                        "x": 254,
+                                                        "y": 192,
+                                                        "h": 91,
+                                                        "w": 91
+                                                    }
+                                                ]
+                                            },
+                                            "orig": {
+                                                "faces": [
+                                                    {
+                                                        "x": 431,
+                                                        "y": 326,
+                                                        "h": 154,
+                                                        "w": 154
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 662,
+                                                "w": 1150,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 662,
+                                                "w": 1150,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 391,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 662,
+                                            "width": 1150,
+                                            "focus_rects": [
+                                                {
+                                                    "x": 0,
+                                                    "y": 18,
+                                                    "w": 1150,
+                                                    "h": 644
+                                                },
+                                                {
+                                                    "x": 157,
+                                                    "y": 0,
+                                                    "w": 662,
+                                                    "h": 662
+                                                },
+                                                {
+                                                    "x": 198,
+                                                    "y": 0,
+                                                    "w": 581,
+                                                    "h": 662
+                                                },
+                                                {
+                                                    "x": 323,
+                                                    "y": 0,
+                                                    "w": 331,
+                                                    "h": 662
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 1150,
+                                                    "h": 662
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 16892,
+                            "favorited": false,
+                            "full_text": "AND NEW\n\nStephanie Vaquer is the NEW NXT Women\u2019s North American Champion!\n\n#VengeanceDay https://t.co/PbGiKAdAI6",
+                            "is_quote_status": false,
+                            "lang": "en",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 138,
+                            "reply_count": 99,
+                            "retweet_count": 1206,
+                            "retweeted": false,
+                            "user_id_str": "1327630782035341314",
+                            "id_str": "1890904991784681694"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 9,
+                            "endIndex": 18
+                        },
+                        {
+                            "startIndex": 19,
+                            "endIndex": 25
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgACX0bZutMG73sLAAMAAAAQU3RlcGhhbmllIFZhcXVlcgoABTN56kBa5TTYCAAGAAAAAQoAB9wc3mrwffH0AAAAAAA="
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890904718446104816",
+        "sortIndex": "1890935558809583576",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890904718446104816",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoyOTYwMzExMTc=",
+                                    "rest_id": "296031117",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": true,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": true,
+                                        "can_media_tag": false,
+                                        "created_at": "Tue May 10 02:36:03 +0000 2011",
+                                        "default_profile": false,
+                                        "default_profile_image": false,
+                                        "description": "Pr\u00f3ximo PPV/PLE: #VengeanceDay - #AEWGrandSlam / Comentarios de WWE-AEW cuando nos acordamos. \n\nA veces nos ponemos muy orates.",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            },
+                                            "url": {
+                                                "urls": [
+                                                    {
+                                                        "display_url": "linkr.bio/TIMWrestling",
+                                                        "expanded_url": "https://linkr.bio/TIMWrestling",
+                                                        "url": "https://t.co/hn6kluloYJ",
+                                                        "indices": [
+                                                            0,
+                                                            23
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 6734,
+                                        "followers_count": 19434,
+                                        "friends_count": 759,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 63,
+                                        "location": "Chile",
+                                        "media_count": 36770,
+                                        "name": "EL TIM",
+                                        "normal_followers_count": 19434,
+                                        "pinned_tweet_ids_str": [
+                                            "1890843196713771373"
+                                        ],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/296031117/1692968139",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1741788550301958144/0UMepsj2_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "TIMWrestling",
+                                        "statuses_count": 243762,
+                                        "translator_type": "none",
+                                        "url": "https://t.co/hn6kluloYJ",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    },
+                                    "professional": {
+                                        "rest_id": "1707945157880840246",
+                                        "professional_type": "Creator",
+                                        "category": [
+                                            {
+                                                "id": 934,
+                                                "name": "Social Media Influencer",
+                                                "icon_name": "IconBriefcaseStroke"
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890904718446104816"
+                            ],
+                            "editable_until_msecs": "1739665390000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "41620",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"https://twitter.com\" rel=\"nofollow\">TweetDeck Web App</a>",
+                        "legacy": {
+                            "bookmark_count": 55,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 23:23:10 +0000 2025",
+                            "conversation_id_str": "1890904718446104816",
+                            "display_text_range": [
+                                0,
+                                121
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/O3M70U6HKo",
+                                        "expanded_url": "https://x.com/TIMWrestling/status/1890904718446104816/photo/1",
+                                        "id_str": "1890904667095248896",
+                                        "indices": [
+                                            122,
+                                            145
+                                        ],
+                                        "media_key": "3_1890904667095248896",
+                                        "media_url_https": "https://pbs.twimg.com/media/Gj3XxrpXMAAGpeW.jpg",
+                                        "type": "photo",
+                                        "url": "https://t.co/O3M70U6HKo",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "features": {
+                                            "large": {
+                                                "faces": [
+                                                    {
+                                                        "x": 395,
+                                                        "y": 236,
+                                                        "h": 204,
+                                                        "w": 204
+                                                    }
+                                                ]
+                                            },
+                                            "medium": {
+                                                "faces": [
+                                                    {
+                                                        "x": 254,
+                                                        "y": 151,
+                                                        "h": 131,
+                                                        "w": 131
+                                                    }
+                                                ]
+                                            },
+                                            "small": {
+                                                "faces": [
+                                                    {
+                                                        "x": 143,
+                                                        "y": 86,
+                                                        "h": 74,
+                                                        "w": 74
+                                                    }
+                                                ]
+                                            },
+                                            "orig": {
+                                                "faces": [
+                                                    {
+                                                        "x": 395,
+                                                        "y": 236,
+                                                        "h": 204,
+                                                        "w": 204
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 960,
+                                                "w": 1866,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 617,
+                                                "w": 1200,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 350,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 960,
+                                            "width": 1866,
+                                            "focus_rects": [
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 1714,
+                                                    "h": 960
+                                                },
+                                                {
+                                                    "x": 32,
+                                                    "y": 0,
+                                                    "w": 960,
+                                                    "h": 960
+                                                },
+                                                {
+                                                    "x": 91,
+                                                    "y": 0,
+                                                    "w": 842,
+                                                    "h": 960
+                                                },
+                                                {
+                                                    "x": 272,
+                                                    "y": 0,
+                                                    "w": 480,
+                                                    "h": 960
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 1866,
+                                                    "h": 960
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [
+                                    {
+                                        "indices": [
+                                            100,
+                                            107
+                                        ],
+                                        "text": "WWENXT"
+                                    },
+                                    {
+                                        "indices": [
+                                            108,
+                                            121
+                                        ],
+                                        "text": "VengeanceDay"
+                                    }
+                                ],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/O3M70U6HKo",
+                                        "expanded_url": "https://x.com/TIMWrestling/status/1890904718446104816/photo/1",
+                                        "id_str": "1890904667095248896",
+                                        "indices": [
+                                            122,
+                                            145
+                                        ],
+                                        "media_key": "3_1890904667095248896",
+                                        "media_url_https": "https://pbs.twimg.com/media/Gj3XxrpXMAAGpeW.jpg",
+                                        "type": "photo",
+                                        "url": "https://t.co/O3M70U6HKo",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "features": {
+                                            "large": {
+                                                "faces": [
+                                                    {
+                                                        "x": 395,
+                                                        "y": 236,
+                                                        "h": 204,
+                                                        "w": 204
+                                                    }
+                                                ]
+                                            },
+                                            "medium": {
+                                                "faces": [
+                                                    {
+                                                        "x": 254,
+                                                        "y": 151,
+                                                        "h": 131,
+                                                        "w": 131
+                                                    }
+                                                ]
+                                            },
+                                            "small": {
+                                                "faces": [
+                                                    {
+                                                        "x": 143,
+                                                        "y": 86,
+                                                        "h": 74,
+                                                        "w": 74
+                                                    }
+                                                ]
+                                            },
+                                            "orig": {
+                                                "faces": [
+                                                    {
+                                                        "x": 395,
+                                                        "y": 236,
+                                                        "h": 204,
+                                                        "w": 204
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 960,
+                                                "w": 1866,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 617,
+                                                "w": 1200,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 350,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 960,
+                                            "width": 1866,
+                                            "focus_rects": [
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 1714,
+                                                    "h": 960
+                                                },
+                                                {
+                                                    "x": 32,
+                                                    "y": 0,
+                                                    "w": 960,
+                                                    "h": 960
+                                                },
+                                                {
+                                                    "x": 91,
+                                                    "y": 0,
+                                                    "w": 842,
+                                                    "h": 960
+                                                },
+                                                {
+                                                    "x": 272,
+                                                    "y": 0,
+                                                    "w": 480,
+                                                    "h": 960
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 1866,
+                                                    "h": 960
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 2919,
+                            "favorited": false,
+                            "full_text": "SIIIIIIIIIIIIII CTMMMMMMMMMMMMMMMMMMMMMMMMMMMM STEPHANIE VAQUER ES LA NUEVA CAMPEONA NORTEAMERICANA #WWENXT #VengeanceDay https://t.co/O3M70U6HKo",
+                            "is_quote_status": false,
+                            "lang": "es",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 30,
+                            "reply_count": 51,
+                            "retweet_count": 401,
+                            "retweeted": false,
+                            "user_id_str": "296031117",
+                            "id_str": "1890904718446104816"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 47,
+                            "endIndex": 56
+                        },
+                        {
+                            "startIndex": 57,
+                            "endIndex": 63
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgACX0bZutMG73sLAAMAAAAQU3RlcGhhbmllIFZhcXVlcgoABTN56kBa5TTYCAAGAAAAAQoAB9wc3mrwffH0AAAAAAA="
+                    }
+                }
+            }
+        }
+    }
+]

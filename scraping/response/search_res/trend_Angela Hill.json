@@ -1,0 +1,1104 @@
+[
+    {
+        "entryId": "tweet-1890909719914594426",
+        "sortIndex": "1890935739026243574",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890909719914594426",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxNjY4MTIzNzMzNTkwOTMzNTA1",
+                                    "rest_id": "1668123733590933505",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": false,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": false,
+                                        "can_media_tag": true,
+                                        "created_at": "Mon Jun 12 05:11:14 +0000 2023",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "ROAD TO UFC LIGHTWEIGHT CHAMPIONSHIP \ud83e\udd47@MMAFIGHTCLIPZZ",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 39528,
+                                        "followers_count": 7194,
+                                        "friends_count": 564,
+                                        "has_custom_timelines": false,
+                                        "is_translator": false,
+                                        "listed_count": 21,
+                                        "location": "",
+                                        "media_count": 5810,
+                                        "name": "DIRTY DICK DO BRONXX \ud83c\udde7\ud83c\uddf7\ud83d\udde3\ufe0f",
+                                        "normal_followers_count": 7194,
+                                        "pinned_tweet_ids_str": [
+                                            "1869071051344494742"
+                                        ],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1668123733590933505/1732433124",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1879409455718100992/eIfg5Bzy_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "xNIGHTMAREZZx",
+                                        "statuses_count": 19570,
+                                        "translator_type": "none",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890909719914594426"
+                            ],
+                            "editable_until_msecs": "1739666583000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "821",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+                        "legacy": {
+                            "bookmark_count": 0,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 23:43:03 +0000 2025",
+                            "conversation_id_str": "1890909719914594426",
+                            "display_text_range": [
+                                0,
+                                32
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/X9cb4PD27c",
+                                        "expanded_url": "https://x.com/xNIGHTMAREZZx/status/1890909719914594426/photo/1",
+                                        "ext_alt_text": "Praying Crying GIF",
+                                        "id_str": "1890909714025775104",
+                                        "indices": [
+                                            33,
+                                            56
+                                        ],
+                                        "media_key": "16_1890909714025775104",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj3cXc7XgAAJ3Ke.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/X9cb4PD27c",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 182,
+                                                "w": 220,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 182,
+                                                "w": 220,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 182,
+                                                "w": 220,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 182,
+                                            "width": 220,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                110,
+                                                91
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj3cXc7XgAAJ3Ke.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/X9cb4PD27c",
+                                        "expanded_url": "https://x.com/xNIGHTMAREZZx/status/1890909719914594426/photo/1",
+                                        "ext_alt_text": "Praying Crying GIF",
+                                        "id_str": "1890909714025775104",
+                                        "indices": [
+                                            33,
+                                            56
+                                        ],
+                                        "media_key": "16_1890909714025775104",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj3cXc7XgAAJ3Ke.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/X9cb4PD27c",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 182,
+                                                "w": 220,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 182,
+                                                "w": 220,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 182,
+                                                "w": 220,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 182,
+                                            "width": 220,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                110,
+                                                91
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj3cXc7XgAAJ3Ke.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 18,
+                            "favorited": false,
+                            "full_text": "Angela hill kept my parlay alive https://t.co/X9cb4PD27c",
+                            "is_quote_status": false,
+                            "lang": "en",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 0,
+                            "reply_count": 6,
+                            "retweet_count": 1,
+                            "retweeted": false,
+                            "user_id_str": "1668123733590933505",
+                            "id_str": "1890909719914594426"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 0,
+                            "endIndex": 6
+                        },
+                        {
+                            "startIndex": 7,
+                            "endIndex": 11
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgACeOmnmZPMyd4LAAMAAAALQW5nZWxhIEhpbGwKAAV1hS2zYUZ//QgABgAAAAEKAAfQlZY4H/GdeAAAAAAA"
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890908768361234629",
+        "sortIndex": "1890935739026243564",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890908768361234629",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxNzAxNDA0NzYzMTQzNjg4MTky",
+                                    "rest_id": "1701404763143688192",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": false,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": false,
+                                        "can_media_tag": true,
+                                        "created_at": "Tue Sep 12 01:18:13 +0000 2023",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "Breaking down everything from around the MMA world every Thursday at 10 AM! anchors: @podolskydanny and Dave DaCosta Podcast link:",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            },
+                                            "url": {
+                                                "urls": [
+                                                    {
+                                                        "display_url": "open.spotify.com/show/3RWhFfU0O\u2026",
+                                                        "expanded_url": "https://open.spotify.com/show/3RWhFfU0Ognage7l4Y4hqk?si=0a5b39c979a548c2",
+                                                        "url": "https://t.co/KQm7m9bQVc",
+                                                        "indices": [
+                                                            0,
+                                                            23
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 2452,
+                                        "followers_count": 564,
+                                        "friends_count": 677,
+                                        "has_custom_timelines": false,
+                                        "is_translator": false,
+                                        "listed_count": 0,
+                                        "location": "Philadelphia, PA",
+                                        "media_count": 554,
+                                        "name": "Tapout MMA Talk",
+                                        "normal_followers_count": 564,
+                                        "pinned_tweet_ids_str": [
+                                            "1762145417855205541"
+                                        ],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1701404763143688192/1702882601",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1745505903577624576/kYTSBKC2_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "TapoutMMATalk",
+                                        "statuses_count": 1997,
+                                        "translator_type": "none",
+                                        "url": "https://t.co/KQm7m9bQVc",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890908768361234629"
+                            ],
+                            "editable_until_msecs": "1739666356000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "1018",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+                        "legacy": {
+                            "bookmark_count": 0,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 23:39:16 +0000 2025",
+                            "conversation_id_str": "1890908768361234629",
+                            "display_text_range": [
+                                0,
+                                83
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/trFMHki3QX",
+                                        "expanded_url": "https://x.com/TapoutMMATalk/status/1890908768361234629/photo/1",
+                                        "id_str": "1890908710777606144",
+                                        "indices": [
+                                            84,
+                                            107
+                                        ],
+                                        "media_key": "3_1890908710777606144",
+                                        "media_url_https": "https://pbs.twimg.com/media/Gj3bdDiXUAA0bz1.jpg",
+                                        "type": "photo",
+                                        "url": "https://t.co/trFMHki3QX",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "features": {
+                                            "large": {
+                                                "faces": [
+                                                    {
+                                                        "x": 37,
+                                                        "y": 609,
+                                                        "h": 232,
+                                                        "w": 232
+                                                    },
+                                                    {
+                                                        "x": 544,
+                                                        "y": 228,
+                                                        "h": 386,
+                                                        "w": 386
+                                                    }
+                                                ]
+                                            },
+                                            "medium": {
+                                                "faces": [
+                                                    {
+                                                        "x": 37,
+                                                        "y": 609,
+                                                        "h": 232,
+                                                        "w": 232
+                                                    },
+                                                    {
+                                                        "x": 544,
+                                                        "y": 228,
+                                                        "h": 386,
+                                                        "w": 386
+                                                    }
+                                                ]
+                                            },
+                                            "small": {
+                                                "faces": [
+                                                    {
+                                                        "x": 20,
+                                                        "y": 345,
+                                                        "h": 131,
+                                                        "w": 131
+                                                    },
+                                                    {
+                                                        "x": 308,
+                                                        "y": 129,
+                                                        "h": 218,
+                                                        "w": 218
+                                                    }
+                                                ]
+                                            },
+                                            "orig": {
+                                                "faces": [
+                                                    {
+                                                        "x": 37,
+                                                        "y": 609,
+                                                        "h": 232,
+                                                        "w": 232
+                                                    },
+                                                    {
+                                                        "x": 544,
+                                                        "y": 228,
+                                                        "h": 386,
+                                                        "w": 386
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1062,
+                                                "w": 1200,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 1062,
+                                                "w": 1200,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 602,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1062,
+                                            "width": 1200,
+                                            "focus_rects": [
+                                                {
+                                                    "x": 0,
+                                                    "y": 114,
+                                                    "w": 1200,
+                                                    "h": 672
+                                                },
+                                                {
+                                                    "x": 138,
+                                                    "y": 0,
+                                                    "w": 1062,
+                                                    "h": 1062
+                                                },
+                                                {
+                                                    "x": 268,
+                                                    "y": 0,
+                                                    "w": 932,
+                                                    "h": 1062
+                                                },
+                                                {
+                                                    "x": 485,
+                                                    "y": 0,
+                                                    "w": 531,
+                                                    "h": 1062
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 1200,
+                                                    "h": 1062
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/trFMHki3QX",
+                                        "expanded_url": "https://x.com/TapoutMMATalk/status/1890908768361234629/photo/1",
+                                        "id_str": "1890908710777606144",
+                                        "indices": [
+                                            84,
+                                            107
+                                        ],
+                                        "media_key": "3_1890908710777606144",
+                                        "media_url_https": "https://pbs.twimg.com/media/Gj3bdDiXUAA0bz1.jpg",
+                                        "type": "photo",
+                                        "url": "https://t.co/trFMHki3QX",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "features": {
+                                            "large": {
+                                                "faces": [
+                                                    {
+                                                        "x": 37,
+                                                        "y": 609,
+                                                        "h": 232,
+                                                        "w": 232
+                                                    },
+                                                    {
+                                                        "x": 544,
+                                                        "y": 228,
+                                                        "h": 386,
+                                                        "w": 386
+                                                    }
+                                                ]
+                                            },
+                                            "medium": {
+                                                "faces": [
+                                                    {
+                                                        "x": 37,
+                                                        "y": 609,
+                                                        "h": 232,
+                                                        "w": 232
+                                                    },
+                                                    {
+                                                        "x": 544,
+                                                        "y": 228,
+                                                        "h": 386,
+                                                        "w": 386
+                                                    }
+                                                ]
+                                            },
+                                            "small": {
+                                                "faces": [
+                                                    {
+                                                        "x": 20,
+                                                        "y": 345,
+                                                        "h": 131,
+                                                        "w": 131
+                                                    },
+                                                    {
+                                                        "x": 308,
+                                                        "y": 129,
+                                                        "h": 218,
+                                                        "w": 218
+                                                    }
+                                                ]
+                                            },
+                                            "orig": {
+                                                "faces": [
+                                                    {
+                                                        "x": 37,
+                                                        "y": 609,
+                                                        "h": 232,
+                                                        "w": 232
+                                                    },
+                                                    {
+                                                        "x": 544,
+                                                        "y": 228,
+                                                        "h": 386,
+                                                        "w": 386
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1062,
+                                                "w": 1200,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 1062,
+                                                "w": 1200,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 602,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1062,
+                                            "width": 1200,
+                                            "focus_rects": [
+                                                {
+                                                    "x": 0,
+                                                    "y": 114,
+                                                    "w": 1200,
+                                                    "h": 672
+                                                },
+                                                {
+                                                    "x": 138,
+                                                    "y": 0,
+                                                    "w": 1062,
+                                                    "h": 1062
+                                                },
+                                                {
+                                                    "x": 268,
+                                                    "y": 0,
+                                                    "w": 932,
+                                                    "h": 1062
+                                                },
+                                                {
+                                                    "x": 485,
+                                                    "y": 0,
+                                                    "w": 531,
+                                                    "h": 1062
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 1200,
+                                                    "h": 1062
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 18,
+                            "favorited": false,
+                            "full_text": "Gregory Rodrigues and Angela Hill taking a photo together before their fights today https://t.co/trFMHki3QX",
+                            "is_quote_status": false,
+                            "lang": "en",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 0,
+                            "reply_count": 1,
+                            "retweet_count": 2,
+                            "retweeted": false,
+                            "user_id_str": "1701404763143688192",
+                            "id_str": "1890908768361234629"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 22,
+                            "endIndex": 28
+                        },
+                        {
+                            "startIndex": 29,
+                            "endIndex": 33
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgACeOmnmZPMyd4LAAMAAAALQW5nZWxhIEhpbGwKAAV1hS2zYUZ//QgABgAAAAEKAAfQlZY4H/GdeAAAAAAA"
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890880407719035232",
+        "sortIndex": "1890935739026243554",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890880407719035232",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxMzYxODMyOTYzNTQxODk3MjE4",
+                                    "rest_id": "1361832963541897218",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": true,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": true,
+                                        "can_media_tag": true,
+                                        "created_at": "Wed Feb 17 00:21:09 +0000 2021",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "Muay Thai Lover/MMA Enthusiast/Ex-Fighter/Combat Sports is life. Views are my own. \ud83c\uddf2\ud83c\uddfd \ud83c\uddfa\ud83c\uddf8 \ud83e\udd4a@cstodaynews |   @theMMAhomies",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 64257,
+                                        "followers_count": 2026,
+                                        "friends_count": 2629,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 5,
+                                        "location": "Los Angeles, CA",
+                                        "media_count": 5810,
+                                        "name": "TheMMAfoo\ud83e\udd89",
+                                        "normal_followers_count": 2026,
+                                        "pinned_tweet_ids_str": [
+                                            "1395942673844826114"
+                                        ],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1361832963541897218/1685668367",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1686499062558883843/xRmpochU_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "TheMMAfoo",
+                                        "statuses_count": 24654,
+                                        "translator_type": "none",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890880407719035232"
+                            ],
+                            "editable_until_msecs": "1739659594000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "6241",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+                        "legacy": {
+                            "bookmark_count": 0,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 21:46:34 +0000 2025",
+                            "conversation_id_str": "1890880407719035232",
+                            "display_text_range": [
+                                0,
+                                88
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/97oQ52uOPL",
+                                        "expanded_url": "https://x.com/TheMMAfoo/status/1890880407719035232/photo/1",
+                                        "ext_alt_text": "Lets Go GIF",
+                                        "id_str": "1890880401616551936",
+                                        "indices": [
+                                            89,
+                                            112
+                                        ],
+                                        "media_key": "16_1890880401616551936",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj3BtPsaQAAex2L.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/97oQ52uOPL",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 208,
+                                                "w": 500,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 208,
+                                                "w": 500,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 208,
+                                                "w": 500,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 208,
+                                            "width": 500,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                125,
+                                                52
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj3BtPsaQAAex2L.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [
+                                    {
+                                        "indices": [
+                                            76,
+                                            88
+                                        ],
+                                        "text": "UFCVegas102"
+                                    }
+                                ],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/97oQ52uOPL",
+                                        "expanded_url": "https://x.com/TheMMAfoo/status/1890880407719035232/photo/1",
+                                        "ext_alt_text": "Lets Go GIF",
+                                        "id_str": "1890880401616551936",
+                                        "indices": [
+                                            89,
+                                            112
+                                        ],
+                                        "media_key": "16_1890880401616551936",
+                                        "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/Gj3BtPsaQAAex2L.jpg",
+                                        "type": "animated_gif",
+                                        "url": "https://t.co/97oQ52uOPL",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 208,
+                                                "w": 500,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 208,
+                                                "w": 500,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 208,
+                                                "w": 500,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 208,
+                                            "width": 500,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                125,
+                                                52
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "bitrate": 0,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/tweet_video/Gj3BtPsaQAAex2L.mp4"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 39,
+                            "favorited": false,
+                            "full_text": "Grabiel Bonfim by sub\nAngela Hill by decision \nEdmen Shahbazyan by KO/TKO. \n#UFCVegas102 https://t.co/97oQ52uOPL",
+                            "is_quote_status": false,
+                            "lang": "ht",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 0,
+                            "reply_count": 13,
+                            "retweet_count": 0,
+                            "retweeted": false,
+                            "user_id_str": "1361832963541897218",
+                            "id_str": "1890880407719035232"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 22,
+                            "endIndex": 28
+                        },
+                        {
+                            "startIndex": 29,
+                            "endIndex": 33
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgACeOmnmZPMyd4LAAMAAAALQW5nZWxhIEhpbGwKAAV1hS2zYUZ//QgABgAAAAEKAAfQlZY4H/GdeAAAAAAA"
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890909390523281410",
+        "sortIndex": "1890935739026243544",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890909390523281410",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxNzM0OTkxNDQ0OTYyNjYwMzUy",
+                                    "rest_id": "1734991444962660352",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": false,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": false,
+                                        "can_media_tag": true,
+                                        "created_at": "Wed Dec 13 17:39:52 +0000 2023",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "@Yankees #RepBX @NYRangers @NYKnicks",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 7339,
+                                        "followers_count": 176,
+                                        "friends_count": 162,
+                                        "has_custom_timelines": false,
+                                        "is_translator": false,
+                                        "listed_count": 0,
+                                        "location": "161st St Bronx NY",
+                                        "media_count": 1598,
+                                        "name": "Big Papi LOCSTA",
+                                        "normal_followers_count": 176,
+                                        "pinned_tweet_ids_str": [
+                                            "1825016395593032176"
+                                        ],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1734991444962660352/1739633627",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1889751961416646656/QcVDvftX_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "DonRepBX",
+                                        "statuses_count": 9974,
+                                        "translator_type": "none",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890909390523281410"
+                            ],
+                            "editable_until_msecs": "1739666504000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "1218",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+                        "legacy": {
+                            "bookmark_count": 0,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 23:41:44 +0000 2025",
+                            "conversation_id_str": "1890909390523281410",
+                            "display_text_range": [
+                                0,
+                                53
+                            ],
+                            "entities": {
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "favorite_count": 17,
+                            "favorited": false,
+                            "full_text": "WOW ANgela hill won that? UFC is so damn rigged LMFAO",
+                            "is_quote_status": false,
+                            "lang": "en",
+                            "quote_count": 0,
+                            "reply_count": 4,
+                            "retweet_count": 1,
+                            "retweeted": false,
+                            "user_id_str": "1734991444962660352",
+                            "id_str": "1890909390523281410"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 4,
+                            "endIndex": 10
+                        },
+                        {
+                            "startIndex": 11,
+                            "endIndex": 15
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgACeOmnmZPMyd4LAAMAAAALQW5nZWxhIEhpbGwKAAV1hS2zYUZ//QgABgAAAAEKAAfQlZY4H/GdeAAAAAAA"
+                    }
+                }
+            }
+        }
+    }
+]

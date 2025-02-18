@@ -1,0 +1,1447 @@
+[
+    {
+        "entryId": "tweet-1890596414910066854",
+        "sortIndex": "1890935378462900214",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890596414910066854",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxNzc1NjY5MzkyNTUxODgyNzUy",
+                                    "rest_id": "1775669392551882752",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": false,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": true,
+                                        "can_media_tag": false,
+                                        "created_at": "Wed Apr 03 23:39:21 +0000 2024",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "Hufflepuff \ud83d\udc9b\ud83d\udda4\nWolfpack \ud83d\udc3a\nLiberal progresista.",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 32792,
+                                        "followers_count": 1291,
+                                        "friends_count": 557,
+                                        "has_custom_timelines": false,
+                                        "is_translator": false,
+                                        "listed_count": 0,
+                                        "location": "",
+                                        "media_count": 1024,
+                                        "name": "*furientino \\/",
+                                        "normal_followers_count": 1291,
+                                        "pinned_tweet_ids_str": [
+                                            "1890596414910066854"
+                                        ],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1775669392551882752/1737869839",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1890538751761293313/fPktzzVA_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "furientino",
+                                        "statuses_count": 21403,
+                                        "translator_type": "none",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890596414910066854"
+                            ],
+                            "editable_until_msecs": "1739591885000",
+                            "is_edit_eligible": false,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": true,
+                        "views": {
+                            "count": "343506",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/android\" rel=\"nofollow\">Twitter for Android</a>",
+                        "legacy": {
+                            "bookmark_count": 577,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 02:58:05 +0000 2025",
+                            "conversation_id_str": "1890596414910066854",
+                            "display_text_range": [
+                                0,
+                                121
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/ep9T8rnttI",
+                                        "expanded_url": "https://x.com/ffaqsuarez/status/1889763160028041226/video/1",
+                                        "id_str": "1889763095129559040",
+                                        "indices": [
+                                            98,
+                                            121
+                                        ],
+                                        "media_key": "13_1889763095129559040",
+                                        "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/1889763095129559040/img/2R33LKE3yHUEGmbJ.jpg",
+                                        "source_status_id_str": "1889763160028041226",
+                                        "source_user_id_str": "1158460281955258369",
+                                        "type": "video",
+                                        "url": "https://t.co/ep9T8rnttI",
+                                        "additional_media_info": {
+                                            "monetizable": false,
+                                            "source_user": {
+                                                "user_results": {
+                                                    "result": {
+                                                        "__typename": "User",
+                                                        "id": "VXNlcjoxMTU4NDYwMjgxOTU1MjU4MzY5",
+                                                        "rest_id": "1158460281955258369",
+                                                        "affiliates_highlighted_label": {},
+                                                        "has_graduated_access": true,
+                                                        "is_blue_verified": false,
+                                                        "profile_image_shape": "Circle",
+                                                        "legacy": {
+                                                            "can_dm": false,
+                                                            "can_media_tag": true,
+                                                            "created_at": "Mon Aug 05 19:30:29 +0000 2019",
+                                                            "default_profile": true,
+                                                            "default_profile_image": false,
+                                                            "description": "",
+                                                            "entities": {
+                                                                "description": {
+                                                                    "urls": []
+                                                                }
+                                                            },
+                                                            "fast_followers_count": 0,
+                                                            "favourites_count": 51596,
+                                                            "followers_count": 134,
+                                                            "friends_count": 156,
+                                                            "has_custom_timelines": true,
+                                                            "is_translator": false,
+                                                            "listed_count": 1,
+                                                            "location": "Dr. Manuel Belgrano, Argentina",
+                                                            "media_count": 301,
+                                                            "name": "facundo",
+                                                            "normal_followers_count": 134,
+                                                            "pinned_tweet_ids_str": [],
+                                                            "possibly_sensitive": false,
+                                                            "profile_banner_url": "https://pbs.twimg.com/profile_banners/1158460281955258369/1589068554",
+                                                            "profile_image_url_https": "https://pbs.twimg.com/profile_images/1806449755456729088/iCABM_k4_normal.jpg",
+                                                            "profile_interstitial_type": "",
+                                                            "screen_name": "ffaqsuarez",
+                                                            "statuses_count": 5663,
+                                                            "translator_type": "none",
+                                                            "verified": false,
+                                                            "want_retweets": false,
+                                                            "withheld_in_countries": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 720,
+                                                "w": 814,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 720,
+                                                "w": 814,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 601,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 720,
+                                            "width": 814,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                407,
+                                                360
+                                            ],
+                                            "duration_millis": 4933,
+                                            "variants": [
+                                                {
+                                                    "content_type": "application/x-mpegURL",
+                                                    "url": "https://video.twimg.com/amplify_video/1889763095129559040/pl/zc3nFf-U08TanG1W.m3u8?tag=14"
+                                                },
+                                                {
+                                                    "bitrate": 288000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1889763095129559040/vid/avc1/304x270/H7ILlc-Vs06cf3I_.mp4?tag=14"
+                                                },
+                                                {
+                                                    "bitrate": 832000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1889763095129559040/vid/avc1/406x360/eNZ8sWkO37Ns1Pag.mp4?tag=14"
+                                                },
+                                                {
+                                                    "bitrate": 2176000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1889763095129559040/vid/avc1/814x720/nsojVaZJebrkO2CK.mp4?tag=14"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/ep9T8rnttI",
+                                        "expanded_url": "https://x.com/ffaqsuarez/status/1889763160028041226/video/1",
+                                        "id_str": "1889763095129559040",
+                                        "indices": [
+                                            98,
+                                            121
+                                        ],
+                                        "media_key": "13_1889763095129559040",
+                                        "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/1889763095129559040/img/2R33LKE3yHUEGmbJ.jpg",
+                                        "source_status_id_str": "1889763160028041226",
+                                        "source_user_id_str": "1158460281955258369",
+                                        "type": "video",
+                                        "url": "https://t.co/ep9T8rnttI",
+                                        "additional_media_info": {
+                                            "monetizable": false,
+                                            "source_user": {
+                                                "user_results": {
+                                                    "result": {
+                                                        "__typename": "User",
+                                                        "id": "VXNlcjoxMTU4NDYwMjgxOTU1MjU4MzY5",
+                                                        "rest_id": "1158460281955258369",
+                                                        "affiliates_highlighted_label": {},
+                                                        "has_graduated_access": true,
+                                                        "is_blue_verified": false,
+                                                        "profile_image_shape": "Circle",
+                                                        "legacy": {
+                                                            "can_dm": false,
+                                                            "can_media_tag": true,
+                                                            "created_at": "Mon Aug 05 19:30:29 +0000 2019",
+                                                            "default_profile": true,
+                                                            "default_profile_image": false,
+                                                            "description": "",
+                                                            "entities": {
+                                                                "description": {
+                                                                    "urls": []
+                                                                }
+                                                            },
+                                                            "fast_followers_count": 0,
+                                                            "favourites_count": 51596,
+                                                            "followers_count": 134,
+                                                            "friends_count": 156,
+                                                            "has_custom_timelines": true,
+                                                            "is_translator": false,
+                                                            "listed_count": 1,
+                                                            "location": "Dr. Manuel Belgrano, Argentina",
+                                                            "media_count": 301,
+                                                            "name": "facundo",
+                                                            "normal_followers_count": 134,
+                                                            "pinned_tweet_ids_str": [],
+                                                            "possibly_sensitive": false,
+                                                            "profile_banner_url": "https://pbs.twimg.com/profile_banners/1158460281955258369/1589068554",
+                                                            "profile_image_url_https": "https://pbs.twimg.com/profile_images/1806449755456729088/iCABM_k4_normal.jpg",
+                                                            "profile_interstitial_type": "",
+                                                            "screen_name": "ffaqsuarez",
+                                                            "statuses_count": 5663,
+                                                            "translator_type": "none",
+                                                            "verified": false,
+                                                            "want_retweets": false,
+                                                            "withheld_in_countries": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 720,
+                                                "w": 814,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 720,
+                                                "w": 814,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 601,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 720,
+                                            "width": 814,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                407,
+                                                360
+                                            ],
+                                            "duration_millis": 4933,
+                                            "variants": [
+                                                {
+                                                    "content_type": "application/x-mpegURL",
+                                                    "url": "https://video.twimg.com/amplify_video/1889763095129559040/pl/zc3nFf-U08TanG1W.m3u8?tag=14"
+                                                },
+                                                {
+                                                    "bitrate": 288000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1889763095129559040/vid/avc1/304x270/H7ILlc-Vs06cf3I_.mp4?tag=14"
+                                                },
+                                                {
+                                                    "bitrate": 832000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1889763095129559040/vid/avc1/406x360/eNZ8sWkO37Ns1Pag.mp4?tag=14"
+                                                },
+                                                {
+                                                    "bitrate": 2176000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1889763095129559040/vid/avc1/814x720/nsojVaZJebrkO2CK.mp4?tag=14"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 33461,
+                            "favorited": false,
+                            "full_text": "Yo ri\u00e9ndome de como los  estaf\u00f3 el Javo hasta que me acuerdo que es el Presidente de la Rep\u00fablica\nhttps://t.co/ep9T8rnttI",
+                            "is_quote_status": false,
+                            "lang": "es",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 53,
+                            "reply_count": 22,
+                            "retweet_count": 4130,
+                            "retweeted": false,
+                            "user_id_str": "1775669392551882752",
+                            "id_str": "1890596414910066854"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 71,
+                            "endIndex": 81
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAEAAAAAAwAAgoAAQAAAAAAAAABCgACBiKeh3cOgVkLAAMAAAAKUHJlc2lkZW50ZQoABU1YHCN74nG7CAAGAAAAAQoAB/CzFiwd/r/3AAAAAAA="
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890815564131491911",
+        "sortIndex": "1890935378462900204",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890815564131491911",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxMTc3NTY3NTYyODk4NTMwMzA1",
+                                    "rest_id": "1177567562898530305",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": true,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": false,
+                                        "can_media_tag": true,
+                                        "created_at": "Fri Sep 27 12:56:08 +0000 2019",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "Hombre Gris",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 756,
+                                        "followers_count": 137338,
+                                        "friends_count": 907,
+                                        "has_custom_timelines": false,
+                                        "is_translator": false,
+                                        "listed_count": 101,
+                                        "location": "Parody",
+                                        "media_count": 8926,
+                                        "name": "Hombre Gris",
+                                        "normal_followers_count": 137338,
+                                        "pinned_tweet_ids_str": [
+                                            "1830680099043127490"
+                                        ],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1177567562898530305/1700936233",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1727841123303841792/MFMozXru_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "hombregrisxd",
+                                        "statuses_count": 11599,
+                                        "translator_type": "none",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890815564131491911"
+                            ],
+                            "editable_until_msecs": "1739644134000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": true,
+                        "views": {
+                            "count": "90602",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+                        "legacy": {
+                            "bookmark_count": 31,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 17:28:54 +0000 2025",
+                            "conversation_id_str": "1890815564131491911",
+                            "display_text_range": [
+                                0,
+                                144
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/JFzGERDwSS",
+                                        "expanded_url": "https://x.com/hombregrisxd/status/1890815564131491911/photo/1",
+                                        "id_str": "1890815555491282944",
+                                        "indices": [
+                                            145,
+                                            168
+                                        ],
+                                        "media_key": "3_1890815555491282944",
+                                        "media_url_https": "https://pbs.twimg.com/media/Gj2GutDXQAA831g.jpg",
+                                        "type": "photo",
+                                        "url": "https://t.co/JFzGERDwSS",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "features": {
+                                            "all": {
+                                                "tags": [
+                                                    {
+                                                        "user_id": "4020276615",
+                                                        "name": "Javier Milei",
+                                                        "screen_name": "JMilei",
+                                                        "type": "user"
+                                                    }
+                                                ]
+                                            },
+                                            "large": {
+                                                "faces": [
+                                                    {
+                                                        "x": 458,
+                                                        "y": 308,
+                                                        "h": 204,
+                                                        "w": 204
+                                                    }
+                                                ]
+                                            },
+                                            "medium": {
+                                                "faces": [
+                                                    {
+                                                        "x": 458,
+                                                        "y": 308,
+                                                        "h": 204,
+                                                        "w": 204
+                                                    }
+                                                ]
+                                            },
+                                            "small": {
+                                                "faces": [
+                                                    {
+                                                        "x": 279,
+                                                        "y": 187,
+                                                        "h": 124,
+                                                        "w": 124
+                                                    }
+                                                ]
+                                            },
+                                            "orig": {
+                                                "faces": [
+                                                    {
+                                                        "x": 458,
+                                                        "y": 308,
+                                                        "h": 204,
+                                                        "w": 204
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1112,
+                                                "w": 1116,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 1112,
+                                                "w": 1116,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 678,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1112,
+                                            "width": 1116,
+                                            "focus_rects": [
+                                                {
+                                                    "x": 0,
+                                                    "y": 50,
+                                                    "w": 1116,
+                                                    "h": 625
+                                                },
+                                                {
+                                                    "x": 4,
+                                                    "y": 0,
+                                                    "w": 1112,
+                                                    "h": 1112
+                                                },
+                                                {
+                                                    "x": 98,
+                                                    "y": 0,
+                                                    "w": 975,
+                                                    "h": 1112
+                                                },
+                                                {
+                                                    "x": 307,
+                                                    "y": 0,
+                                                    "w": 556,
+                                                    "h": 1112
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 1116,
+                                                    "h": 1112
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/JFzGERDwSS",
+                                        "expanded_url": "https://x.com/hombregrisxd/status/1890815564131491911/photo/1",
+                                        "id_str": "1890815555491282944",
+                                        "indices": [
+                                            145,
+                                            168
+                                        ],
+                                        "media_key": "3_1890815555491282944",
+                                        "media_url_https": "https://pbs.twimg.com/media/Gj2GutDXQAA831g.jpg",
+                                        "type": "photo",
+                                        "url": "https://t.co/JFzGERDwSS",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "features": {
+                                            "all": {
+                                                "tags": [
+                                                    {
+                                                        "user_id": "4020276615",
+                                                        "name": "Javier Milei",
+                                                        "screen_name": "JMilei",
+                                                        "type": "user"
+                                                    }
+                                                ]
+                                            },
+                                            "large": {
+                                                "faces": [
+                                                    {
+                                                        "x": 458,
+                                                        "y": 308,
+                                                        "h": 204,
+                                                        "w": 204
+                                                    }
+                                                ]
+                                            },
+                                            "medium": {
+                                                "faces": [
+                                                    {
+                                                        "x": 458,
+                                                        "y": 308,
+                                                        "h": 204,
+                                                        "w": 204
+                                                    }
+                                                ]
+                                            },
+                                            "small": {
+                                                "faces": [
+                                                    {
+                                                        "x": 279,
+                                                        "y": 187,
+                                                        "h": 124,
+                                                        "w": 124
+                                                    }
+                                                ]
+                                            },
+                                            "orig": {
+                                                "faces": [
+                                                    {
+                                                        "x": 458,
+                                                        "y": 308,
+                                                        "h": 204,
+                                                        "w": 204
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1112,
+                                                "w": 1116,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 1112,
+                                                "w": 1116,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 678,
+                                                "w": 680,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1112,
+                                            "width": 1116,
+                                            "focus_rects": [
+                                                {
+                                                    "x": 0,
+                                                    "y": 50,
+                                                    "w": 1116,
+                                                    "h": 625
+                                                },
+                                                {
+                                                    "x": 4,
+                                                    "y": 0,
+                                                    "w": 1112,
+                                                    "h": 1112
+                                                },
+                                                {
+                                                    "x": 98,
+                                                    "y": 0,
+                                                    "w": 975,
+                                                    "h": 1112
+                                                },
+                                                {
+                                                    "x": 307,
+                                                    "y": 0,
+                                                    "w": 556,
+                                                    "h": 1112
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 1116,
+                                                    "h": 1112
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 7549,
+                            "favorited": false,
+                            "full_text": "Esta cuenta banca m\u00e1s que nunca al presidente Javier Milei \n\nSI APOYAS A MILEI, DALE RT  \nSI APOYAS A MILEI, DALE MG \nSI APOYAS A MILEI, COMENTA https://t.co/JFzGERDwSS",
+                            "is_quote_status": false,
+                            "lang": "es",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 48,
+                            "reply_count": 669,
+                            "retweet_count": 2177,
+                            "retweeted": false,
+                            "user_id_str": "1177567562898530305",
+                            "id_str": "1890815564131491911"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 35,
+                            "endIndex": 45
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAGgAAAAAwAAgoAAQAAAAAAAAABCgACBiKeh3cOgVkLAAMAAAAKUHJlc2lkZW50ZQoABU1YHCN74nG7CAAGAAAAAQoAB/CzFiwd/r/3AAAAAAA="
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890809392838111583",
+        "sortIndex": "1890935378462900194",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890809392838111583",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxNTI0NTMyNjQyNzkxNjU3NDgy",
+                                    "rest_id": "1524532642791657482",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": true,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": true,
+                                        "can_media_tag": true,
+                                        "created_at": "Wed May 11 23:31:32 +0000 2022",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "16 a\u00f1os \ud83c\udde6\ud83c\uddf7 | Liberal \ud83d\uddfd | \ud83e\udd81\ud83e\udd86 56%",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 39414,
+                                        "followers_count": 9600,
+                                        "friends_count": 660,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 14,
+                                        "location": "Argentina",
+                                        "media_count": 2659,
+                                        "name": "Valent\u00edn San Rom\u00e1n",
+                                        "normal_followers_count": 9600,
+                                        "pinned_tweet_ids_str": [
+                                            "1832433265669795858"
+                                        ],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1524532642791657482/1702432947",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1828036786058047488/2-h5C17u_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "ValenSanRo",
+                                        "statuses_count": 6985,
+                                        "translator_type": "none",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890809392838111583"
+                            ],
+                            "editable_until_msecs": "1739642663000",
+                            "is_edit_eligible": false,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": false,
+                        "views": {
+                            "count": "17968",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+                        "legacy": {
+                            "bookmark_count": 12,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 17:04:23 +0000 2025",
+                            "conversation_id_str": "1890801394354942397",
+                            "display_text_range": [
+                                14,
+                                163
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/xBlUueNRrZ",
+                                        "expanded_url": "https://x.com/ValenSanRo/status/1890809392838111583/video/1",
+                                        "id_str": "1890809381014339584",
+                                        "indices": [
+                                            164,
+                                            187
+                                        ],
+                                        "media_key": "13_1890809381014339584",
+                                        "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/1890809381014339584/img/KV0hhWNi43QkzA33.jpg",
+                                        "type": "video",
+                                        "url": "https://t.co/xBlUueNRrZ",
+                                        "additional_media_info": {
+                                            "monetizable": false
+                                        },
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 426,
+                                                "w": 434,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 426,
+                                                "w": 434,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 426,
+                                                "w": 434,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 426,
+                                            "width": 434,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                217,
+                                                213
+                                            ],
+                                            "duration_millis": 3246,
+                                            "variants": [
+                                                {
+                                                    "content_type": "application/x-mpegURL",
+                                                    "url": "https://video.twimg.com/amplify_video/1890809381014339584/pl/3CCTca71xJrjBrWN.m3u8?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 288000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890809381014339584/vid/avc1/274x270/PIZ36RkeBr7krAqH.mp4?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 832000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890809381014339584/vid/avc1/434x426/8Ju7rHViNkjvEOLr.mp4?tag=16"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [
+                                    {
+                                        "id_str": "138814032",
+                                        "name": "Cristina Kirchner",
+                                        "screen_name": "CFKArgentina",
+                                        "indices": [
+                                            0,
+                                            13
+                                        ]
+                                    }
+                                ],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/xBlUueNRrZ",
+                                        "expanded_url": "https://x.com/ValenSanRo/status/1890809392838111583/video/1",
+                                        "id_str": "1890809381014339584",
+                                        "indices": [
+                                            164,
+                                            187
+                                        ],
+                                        "media_key": "13_1890809381014339584",
+                                        "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/1890809381014339584/img/KV0hhWNi43QkzA33.jpg",
+                                        "type": "video",
+                                        "url": "https://t.co/xBlUueNRrZ",
+                                        "additional_media_info": {
+                                            "monetizable": false
+                                        },
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 426,
+                                                "w": 434,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 426,
+                                                "w": 434,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 426,
+                                                "w": 434,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 426,
+                                            "width": 434,
+                                            "focus_rects": []
+                                        },
+                                        "video_info": {
+                                            "aspect_ratio": [
+                                                217,
+                                                213
+                                            ],
+                                            "duration_millis": 3246,
+                                            "variants": [
+                                                {
+                                                    "content_type": "application/x-mpegURL",
+                                                    "url": "https://video.twimg.com/amplify_video/1890809381014339584/pl/3CCTca71xJrjBrWN.m3u8?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 288000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890809381014339584/vid/avc1/274x270/PIZ36RkeBr7krAqH.mp4?tag=16"
+                                                },
+                                                {
+                                                    "bitrate": 832000,
+                                                    "content_type": "video/mp4",
+                                                    "url": "https://video.twimg.com/amplify_video/1890809381014339584/vid/avc1/434x426/8Ju7rHViNkjvEOLr.mp4?tag=16"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 1187,
+                            "favorited": false,
+                            "full_text": "@CFKArgentina Una chorra condenada por corrupci\u00f3n no pude dar c\u00e1tedra de nada.\n\nNuestro Presidente da la cara frente a los errores cometidos.\n\nCerr\u00e1 el \u00f8rto, Cris. https://t.co/xBlUueNRrZ",
+                            "in_reply_to_screen_name": "CFKArgentina",
+                            "in_reply_to_status_id_str": "1890801394354942397",
+                            "in_reply_to_user_id_str": "138814032",
+                            "is_quote_status": false,
+                            "lang": "es",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 1,
+                            "reply_count": 41,
+                            "retweet_count": 123,
+                            "retweeted": false,
+                            "user_id_str": "1524532642791657482",
+                            "id_str": "1890809392838111583"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 88,
+                            "endIndex": 98
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAEAAAAAAwAAgoAAQAAAAAAAAABCgACBiKeh3cOgVkLAAMAAAAKUHJlc2lkZW50ZQoABU1YHCN74nG7CAAGAAAAAQoAB/CzFiwd/r/3AAAAAAA="
+                    }
+                }
+            }
+        }
+    },
+    {
+        "entryId": "tweet-1890607561436443113",
+        "sortIndex": "1890935378462900184",
+        "content": {
+            "entryType": "TimelineTimelineItem",
+            "__typename": "TimelineTimelineItem",
+            "itemContent": {
+                "itemType": "TimelineTweet",
+                "__typename": "TimelineTweet",
+                "tweet_results": {
+                    "result": {
+                        "__typename": "Tweet",
+                        "rest_id": "1890607561436443113",
+                        "core": {
+                            "user_results": {
+                                "result": {
+                                    "__typename": "User",
+                                    "id": "VXNlcjoxNTYyNDQ5MjIzNDI1MDAzNTI1",
+                                    "rest_id": "1562449223425003525",
+                                    "affiliates_highlighted_label": {},
+                                    "has_graduated_access": true,
+                                    "is_blue_verified": true,
+                                    "profile_image_shape": "Circle",
+                                    "legacy": {
+                                        "can_dm": true,
+                                        "can_media_tag": false,
+                                        "created_at": "Wed Aug 24 14:38:30 +0000 2022",
+                                        "default_profile": true,
+                                        "default_profile_image": false,
+                                        "description": "Noticias de TU gobierno. Rodrigo Benitez.",
+                                        "entities": {
+                                            "description": {
+                                                "urls": []
+                                            }
+                                        },
+                                        "fast_followers_count": 0,
+                                        "favourites_count": 42749,
+                                        "followers_count": 41504,
+                                        "friends_count": 899,
+                                        "has_custom_timelines": true,
+                                        "is_translator": false,
+                                        "listed_count": 71,
+                                        "location": "La Plata, Argentina",
+                                        "media_count": 2545,
+                                        "name": "TUGO News",
+                                        "normal_followers_count": 41504,
+                                        "pinned_tweet_ids_str": [],
+                                        "possibly_sensitive": false,
+                                        "profile_banner_url": "https://pbs.twimg.com/profile_banners/1562449223425003525/1700777181",
+                                        "profile_image_url_https": "https://pbs.twimg.com/profile_images/1727504454386089984/9rj0o-IS_normal.jpg",
+                                        "profile_interstitial_type": "",
+                                        "screen_name": "TugoNews",
+                                        "statuses_count": 4146,
+                                        "translator_type": "none",
+                                        "verified": false,
+                                        "want_retweets": false,
+                                        "withheld_in_countries": []
+                                    }
+                                }
+                            }
+                        },
+                        "unmention_data": {},
+                        "edit_control": {
+                            "edit_tweet_ids": [
+                                "1890607561436443113"
+                            ],
+                            "editable_until_msecs": "1739594543000",
+                            "is_edit_eligible": true,
+                            "edits_remaining": "5"
+                        },
+                        "is_translatable": true,
+                        "views": {
+                            "count": "832583",
+                            "state": "EnabledWithCount"
+                        },
+                        "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+                        "legacy": {
+                            "bookmark_count": 992,
+                            "bookmarked": false,
+                            "created_at": "Sat Feb 15 03:42:23 +0000 2025",
+                            "conversation_id_str": "1890607561436443113",
+                            "display_text_range": [
+                                0,
+                                99
+                            ],
+                            "entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/9clapRczuC",
+                                        "expanded_url": "https://x.com/TugoNews/status/1890607561436443113/photo/1",
+                                        "id_str": "1890607554599731200",
+                                        "indices": [
+                                            100,
+                                            123
+                                        ],
+                                        "media_key": "3_1890607554599731200",
+                                        "media_url_https": "https://pbs.twimg.com/media/GjzJjdWWQAAowd5.jpg",
+                                        "type": "photo",
+                                        "url": "https://t.co/9clapRczuC",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "features": {
+                                            "large": {
+                                                "faces": [
+                                                    {
+                                                        "x": 64,
+                                                        "y": 41,
+                                                        "h": 52,
+                                                        "w": 52
+                                                    }
+                                                ]
+                                            },
+                                            "medium": {
+                                                "faces": [
+                                                    {
+                                                        "x": 55,
+                                                        "y": 35,
+                                                        "h": 45,
+                                                        "w": 45
+                                                    }
+                                                ]
+                                            },
+                                            "small": {
+                                                "faces": [
+                                                    {
+                                                        "x": 31,
+                                                        "y": 20,
+                                                        "h": 25,
+                                                        "w": 25
+                                                    }
+                                                ]
+                                            },
+                                            "orig": {
+                                                "faces": [
+                                                    {
+                                                        "x": 64,
+                                                        "y": 41,
+                                                        "h": 52,
+                                                        "w": 52
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1384,
+                                                "w": 1179,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 1200,
+                                                "w": 1022,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 680,
+                                                "w": 579,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1384,
+                                            "width": 1179,
+                                            "focus_rects": [
+                                                {
+                                                    "x": 0,
+                                                    "y": 724,
+                                                    "w": 1179,
+                                                    "h": 660
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 205,
+                                                    "w": 1179,
+                                                    "h": 1179
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 40,
+                                                    "w": 1179,
+                                                    "h": 1344
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 692,
+                                                    "h": 1384
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 1179,
+                                                    "h": 1384
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "user_mentions": [],
+                                "urls": [],
+                                "hashtags": [],
+                                "symbols": []
+                            },
+                            "extended_entities": {
+                                "media": [
+                                    {
+                                        "display_url": "pic.x.com/9clapRczuC",
+                                        "expanded_url": "https://x.com/TugoNews/status/1890607561436443113/photo/1",
+                                        "id_str": "1890607554599731200",
+                                        "indices": [
+                                            100,
+                                            123
+                                        ],
+                                        "media_key": "3_1890607554599731200",
+                                        "media_url_https": "https://pbs.twimg.com/media/GjzJjdWWQAAowd5.jpg",
+                                        "type": "photo",
+                                        "url": "https://t.co/9clapRczuC",
+                                        "ext_media_availability": {
+                                            "status": "Available"
+                                        },
+                                        "features": {
+                                            "large": {
+                                                "faces": [
+                                                    {
+                                                        "x": 64,
+                                                        "y": 41,
+                                                        "h": 52,
+                                                        "w": 52
+                                                    }
+                                                ]
+                                            },
+                                            "medium": {
+                                                "faces": [
+                                                    {
+                                                        "x": 55,
+                                                        "y": 35,
+                                                        "h": 45,
+                                                        "w": 45
+                                                    }
+                                                ]
+                                            },
+                                            "small": {
+                                                "faces": [
+                                                    {
+                                                        "x": 31,
+                                                        "y": 20,
+                                                        "h": 25,
+                                                        "w": 25
+                                                    }
+                                                ]
+                                            },
+                                            "orig": {
+                                                "faces": [
+                                                    {
+                                                        "x": 64,
+                                                        "y": 41,
+                                                        "h": 52,
+                                                        "w": 52
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "sizes": {
+                                            "large": {
+                                                "h": 1384,
+                                                "w": 1179,
+                                                "resize": "fit"
+                                            },
+                                            "medium": {
+                                                "h": 1200,
+                                                "w": 1022,
+                                                "resize": "fit"
+                                            },
+                                            "small": {
+                                                "h": 680,
+                                                "w": 579,
+                                                "resize": "fit"
+                                            },
+                                            "thumb": {
+                                                "h": 150,
+                                                "w": 150,
+                                                "resize": "crop"
+                                            }
+                                        },
+                                        "original_info": {
+                                            "height": 1384,
+                                            "width": 1179,
+                                            "focus_rects": [
+                                                {
+                                                    "x": 0,
+                                                    "y": 724,
+                                                    "w": 1179,
+                                                    "h": 660
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 205,
+                                                    "w": 1179,
+                                                    "h": 1179
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 40,
+                                                    "w": 1179,
+                                                    "h": 1344
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 692,
+                                                    "h": 1384
+                                                },
+                                                {
+                                                    "x": 0,
+                                                    "y": 0,
+                                                    "w": 1179,
+                                                    "h": 1384
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            "favorite_count": 37493,
+                            "favorited": false,
+                            "full_text": "CONFIRMA QUE DIFUNDI\u00d3 ALGO SIN SABER NADA NI INFORMARSE\nES UN PAPEL\u00d3N \nEL PRESIDENTE ES UN PELOTUDO https://t.co/9clapRczuC",
+                            "is_quote_status": false,
+                            "lang": "es",
+                            "possibly_sensitive": false,
+                            "possibly_sensitive_editable": true,
+                            "quote_count": 497,
+                            "reply_count": 951,
+                            "retweet_count": 5433,
+                            "retweeted": false,
+                            "user_id_str": "1562449223425003525",
+                            "id_str": "1890607561436443113"
+                        }
+                    }
+                },
+                "tweetDisplayType": "Tweet",
+                "highlights": {
+                    "textHighlights": [
+                        {
+                            "startIndex": 74,
+                            "endIndex": 84
+                        }
+                    ]
+                }
+            },
+            "feedbackInfo": {
+                "feedbackKeys": [
+                    "1060665035"
+                ]
+            },
+            "clientEventInfo": {
+                "component": "result",
+                "element": "tweet",
+                "details": {
+                    "timelinesDetails": {
+                        "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAAAEgAAAAAwAAgoAAQAAAAAAAAABCgACBiKeh3cOgVkLAAMAAAAKUHJlc2lkZW50ZQoABU1YHCN74nG7CAAGAAAAAQoAB/CzFiwd/r/3AAAAAAA="
+                    }
+                }
+            }
+        }
+    }
+]
