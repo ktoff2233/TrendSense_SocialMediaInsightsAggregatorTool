@@ -16,6 +16,9 @@ logs/
 *.ipr
 *.iws
 
+#folder
+tests/
+
 # Virtual environment (if created in the project directory)
 venv/
 env/

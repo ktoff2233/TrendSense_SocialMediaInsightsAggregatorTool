@@ -1,12 +1,12 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from text_analysis import AIModel  # Import AIModel class
+from large_language_models import text_analysis  # Import AIModel class
 
 # Initialize FastAPI app
 app = FastAPI()
 
 # Load AI model instance with default parameters
-ai_model = AIModel()
+ai_model = text_analysis.AIModel()
 
 # Define request body models for the API
 class PromptRequest(BaseModel):
@@ -21,7 +21,7 @@ def read_root():
     return {"message": "Welcome to the AI Analysis API!"}
 
 # API endpoint to analyse content (for direct user input prompt)
-@app.post("/analyse_prompt/")
+@app.post("/analyse_user_prompt/")
 async def analyse_prompt(request: PromptRequest):
     try:
         # Call the AI model to generate content analysis based on the user prompt
@@ -56,3 +56,6 @@ async def analyse(request: ContentRequest = None, prompt_request: PromptRequest 
         return {"analysis": result}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+print(read_root())
+content_1 = "Kendrick Lamar and the whole Super Bowl stadium screaming 'A Minor'"
+print(analyse_prompt(content_1))
