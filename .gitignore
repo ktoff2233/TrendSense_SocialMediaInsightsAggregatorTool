@@ -3,6 +3,7 @@
 Thumbs.db
 
 # Logs and environment files
+output/
 logs/
 *.log
 .env
