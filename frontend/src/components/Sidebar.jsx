@@ -1,40 +1,30 @@
-import React from 'react';
-import { Home, ClockArrowUp, Twitter, Youtube, Instagram } from 'lucide-react';
-import '../styles/Sidebar.css';
+import React from 'react'
+import '../styles/Sidebar.css'
 
-const Sidebar = ({ setCurrentPage }) => {
-  // place each element on the side bar in the array
-  const menuItems = [
-    { title: 'Home', icon: Home, page: 'home' },
-    { title: 'Tiktok', icon: ClockArrowUp, page: 'tiktok' },
-    { title: 'Twitter', icon: Twitter, page: 'twitter' },
-    { title: "Youtube", icon: Youtube, page: 'youtube'},
-    { title: "Instagram", icon: Instagram, page: 'instagram'}
-  ];
-
+const Sidebar = () => {
   return (
-    <div className="sidebar">
-      <div className="sidebar-header">
-        <h1>Social Media Trend Aggregator</h1>
+    <aside className="sidebar">
+      <div className="logo">
+        <img src="/path-to-your-logo.png" alt="hi" />
+        <span>Social Media Trend Aggregator</span>
       </div>
-      <div className="sidebar-content">
-        <ul className="sidebar-menu">
-          {menuItems.map((item) => (
-            <li key={item.page} className="sidebar-menu-item">
-              <button
-                className="sidebar-menu-button" 
-                onClick={() => setCurrentPage(item.page)} //when button clicked, return the page associated
-              >
-                <item.icon size={25} />
-                {/* display the elements title and icon */}
-                <span> {item.title}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-};
 
-export default Sidebar;
+      <nav>{/* side bar part with links */}
+        <a href="#" >Overview</a>
+        <a href="#">Tasks</a>
+        <a href="#">Team</a>
+        <a href="#">Messages</a>
+        <div className="trending-section">
+          <span>Trending</span>
+          <a href="#">Twitter</a>
+          <a href="#">Tiktok</a>
+          <a href="#">Youtube</a>
+          <a href="#">Instagram</a>
+        </div>
+        {/* Add More*/}
+      </nav>
+    </aside>
+  )
+}
+
+export default Sidebar
