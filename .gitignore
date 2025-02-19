@@ -1,3 +1,8 @@
+# Scraped data JSONs
+scraping/response/*
+!scraping/response/relevant_data
+scraping/response/relevant_data/*
+
 # OS files
 .DS_Store
 Thumbs.db
