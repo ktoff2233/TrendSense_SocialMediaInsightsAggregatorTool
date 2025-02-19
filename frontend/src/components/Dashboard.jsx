@@ -1,8 +1,27 @@
-import React from 'react'
-import TrendingCard from './TrendingCard'
-import '../styles/Dashboard.css'
+import React from 'react';
+import TrendingCard from './TrendingCard';
+import '../styles/Dashboard.css';
 
-const Dashboard = () => {
+const Dashboard = ({ searchTerm }) => {
+  const trends = [
+    {
+      title: "Eagles Win",
+      rating: 4,
+      opportunity: "Brands can capitalize on the Eagles' victory with celebratory merchandise, partnerships with players, and themed campaigns.",
+      risk: "Brands associated with opposing teams may face negative sentiment."
+    },
+    {
+      title: "hi guys",
+      rating: 5,
+      opportunity: "Brands can capitalize on the immense desire for wood in the current business world. Make sure to include in any advertisements the phrase: hi guys",
+      risk: ""
+      /* Add more TrendingCard components as needed */
+    }
+  ];
+
+  /* Filters the trends array to include only trends whose title contains the search term */
+  const filteredTrends = trends.filter(trend => trend.title.toLowerCase().includes(searchTerm));
+
   return (
     <div className="dashboard">
       <h1>Hi, Group 20</h1>
@@ -32,21 +51,13 @@ const Dashboard = () => {
         </div>
       </div>
       <div className="trending-cards">
-        <TrendingCard 
-          title="Eagles Win"
-          rating={4}
-          opportunity="Brands can capitalize on the Eagles' victory with celebratory merchandise, partnerships with players, and themed campaigns."
-          risk="Brands associated with opposing teams may face negative sentiment."
-        />
-      <TrendingCard
-      title="hi guys"
-      rating={5}
-      opportunity="Brands can capitalize on the immense desire for wood in the current business world. Make sure to include in any advertisements the phrase: hi guys"
-      risk=""/>
-        {/* Add more TrendingCard components as needed */}
+         {/* Maps over the filteredTrends array to render a TrendingCard component for each trend */}
+        {filteredTrends.map((trend, index) => (
+          <TrendingCard key={index} {...trend} />
+        ))}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Dashboard
+export default Dashboard;
