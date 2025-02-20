@@ -7,16 +7,18 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'l
 # Import AIModel class
 import text_analysis 
 
-# Add the path to the large_language_models module
+# Add the path to the Scraping module
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'scraping')))
-# Import AIModel class
-import twitter 
+# Import twitter API
+from twitter import TwitterAPI
 
 # Initialize FastAPI app
 app = FastAPI()
 
 # Load AI model instance with default parameters
 ai_model = text_analysis.AIModel() 
+
+twitter_api = TwitterAPI()
 
 # Define request body models for the API
 class PromptRequest(BaseModel):
