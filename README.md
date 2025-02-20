@@ -1,5 +1,10 @@
 # SwEng25_Group20_SocialMediaTrendAggregatorandInsightsTool
 
+# Running the Backend
+python -m venv venv
+python -m venv .venv
+.\venv\bin\activate.ps1
+pip install -r requirements.txt
 
 
 ## Getting started
