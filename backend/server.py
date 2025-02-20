@@ -10,7 +10,7 @@ import text_analysis
 # Add the path to the large_language_models module
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'scraping')))
 # Import AIModel class
-import text_analysis 
+import twitter 
 
 # Initialize FastAPI app
 app = FastAPI()
