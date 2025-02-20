@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Search, Bell } from 'lucide-react'
 import '../styles/Header.css'
+import userIcon from "../images/user.jpg";
 
 const Header = ({ setSearchTerm }) => {
   return (
@@ -21,7 +22,7 @@ const Header = ({ setSearchTerm }) => {
         </button>
 
         <div className="avatar">{/* Avatar/User section  */}
-          <img src="/path-to-avatar.png" alt="User Avatar" />
+          <img src={userIcon} alt="User Avatar" />
         </div>
         <div className="user-details">
           <span className="user-name">Group 20 </span>

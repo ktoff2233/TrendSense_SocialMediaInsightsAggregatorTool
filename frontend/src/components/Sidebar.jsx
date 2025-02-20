@@ -1,12 +1,14 @@
 import React from 'react'
 import '../styles/Sidebar.css'
+import logo from "../images/logo.png";
+
 
 const Sidebar = () => {
   return (
     <aside className="sidebar">
       <div className="logo">
-        <img src="/path-to-your-logo.png" alt="hi" />
-        <span>Social Media Trend Aggregator</span>
+        <img src={logo} alt="TrendSenseLogo" />
+        {/*<span>Social Media Trend Aggregator</span>*/}
       </div>
 
       <nav>{/* side bar part with links */}

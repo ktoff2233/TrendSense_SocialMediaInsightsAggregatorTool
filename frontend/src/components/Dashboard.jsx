@@ -46,7 +46,7 @@ const Dashboard = ({ searchTerm }) => {
 
   return (
     <div className="dashboard">
-      <h1>Hi, Group 20</h1>
+      <h1>Hi Group 20!</h1>
       <div className="trending-posts">
         <h2>Trending Posts</h2>
         <select>
