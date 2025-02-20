@@ -15,14 +15,16 @@ const router = createBrowserRouter([
     path: "/",
     element: <App />,
     errorElement: <NotFoundPage/>,
-    children:[{
+    children:[
+      {
       path:"/Trending",
       element: <TrendingPage/>,
-      children:[{
-        path:"/Trending/:socialMedia",
-        element: <SocialMedia/>,
-    }]
-  }]
+      },
+      {
+      path:"/:socialMedia",
+      element: <SocialMedia/>,
+      },
+  ]
   },
 ]);
 

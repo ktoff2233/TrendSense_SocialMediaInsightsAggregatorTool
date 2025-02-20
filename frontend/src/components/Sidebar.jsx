@@ -20,7 +20,7 @@ const Sidebar = () => {
         <div className="trending-section">
           <span>Trending</span>
           {socialMedias.map(socialMedia =>(
-            <NavLink key = {socialMedia} to={`Trending/${socialMedia}`}>
+            <NavLink key = {socialMedia} to={`/${socialMedia}`}>
               {socialMedia}
               </NavLink>
           ))
