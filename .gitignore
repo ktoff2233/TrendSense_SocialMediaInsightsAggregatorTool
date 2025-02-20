@@ -1,7 +1,6 @@
 # Scraped data JSONs
-scraping/response/*
-!scraping/response/relevant_data
-scraping/response/relevant_data/*
+scraping/response/*.json
+scraping/response/relevant_data/*.json
 
 # OS files
 .DS_Store
