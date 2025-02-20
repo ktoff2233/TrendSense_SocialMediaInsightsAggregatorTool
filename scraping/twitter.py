@@ -147,6 +147,54 @@ class TwitterAPI:
         for field in legacy_fields:
             res_dict[field] = self.get_tweet_legacy_field(tweet, field)
         return res_dict
+def get_tweet_legacy_field(tweet: list, field: str) -> str | list:
+    """Get value of field from `legacy` array of a given tweet.
+    Example options are:\n
+    - `bookmark_count`
+    - `created_at`
+    - `entities` (returns only media links)
+    - `favorite_count`
+    - `full_text`
+    - `lang`
+    - `possibly_sensitive`
+    - `quote_count`
+    - `reply_count`
+    - `retweet_count`
+    - ...
+    :param tweet: list
+    :param field: field name found in `legacy` array
+    :return: value of `field`
+    """
+    try:
+        res = tweet['content']['itemContent']['tweet_results']['result']['legacy'][field]
+    except KeyError:
+        try:
+            res = tweet['content']['itemContent']['tweet_results']['result']['tweet']['legacy'][field]
+        except KeyError:
+            # At this point return nothing
+            return ""
+
+    # full_text includes a URL to the tweet as the last word which we want to remove
+    if field == 'full_text':
+        words = res.split()
+        words_without_link = words[:-1]
+        return ' '.join(words_without_link)
+    elif field == 'entities':
+        media_urls = []
+        try:
+            for media in res['media']:
+                if 'video_info' not in media:
+                    # picture
+                    media_urls.append(media['media_url_https'])
+                else:
+                    # video ([-1] to get highest quality)
+                    media_urls.append(media['video_info']['variants'][-1]['url'])
+        except KeyError:
+            # tweet has no media
+            pass
+        return media_urls
+    else:
+        return res
 
 
     def get_relevant_tweet_data_specific_trend(self, tweets: dict, trend_name: str, legacy_fields: list, sort_by: str, rev: bool=True) -> None:
@@ -186,6 +234,61 @@ class TwitterAPI:
         with open("response/trending_topics.json", "r") as file:
             trending_topics = json.load(file)
             trends = trending_topics[0]['trends']
+def get_relevant_tweet_data_specific_trend(tweets: dict, trend_name: str, legacy_fields: list, sort_by: str, rev: bool=True) -> None:
+    """Get value for each field from `legacy` array listed in `legacy_fields` for `limit` number of tweets of `trend_name` trend.
+    \nRequires `trend_{trend_name}.json` to have been generated.
+    :param tweets: tweet dictionary matching `trend_name`
+    :param trend_name: str
+    :param legacy_fields: field names found in `legacy` array
+    :param sort_by: a field in `legacy_fields` to sort by (must be integer)
+    :param rev: reverse sorting order (default is True)
+    :return: `relevant_data/trend_{trend_name}_tweet_data.json
+    """
+    if tweets:
+        with open("response/relevant_data/trend_"+trend_name+"_tweet_data.json", "w", encoding='utf-8') as res_file:
+            print(f"Extracting tweets' data of {trend_name} trend")
+            data = []
+            for tweet in tweets:
+                # Skip anything that's not actually a tweet
+                if not tweet['entryId'].startswith('tweet'):
+                    continue
+                data.append(get_relevant_tweet_data_specific_tweet(tweet, legacy_fields))
+            data.sort(
+                key=lambda t: int(t.get(sort_by, 0)),
+                reverse=rev
+            )
+            json.dump(data, res_file, indent=4)
+    else:
+        print("No tweets found: "+tweets)
+        return None
+
+
+def get_relevant_trending_tweets_data(legacy_fields: list, sort_by: str, limit: int, rev: bool=True) -> None:
+    """Get value for each field from `legacy` array listed in `legacy_fields` for `limit` number of tweets per trend.
+    :param legacy_fields: field names found in `legacy` array
+    :param sort_by: a field in `legacy_fields` to sort by
+    :param limit: int <= 50
+    :param rev: reverse sorting order (default is True)
+    :return: `relevant_data/trend_{trend_name}_tweet_data.json
+    """
+    with open("response/trending_topics.json", "r") as file:
+        trending_topics = json.load(file)
+        trends = trending_topics[0]['trends']
+    for trend in trends:
+        trend_name = trend['name']
+        tweets = get_tweets_query(trend_name, limit)
+        get_relevant_tweet_data_specific_trend(tweets, trend_name, legacy_fields, sort_by, rev)
+
+
+def search_tweets_trending(limit: int) -> list:
+    """Reads from `trending_topics.json` and for each trend, writes `limit` number of tweets of that trend to JSON.
+    :param limit: int <= 50
+    :return: tweets
+    """
+    tweets = []
+    with open("response/trending_topics.json", "r") as file:
+        trending_topics = json.load(file)
+        trends = trending_topics[0]['trends']
         for trend in trends:
             trend_name = trend['name']
             tweets = self.get_tweets_query(trend_name, limit)
@@ -212,3 +315,21 @@ class TwitterAPI:
             file_path = os.path.join(folder_path, filename)
             if os.path.isfile(file_path):
                 os.remove(file_path)
+
+
+if __name__ == "__main__":
+    load_dotenv()
+    url = "https://twitter-v24.p.rapidapi.com/"
+    headers = {
+        "x-rapidapi-host": "twitter-v24.p.rapidapi.com",
+        "x-rapidapi-key": os.getenv("APIKEY")
+    }
+
+    #get_available_locations()
+    write_trending(1)
+    l_fields = [
+        'full_text', 'favorite_count', 'reply_count', 'retweet_count', 'lang', 'entities'
+    ]
+    # Ensure path scraping/response/relevant_data/ exists
+    clear_folder('response/relevant_data')
+    get_relevant_trending_tweets_data(l_fields, 'favorite_count', 50, True)
