@@ -16,11 +16,11 @@ const TrendingCard = ({ title, rating, opportunity, risk }) => {
       </div>
       <div className="card-content">
         <div className="opportunity">
-          <h4>Opportunity:</h4>
+          <h4 style={{color : 'green'}}>Opportunity:</h4>
           <p>{opportunity}</p>
         </div>
         <div className="risk">
-          <h4>Risk:</h4>
+          <h4 style={{color: 'red'}}>Risk:</h4>
           <p>{risk}</p>
         </div>
         <button className="create-post-btn">

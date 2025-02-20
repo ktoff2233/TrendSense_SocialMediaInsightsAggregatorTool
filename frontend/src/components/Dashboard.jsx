@@ -11,14 +11,36 @@ const Dashboard = ({ searchTerm }) => {
       risk: "Brands associated with opposing teams may face negative sentiment."
     },
     {
-      title: "hi guys",
+      title: "Barbiecore Fashion Boom",
       rating: 5,
-      opportunity: "Brands can capitalize on the immense desire for wood in the current business world. Make sure to include in any advertisements the phrase: hi guys",
-      risk: ""
-      /* Add more TrendingCard components as needed */
+      opportunity: "Brands can leverage the Barbiecore trend with pink-themed apparel, collaborations, and nostalgic marketing campaigns.",
+      risk: "Oversaturation of pink branding may lead to consumer fatigue."
+    },
+    {
+      title: "AI-Generated Art Debate",
+      rating: 3,
+      opportunity: "Tech and design brands can engage audiences with AI-powered creative tools and discussions on digital artistry.",
+      risk: "Concerns over copyright and job displacement may lead to backlash."
+    },
+    {
+      title: "Pumpkin Spice Season Returns",
+      rating: 4,
+      opportunity: "Food and beverage brands can introduce new pumpkin spice products and capitalize on the seasonal craze.",
+      risk: "Some consumers may find the trend overused and predictable."
+    },
+    {
+      title: "Taylor Swift’s Tour Craze",
+      rating: 5,
+      opportunity: "Brands can partner with Swifties through themed promotions, exclusive merchandise, and fan engagement campaigns.",
+      risk: "High demand and ticket pricing controversies could spark frustration among fans."
+    },
+    {
+      title: "Eco-Friendly Packaging Push",
+      rating: 4,
+      opportunity: "Brands can highlight sustainable packaging initiatives to appeal to environmentally conscious consumers.",
+      risk: "Greenwashing concerns may lead to skepticism if not executed authentically."
     }
   ];
-
   /* Filters the trends array to include only trends whose title contains the search term */
   const filteredTrends = trends.filter(trend => trend.title.toLowerCase().includes(searchTerm));
 
@@ -28,7 +50,7 @@ const Dashboard = ({ searchTerm }) => {
       <div className="trending-posts">
         <h2>Trending Posts</h2>
         <select>
-          <option>Weekly</option>
+          <option>Daily</option>
           <option>Monthly</option>
           <option>Yearly</option>
         </select>
