@@ -8,7 +8,7 @@ const Sidebar = () => {
   return (
     <aside className="sidebar">
       <div className="logo">
-        <img src={logo} alt="TrendSenseLogo" />
+        <NavLink to='/'><img src={logo} alt="TrendSenseLogo" /></NavLink>
         {/*<span>Social Media Trend Aggregator</span>*/}
       </div>
 
