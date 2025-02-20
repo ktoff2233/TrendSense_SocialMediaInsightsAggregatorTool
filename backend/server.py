@@ -1,12 +1,22 @@
+import sys, os
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from large_language_models import text_analysis  # Import AIModel class
+
+# Add the path to the large_language_models module
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'large_language_models')))
+# Import AIModel class
+import text_analysis 
+
+# Add the path to the large_language_models module
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'scraping')))
+# Import AIModel class
+import text_analysis 
 
 # Initialize FastAPI app
 app = FastAPI()
 
 # Load AI model instance with default parameters
-ai_model = text_analysis.AIModel()
+ai_model = text_analysis.AIModel() 
 
 # Define request body models for the API
 class PromptRequest(BaseModel):
@@ -56,6 +66,8 @@ async def analyse(request: ContentRequest = None, prompt_request: PromptRequest 
         return {"analysis": result}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+# Test the API
 print(read_root())
 content_1 = "Kendrick Lamar and the whole Super Bowl stadium screaming 'A Minor'"
 print(analyse_prompt(content_1))
