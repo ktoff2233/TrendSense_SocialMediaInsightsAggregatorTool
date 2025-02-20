@@ -1,7 +1,7 @@
 import React from 'react'
 import '../styles/Sidebar.css'
 import logo from "../images/logo.png";
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink} from 'react-router-dom';
 
 const Sidebar = () => {
   const socialMedias = ['Twitter', 'Tiktok', 'Youtube', 'Instagram'];
