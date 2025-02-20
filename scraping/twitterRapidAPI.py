@@ -97,12 +97,12 @@ def get_tweets_query(query: str, limit: int) -> dict | None:
         return None
 
 
-def get_tweet_legacy_field(tweet: list, field: str) -> str:
+def get_tweet_legacy_field(tweet: list, field: str) -> str | list:
     """Get value of field from `legacy` array of a given tweet.
     Example options are:\n
     - `bookmark_count`
     - `created_at`
-    - `entities`
+    - `entities` (returns only media links)
     - `favorite_count`
     - `full_text`
     - `lang`
@@ -118,13 +118,31 @@ def get_tweet_legacy_field(tweet: list, field: str) -> str:
     try:
         res = tweet['content']['itemContent']['tweet_results']['result']['legacy'][field]
     except KeyError:
-        res = tweet['content']['itemContent']['tweet_results']['result']['tweet']['legacy'][field]
+        try:
+            res = tweet['content']['itemContent']['tweet_results']['result']['tweet']['legacy'][field]
+        except KeyError:
+            # At this point return nothing
+            return ""
 
     # full_text includes a URL to the tweet as the last word which we want to remove
     if field == 'full_text':
         words = res.split()
         words_without_link = words[:-1]
         return ' '.join(words_without_link)
+    elif field == 'entities':
+        media_urls = []
+        try:
+            for media in res['media']:
+                if 'video_info' not in media:
+                    # picture
+                    media_urls.append(media['media_url_https'])
+                else:
+                    # video ([-1] to get highest quality)
+                    media_urls.append(media['video_info']['variants'][-1]['url'])
+        except KeyError:
+            # tweet has no media
+            pass
+        return media_urls
     else:
         return res
 
@@ -147,24 +165,27 @@ def get_relevant_tweet_data_specific_trend(tweets: dict, trend_name: str, legacy
     :param tweets: tweet dictionary matching `trend_name`
     :param trend_name: str
     :param legacy_fields: field names found in `legacy` array
-    :param sort_by: a field in `legacy_fields` to sort by
+    :param sort_by: a field in `legacy_fields` to sort by (must be integer)
     :param rev: reverse sorting order (default is True)
     :return: `relevant_data/trend_{trend_name}_tweet_data.json
     """
-
-    with open("response/relevant_data/trend_"+trend_name+"_tweet_data.json", "w", encoding='utf-8') as res_file:
-        print(f"Extracting tweets' data of {trend_name} trend")
-        data = []
-        for tweet in tweets:
-            # Skip anything that's not actually a tweet
-            if not tweet['entryId'].startswith('tweet'):
-                continue
-            data.append(get_relevant_tweet_data_specific_tweet(tweet, legacy_fields))
-        data.sort(
-            key=lambda t: int(t.get(sort_by, 0)) if t.get(sort_by) is not None else float('-inf'),
-            reverse=rev
-        )
-        json.dump(data, res_file, indent=4)
+    if tweets:
+        with open("response/relevant_data/trend_"+trend_name+"_tweet_data.json", "w", encoding='utf-8') as res_file:
+            print(f"Extracting tweets' data of {trend_name} trend")
+            data = []
+            for tweet in tweets:
+                # Skip anything that's not actually a tweet
+                if not tweet['entryId'].startswith('tweet'):
+                    continue
+                data.append(get_relevant_tweet_data_specific_tweet(tweet, legacy_fields))
+            data.sort(
+                key=lambda t: int(t.get(sort_by, 0)),
+                reverse=rev
+            )
+            json.dump(data, res_file, indent=4)
+    else:
+        print("No tweets found: "+tweets)
+        return None
 
 
 def get_relevant_trending_tweets_data(legacy_fields: list, sort_by: str, limit: int, rev: bool=True) -> None:
@@ -202,7 +223,7 @@ def search_tweets_trending(limit: int) -> list:
 def clear_folder(folder_path):
     for filename in os.listdir(folder_path):
         file_path = os.path.join(folder_path, filename)
-        if os.path.isfile(file_path):
+        if os.path.isfile(file_path) and os.path.basename(file_path) != 'dummy.txt':
             os.remove(file_path)
 
 
@@ -214,10 +235,10 @@ if __name__ == "__main__":
         "x-rapidapi-key": os.getenv("APIKEY")
     }
 
-    get_available_locations()
-    write_trending(1)
+    #get_available_locations()
+    #write_trending(1)
     l_fields = [
-        'full_text', 'favorite_count', 'reply_count', 'retweet_count', 'lang'
+        'full_text', 'favorite_count', 'reply_count', 'retweet_count', 'lang', 'entities'
     ]
     # ensure path scraping/response/relevant_data/ exists
     clear_folder('response/relevant_data')
