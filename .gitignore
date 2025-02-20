@@ -26,6 +26,7 @@ tests/
 # Virtual environment (if created in the project directory)
 venv/
 env/
+.venv/
 
 # JetBrains-specific caches and logs
 .idea/workspace.xml
