@@ -199,6 +199,13 @@ def search_tweets_trending(limit: int) -> list:
     return tweets
 
 
+def clear_folder(folder_path):
+    for filename in os.listdir(folder_path):
+        file_path = os.path.join(folder_path, filename)
+        if os.path.isfile(file_path):
+            os.remove(file_path)
+
+
 if __name__ == "__main__":
     load_dotenv()
     url = "https://twitter-v24.p.rapidapi.com/"
@@ -212,4 +219,6 @@ if __name__ == "__main__":
     l_fields = [
         'full_text', 'favorite_count', 'reply_count', 'retweet_count', 'lang'
     ]
+    # ensure path scraping/response/relevant_data/ exists
+    clear_folder('response/relevant_data')
     get_relevant_trending_tweets_data(l_fields, 'favorite_count', 50, True)
