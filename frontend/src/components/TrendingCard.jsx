@@ -23,7 +23,8 @@ const TrendingCard = ({ title, rating, opportunity, risk }) => {
           <h4 style={{color: 'red'}}>Risk:</h4>
           <p>{risk}</p>
         </div>
-        <button className="create-post-btn">
+        <button className="create-post-btn"
+                onClick={() => window.open("https://x.com", "_blank")}>
           Create Post
         </button>
       </div>
