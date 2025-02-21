@@ -24,7 +24,11 @@ const TrendingCard = ({ title, rating, opportunity, risk }) => {
           <p>{risk}</p>
         </div>
         <button className="create-post-btn"
+<<<<<<< HEAD
         onClick={() => window.open("https://x.com", "_blank")}>
+=======
+                onClick={() => window.open("https://x.com", "_blank")}>
+>>>>>>> 95cb0b3bb3f4ba1380be075d001897b669ced195
           Create Post
         </button>
       </div>

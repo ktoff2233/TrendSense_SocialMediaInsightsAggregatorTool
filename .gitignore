@@ -1,8 +1,13 @@
+# Scraped data JSONs
+scraping/response/*.json
+scraping/response/relevant_data/*.json
+
 # OS files
 .DS_Store
 Thumbs.db
 
 # Logs and environment files
+output/
 logs/
 *.log
 .env
@@ -15,9 +20,13 @@ logs/
 *.ipr
 *.iws
 
+#folder
+tests/
+
 # Virtual environment (if created in the project directory)
 venv/
 env/
+.venv/
 
 # JetBrains-specific caches and logs
 .idea/workspace.xml
@@ -25,6 +34,9 @@ env/
 .idea/dictionaries/
 .idea/modules.xml
 .idea/inspectionProfiles/
+
+# Vscode
+.vscode/
 
 # Backend
 __pycache__
