@@ -95,8 +95,9 @@ const Dashboard = ({ searchTerm }) => {
         "risk": "Lack of control over user-generated content can lead to off-brand or negative associations."
     }
 ];
+
   /* Filters the trends array to include only trends whose title contains the search term */
-  const filteredTrends = trends.filter(trend => trend.title.toLowerCase().includes(searchTerm));
+  const filteredTrends = trends.filter(trend => trend.title.toLowerCase().includes(searchTerm.toLowerCase()));
 
   return (
     <div className="dashboard">
@@ -127,9 +128,8 @@ const Dashboard = ({ searchTerm }) => {
         </div>
       </div>
       <div className="trending-cards">
-         {/* Maps over the filteredTrends array to render a TrendingCard component for each trend */}
         {filteredTrends.map((trend, index) => (
-          <TrendingCard key={index} {...trend} />
+          <TrendingCard key={index} {...trend} searchTerm={searchTerm} />
         ))}
       </div>
     </div>
