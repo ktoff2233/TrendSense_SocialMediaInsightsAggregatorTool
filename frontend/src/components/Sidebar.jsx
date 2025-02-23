@@ -3,13 +3,17 @@ import '../styles/Sidebar.css'
 import logo from "../images/logo.png";
 import { NavLink} from 'react-router-dom';
 import twitterIcon from '../images/twitter-icon.png';
+import tiktokIcon from '../images/tiktok-icon.png';
+import youtubeIcon from '../images/youtube-icon.png';
+import instagramIcon from '../images/instagram-icon.png';
+
 
 const Sidebar = () => {
   const socialMedias = [
     { name: 'Twitter', icon: twitterIcon },
-    { name: 'Tiktok'},
-    { name: 'Youtube'},
-    { name: 'Instagram'}
+    { name: 'Tiktok', icon: tiktokIcon },
+    { name: 'Youtube', icon: youtubeIcon },
+    { name: 'Instagram', icon: instagramIcon }
   ];
 
   return (
