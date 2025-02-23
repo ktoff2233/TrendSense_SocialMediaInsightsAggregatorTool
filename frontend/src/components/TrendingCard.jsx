@@ -10,7 +10,7 @@ const TrendingCard = ({ title, rating, opportunity, risk, searchTerm }) => {
     const parts = text.split(new RegExp(`(${searchTerm})`, 'gi'));
     return parts.map((part, index) =>
       part.toLowerCase() === searchTerm.toLowerCase() ? (
-        <span key={index} style={{ backgroundColor: 'yellow'}}>{part}</span> // Highlight the matching part
+        <span key={index} style={{ backgroundColor: 'lightgrey', fontSize: 'inherit'}}>{part}</span> // Highlight the matching part
       ) : (
         part
       )
