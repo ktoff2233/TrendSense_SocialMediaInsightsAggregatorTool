@@ -1,8 +1,10 @@
 import React from 'react';
 import TrendingCard from './TrendingCard';
 import '../styles/Dashboard.css';
+import { useParams } from 'react-router-dom';
 
-const Dashboard = ({ searchTerm }) => {
+const Dashboard = ({ searchTerm, socialMedia}) => {
+
   const trends = [
     {
         "title": "Emergency Contact Videos",
@@ -101,7 +103,14 @@ const Dashboard = ({ searchTerm }) => {
 
   return (
     <div className="dashboard">
-      <h1>Hi Group 20!</h1>
+      {socialMedia==null?(
+        <h1>Hi Group 20!</h1>
+      ) : (
+      <h1>{socialMedia}</h1>
+      )}
+
+
+
       <div className="trending-posts">
         <h2>Trending Posts</h2>
         <select>
