@@ -20,9 +20,10 @@ default_system_instructions = '''
 Analyze the potential impact of the following content on businesses and marketing strategies. 
 Identify key opportunities or risks for brands based on the people and items and any other relevant information (opportunities and risks must always be provided).
 Provide the safety categories that the content violates.
+If you have no information on one of the schema categories put None as the value
 Use up to date sources.
 '''
-default_model_max_tokens = 200
+default_model_max_tokens = 1000
 default_model_temperature = 0.5
 default_top_p = 0.95
 default_top_k = 64
@@ -32,6 +33,7 @@ class SummaryFormat(BaseModel):
     GeneralImpact: str
     Opportunities: str
     Risks: str
+    GeneralBrandingStrategy:str
     Other: str
 
 class AIModel:
@@ -135,7 +137,7 @@ to_analyse = ['Super Bowl LIX: The Eagles dominant win as well as Kendrick Lamar
                'Army Helicopter mid-air crash with American Airlines regional jet, causing both to plunge into the Potomac River, 0 survivors']
 
 model2 = AIModel()
-print(model2.generate_content_analysis(content_4))
+print(model2.generate_content_analysis("Captain America Brave New World is not great"))
 
 
 
