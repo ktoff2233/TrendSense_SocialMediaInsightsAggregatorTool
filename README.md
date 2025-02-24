@@ -1,5 +1,10 @@
 # SwEng25_Group20_SocialMediaTrendAggregatorandInsightsTool
 
+# Running the Backend
+python -m venv venv
+python -m venv .venv
+.\venv\bin\activate.ps1
+pip install -r requirements.txt
 
 
 ## Getting started
@@ -91,3 +96,56 @@ For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+
+
+# Testing
+## Backend
+### Analyse User Prompt
+To call the `/analyse_user_prompt/` endpoint, you can use tools like `curl`, Postman, or even write a simple Python script using the `requests` library. Here are examples for each method:
+
+### Using `curl`
+```sh
+curl -X POST "http://127.0.0.1:8000/analyse_user_prompt/" -H "Content-Type: application/json" -d "{\"prompt\": \"Your prompt here\"}"
+```
+
+### Using Postman
+1. Open Postman.
+2. Set the request type to `POST`.
+3. Enter the URL: `http://127.0.0.1:8000/analyse_user_prompt/`.
+4. Go to the `Body` tab and select `raw`.
+5. Set the format to `JSON`.
+6. Enter the JSON payload:
+   ```json
+   {
+       "prompt": "Your prompt here"
+   }
+   ```
+7. Click `Send`.
+
+### Using a Python Script
+```python
+import requests
+
+url = "http://127.0.0.1:8000/analyse_user_prompt/"
+payload = {
+    "prompt": "Your prompt here"
+}
+headers = {
+    "Content-Type": "application/json"
+}
+
+response = requests.post(url, json=payload, headers=headers)
+
+if response.status_code == 200:
+    print("Analysis:", response.json())
+else:
+    print("Error:", response.status_code, response.text)
+```
+
+### Running the FastAPI Server
+Make sure your FastAPI server is running. You can start it with the following command:
+```sh
+uvicorn server:app --reload
+```
+
+Replace `"Your prompt here"` with the actual prompt you want to analyze. This will send a POST request to the `/analyse_user_prompt/` endpoint and print the response.
