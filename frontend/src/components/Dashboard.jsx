@@ -4,8 +4,8 @@ import '../styles/Dashboard.css';
 import { useParams } from 'react-router-dom';
 
 const Dashboard = ({ searchTerm, socialMedia}) => {
-
-  const trends = [
+  let trends= [];
+   let overview = [
     {
         "title": "Emergency Contact Videos",
         "rating": 4,
@@ -97,6 +97,23 @@ const Dashboard = ({ searchTerm, socialMedia}) => {
         "risk": "Lack of control over user-generated content can lead to off-brand or negative associations."
     }
 ];
+switch(socialMedia){
+  case "Twitter":
+    trends = [];
+    break;
+  case "Youtube":
+    trends = overview;
+    break;
+  case "Instagram":
+    trends = overview;
+    break;
+  case "Tiktok":
+    trends = overview;
+    break;
+  default:
+    trends = overview;
+    break;
+}
 
   /* Filters the trends array to include only trends whose title contains the search term */
   const filteredTrends = trends.filter(trend => trend.title.toLowerCase().includes(searchTerm.toLowerCase()));
