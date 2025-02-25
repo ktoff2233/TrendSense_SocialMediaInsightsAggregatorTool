@@ -1,85 +1,30 @@
-<<<<<<< HEAD
-import tweepy
-import json
-from dotenv import load_dotenv
-import os
-
-load_dotenv()
-API_KEY = os.environ.get("API_KEY")
-API_SECRET_KEY = os.environ.get("API_SECRET_KEY")
-ACCESS_TOKEN = os.environ.get("ACCESS_TOKEN")
-ACCESS_TOKEN_SECRET = os.environ.get("ACCESS_TOKEN_SECRET")
-
-# Authenticate to Twitter
-auth = tweepy.OAuth1UserHandler(API_KEY, API_SECRET_KEY, ACCESS_TOKEN, ACCESS_TOKEN_SECRET)
-# Create an API object
-api = tweepy.API(auth)
-# Verify the credentials
-try:
-    api.verify_credentials()
-    print("Authentication OK")
-except:
-    print("Error during authentication")
-
-# With Tweepy which works with the Twitter API: we have access to the functions: https://docs.tweepy.org/en/stable/api.html#trends
-# API.available_trends()
-#   Returns the locations that Twitter has trending topic information for. 
-#   The response is an array of “locations” that encode the location’s WOEID 
-#   (a Yahoo! Where On Earth ID) and some other human-readable information such as a 
-#   canonical name and country the location belongs in.
-
-# API.closest_trends(lat,long)
-#   Returns the locations that Twitter has trending topic information for, closest to a specified location.
-#   The response is an array of “locations” that encode the location’s WOEID (a Yahoo! Where On Earth ID)
-
-# API.get_place_trends(id *, exclude)
-#   Returns the top 50 trending topics for a specific WOEID, if trending information is available for it.
-#   The response is an array of “trend” objects that encode the name of the trending topic, 
-#   the query parameter that can be used to search for the topic on Twitter Search, and the Twitter Search URL.
-#   This information is cached for 5 minutes. Requesting more frequently than that will not return any more data,
-# Get the trending topics (Requires Paid X API)
-client = tweepy.Client(API_KEY, API_SECRET_KEY, ACCESS_TOKEN, ACCESS_TOKEN_SECRET)
-WOEID = 1
-trendingTopics = api.get_place_trends(WOEID)
-# Save the trending topics to a file
-with open('response/trending_topics.json', 'w') as file:
-    json.dump(trendingTopics, file, indent=4)
-print("Trending topics saved to trending_topics.json")
-
-
-# We can also search for popular tweets containing a specific keyword using the search_tweets() function. This way we 
-# can get the most popular tweets related to a specific topic. So an advertiser can have a list of search terms they
-# want to track and get the most popular tweets related to those terms.
-# This is only available with the highest tier of the Twitter API, which even then provides very strict limits on the number of requests.
-def get_trending_posts(keyword, count=10):
-    # Search for tweets containing the keyword
-    tweets = api.search_tweets(q=keyword, count=count, result_type='popular', tweet_mode='extended')
-    trending_posts = []
-    for tweet in tweets:
-        trending_posts.append({
-            'user': tweet.user.screen_name,
-            'text': tweet.full_text,
-            'retweets': tweet.retweet_count,
-            'favorites': tweet.favorite_count,
-            'created_at': tweet.created_at
-        })
-    return trending_posts
-
-# Example usage
-keyword = "Python"
-trending_posts = get_trending_posts(keyword)
-# Save the trending posts to a file
-with open('trending_posts.json', 'w') as file:
-    json.dump(trending_posts, file, indent=4)
-print("Trending posts saved to trending_posts.json")
-=======
 from dotenv import load_dotenv
 import codecs
 import os
 import requests
 import json
+from datetime import datetime, timezone
 
 class TwitterAPI:
+    """Class to interact with Twitter The Old Bird API v2.0
+    Helper Methods:
+        - get_available_locations()                                 # Save available locations where trends exists 
+        - exists_woeid(woeid)                              # Check if given WOEID is valid
+        - clear_folder(folder_path)                                  # Clear folder of all files
+    Methods:
+        - get_trending_topics_by_WOEID(woeid)
+        - save_trending_topics(woeid)
+        - get_search_query_results(query, limit)
+        - tweet_legacy_field(tweet, field)
+        - get_filter_relevant_tweet_data_specific_tweet(tweet, legacy_fields)
+        - get_relevant_tweet_data_specific_trend(tweets, trend_name, legacy_fields, sort_by, rev)
+        - get_relevant_trending_tweets_data(legacy_fields, sort_by, limit, rev)
+        - search_tweets_trending(limit)
+        
+    """
+    location = 23424803  # WOEID for Ireland
+    l_fields = ['full_text', 'favorite_count', 'reply_count', 'retweet_count', 'lang', 'entities']
+
     def __init__(self):
         load_dotenv()
         self.url = "https://twitter-v24.p.rapidapi.com/"
@@ -87,6 +32,7 @@ class TwitterAPI:
             "x-rapidapi-host": "twitter-v24.p.rapidapi.com",
             "x-rapidapi-key": os.getenv("APIKEY")
         }
+        self.get_available_locations()
     
     def get_available_locations(self) -> None:
         """Saves available locations from which you can query trends
@@ -101,9 +47,8 @@ class TwitterAPI:
             print("Available locations saved to available_locations.json")
         else:
             print(f"{response.status_code}: {response.text}")
-
-
-    def check_if_woeid_exists(self, woeid: str) -> bool:
+    
+    def exists_woeid(self, woeid: str) -> bool:
         """Check if given WOEID is valid.
         \nRequires `available_locations.json` to be generated by `get_available_locations()`
         :param woeid: WOEID
@@ -115,14 +60,19 @@ class TwitterAPI:
                 if loc['woeid'] == woeid:
                     return True
             return False
+    
+    def set_location(self, woeid: str) -> None:
+        self.location = woeid
 
-
-    def get_trending_posts(self, woeid: str) -> dict | None:
-        """Save JSON response from `trends` endpoint given a WOEID.
+    def get_trending_topics_by_WOEID(self, woeid: str) -> dict | None:
+        """
+        Get trending topics in a country by specifying a WOEID and return a JSON dictionary.
         :param woeid: WOEID
         :return: JSON dictionary
+
+        Endpoint: https://twitter-v24.p.rapidapi.com/trends/?woeid={woeid}
         """
-        if self.check_if_woeid_exists(woeid):
+        if self.exists_woeid(woeid):
             querystring = {"woeid": woeid}
         else:
             return None
@@ -132,14 +82,13 @@ class TwitterAPI:
         else:
             print(f"{response.status_code}: {response.text}")
             return None
-
-
-    def write_trending(self, woeid: str) -> None:
+    
+    def save_trending_topics(self, woeid: str) -> None:
         """Write sorted trending videos by tweet volume.
         :param woeid: WOEID
         :return: `trending_topics.json`
         """
-        trending_posts = self.get_trending_posts(woeid)
+        trending_posts = self.get_trending_topics_by_WOEID(woeid)
 
         if trending_posts:
             trends = trending_posts[0]['trends']
@@ -156,10 +105,9 @@ class TwitterAPI:
             print("Trending topics saved to trending_topics.json")
         else:
             print("Failed to retrieve trending posts")
-
-
-    def get_tweets_query(self, query: str, limit: int) -> dict | None:
-        """Return data of `limit` number of tweets returned by searching `query`.
+    
+    def get_search_query_results(self, query: str, limit: int) -> dict | None:
+        """Perform a search query on twitter and return data of `limit` number of tweets returned by searching `query`.
         :param query: str
         :param limit: int <= 50
         :return: JSON dictionary
@@ -176,13 +124,13 @@ class TwitterAPI:
                 return reply['data']['search_by_raw_query']['search_timeline']['timeline']['instructions'][0]['entries'][1:limit]
             except KeyError as e:
                 print(f"{e}\n{reply}")
+                return None
         else:
             print(f"{response.status_code}: {response.text}")
             return None
 
-
-    def get_tweet_legacy_field(self, tweet: list, field: str) -> str:
-        """Get value of field from `legacy` array of a given tweet.
+    def tweet_legacy_field(self, tweet: dict, field: str) -> dict:
+        """ Get value of field from `legacy` array of a given tweet.
         Example options are:\n
         - `bookmark_count`
         - `created_at`
@@ -195,20 +143,20 @@ class TwitterAPI:
         - `reply_count`
         - `retweet_count`
         - ...
-        :param tweet: list
+        :param tweet: dict
         :param field: field name found in `legacy` array
         :return: value of `field`
         """
-
+        # Try to get the legacy field from the tweet
         try:
             res = tweet['content']['itemContent']['tweet_results']['result']['legacy'][field]
         except KeyError:
             try:
                 res = tweet['content']['itemContent']['tweet_results']['result']['tweet']['legacy'][field]
             except KeyError:
-                # At this point return nothing
-                return ""
-        
+                # At this point return an empty dictionary
+                return {}
+
         # full_text includes a URL to the tweet as the last word which we want to remove
         if field == 'full_text':
             words = res.split()
@@ -230,19 +178,22 @@ class TwitterAPI:
             return media_urls
         else:
             return res
+    
+    def filter_relevant_tweet_data_specific_tweet(self, tweet: list, legacy_fields: list) -> dict:
+        """
+        Get value for each field from `legacy` array listed in `legacy_fields` of given `tweet` 
+        filtering out irrelevant data.
 
-
-    def get_relevant_tweet_data_specific_tweet(self, tweet: list, legacy_fields: list) -> dict:
-        """Get value for each field from `legacy` array listed in `legacy_fields` of given `tweet`.
         :param tweet: list
         :param legacy_fields: field names found in `legacy` array
         :return: dictionary where each field in `legacy_fields` is the key
         """
-        res_dict = {}
+        relevant_data = {}
         for field in legacy_fields:
-            res_dict[field] = self.get_tweet_legacy_field(tweet, field)
-        return res_dict
+            relevant_data[field] = self.tweet_legacy_field(tweet, field)
+        return relevant_data
     
+    #! Combine thsi functionality into filter_relevant_tweet_data_specific_tweet
     def get_relevant_tweet_data_specific_trend(self, tweets: dict, trend_name: str, legacy_fields: list, sort_by: str, rev: bool=True) -> None:
         """Get value for each field from `legacy` array listed in `legacy_fields` for `limit` number of tweets of `trend_name` trend.
         \nRequires `trend_{trend_name}.json` to have been generated.
@@ -261,7 +212,7 @@ class TwitterAPI:
                     # Skip anything that's not actually a tweet
                     if not tweet['entryId'].startswith('tweet'):
                         continue
-                    data.append(self.get_relevant_tweet_data_specific_tweet(tweet, legacy_fields))
+                    data.append(self.filter_relevant_tweet_data_specific_tweet(tweet, legacy_fields))
                 data.sort(
                     key=lambda t: int(t.get(sort_by, 0)),
                     reverse=rev
@@ -270,8 +221,6 @@ class TwitterAPI:
         else:
             print("No tweets found: "+tweets)
             return None
-
-
     def get_relevant_trending_tweets_data(self, legacy_fields: list, sort_by: str, limit: int, rev: bool=True) -> None:
         """Get value for each field from `legacy` array listed in `legacy_fields` for `limit` number of tweets per trend.
         :param legacy_fields: field names found in `legacy` array
@@ -286,25 +235,50 @@ class TwitterAPI:
             trends = trending_topics[0]['trends']
         for trend in trends:
             trend_name = trend['name']
-            tweets = self.get_tweets_query(trend_name, limit)
+            tweets = self.get_search_query_results(trend_name, limit)
+
+            sort_by = 'favorite_count'  # Define sort_by variable
+            rev = True  # Define rev variable
             self.get_relevant_tweet_data_specific_trend(tweets, trend_name, legacy_fields, sort_by, rev)
-
-
-    def search_tweets_trending(self, limit: int) -> list:
-        """Reads from `trending_topics.json` and for each trend, writes `limit` number of tweets of that trend to JSON.
+    
+    def update_trending_data(self, limit: int) -> list:
+        """
+        Reads from `trending_topics.json` and for each trend, writes `limit` number of tweets of that trend to data JSON.
         :param limit: int <= 50
         :return: tweets
         """
-        tweets = []
-        with open("scraping/response/trending_topics.json", "r") as file:
-            trending_topics = json.load(file)
-            trends = trending_topics[0]['trends']
-            for trend in trends:
-                trend_name = trend['name']
-                tweets = self.get_tweets_query(trend_name, limit)
-                self.get_relevant_tweet_data_specific_trend(tweets, trend_name) #, legacy_fields, sort_by, rev)
+        
+        data = {
+            "trends": [],
+            "locations": self.location,
+            "as_of": datetime.now(timezone.utc).isoformat(),
+        }
 
-        return tweets
+        trending_topics = self.get_trending_topics_by_WOEID(self.location)
+        for trend in trending_topics[0]['trends']:
+            search_results = ""
+            filtered_results = []
+            
+            # If trend exists Search Twitter for tweets with this trend keyword
+            if trend['name']:
+                search_results = self.get_search_query_results(trend['name'], limit)
+            
+            # If there are search results for this trend add posts to trend dictionary
+            if search_results:
+                for result in search_results:
+                    # Filter out irrelevant data to only include fileds listed in l_fields
+                    filtered_results.append(self.filter_relevant_tweet_data_specific_tweet(result, self.l_fields))
+                trend["posts"] = filtered_results
+
+            # Add trend with added posts to data dictionary
+            if "trends" not in data:
+                data["trends"] = []
+            data["trends"].append(trend)
+        
+        # Save the trending topics to a file
+        with open('scraping/response/data.json', 'w', encoding='utf-8') as file:
+            json.dump(data, file, indent=4)
+        return data
 
     def clear_folder(self, folder_path):
         for filename in os.listdir(folder_path):
@@ -320,13 +294,7 @@ if __name__ == "__main__":
         "x-rapidapi-host": "twitter-v24.p.rapidapi.com",
         "x-rapidapi-key": os.getenv("APIKEY")
     }
+
     twitter_api = TwitterAPI()
-    twitter_api.get_available_locations()
-    twitter_api.write_trending(1)
-    l_fields = [
-        'full_text', 'favorite_count', 'reply_count', 'retweet_count', 'lang', 'entities'
-    ]
-    # Ensure path scraping/response/relevant_data/ exists
-    # clear_folder('response/relevant_data')
-    # get_relevant_trending_tweets_data(l_fields, 'favorite_count', 50, True)
->>>>>>> 95cb0b3bb3f4ba1380be075d001897b669ced195
+
+    print(twitter_api.update_trending_data(5))
