@@ -97,18 +97,92 @@ const Dashboard = ({ searchTerm, socialMedia}) => {
         "risk": "Lack of control over user-generated content can lead to off-brand or negative associations."
     }
 ];
+let twitterTrends =[{
+  "title": "Twitter sample ",
+  "rating": 0,
+  "opportunity": "Twitter sample",
+  "risk": "Twitter sample"
+},
+{
+  "title": "Twitter sample",
+  "rating": 5,
+  "opportunity": "Twitter sample",
+  "risk": "Twitter sample"
+},
+{
+  "title": "Twitter sample",
+  "rating": 5,
+  "opportunity": "Twitter sample",
+  "risk": "Twitter sample"
+},]
+let tiktokTrends =[{
+  "title": "Tiktok sample ",
+  "rating": 0,
+  "opportunity": "Tiktok sample",
+  "risk": "Tiktok sample"
+},
+{
+  "title": "Tiktok sample",
+  "rating": 5,
+  "opportunity": "Tiktok sample",
+  "risk": "Tiktok sample"
+},
+{
+  "title": "Tiktok sample",
+  "rating": 5,
+  "opportunity": "Tiktok sample",
+  "risk": "Tiktok sample"
+},]
+let youtubeTrends =[{
+  "title": "Youtube sample ",
+  "rating": 0,
+  "opportunity": "Youtube sample",
+  "risk": "Youtube sample"
+},
+{
+  "title": "Youtube sample",
+  "rating": 5,
+  "opportunity": "Youtube sample",
+  "risk": "Youtube sample"
+},
+{
+  "title": "Youtube sample",
+  "rating": 5,
+  "opportunity": "Youtube sample",
+  "risk": "Youtube sample"
+},]
+let instagramTrends =[{
+  "title": "Instagram sample ",
+  "rating": 0,
+  "opportunity": "Instagram sample",
+  "risk": "Instagram sample"
+},
+{
+  "title": "Instagram sample",
+  "rating": 5,
+  "opportunity": "Instagram sample",
+  "risk": "Instagram sample"
+},
+{
+  "title": "Instagram sample",
+  "rating": 5,
+  "opportunity": "Instagram sample",
+  "risk": "Instagram sample"
+},]
+
+
 switch(socialMedia){
   case "Twitter":
-    trends = [];
+    trends = twitterTrends;
     break;
   case "Youtube":
-    trends = overview;
+    trends = youtubeTrends;
     break;
   case "Instagram":
-    trends = overview;
+    trends = instagramTrends;
     break;
   case "Tiktok":
-    trends = overview;
+    trends = tiktokTrends;
     break;
   default:
     trends = overview;
