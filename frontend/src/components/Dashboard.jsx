@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import TrendingCard from './TrendingCard';
 import '../styles/Dashboard.css';
 
 const Dashboard = ({ searchTerm }) => {
-  const trends = [
+  const trendss = [
     {
         "title": "Emergency Contact Videos",
         "rating": 4,
@@ -94,7 +94,27 @@ const Dashboard = ({ searchTerm }) => {
         "opportunity": "Encouraging customers to create content fosters community and authentic promotion.",
         "risk": "Lack of control over user-generated content can lead to off-brand or negative associations."
     }
-];
+  ];
+
+  /* Fetches trending data from the backend and stores it in the trends state */
+  const [trends, setTrends] = useState([]);
+  useEffect(() => {
+    const fetchTrends = async () => {
+      try {
+        console.log("fetching trends");
+        const response = await fetch('http://localhost:8000/get_trends/?platform=twitter');
+        const data = await response.json();
+        console.log("data", data);
+        console.log("data twitter", data.twitter);
+        setTrends(data || []);
+        console.log("trends", trends)
+      } catch (error) {
+        console.error('Error fetching trends:', error);
+      }
+    };
+    fetchTrends();
+  }, []);
+
   /* Filters the trends array to include only trends whose title contains the search term */
   const filteredTrends = trends.filter(trend => trend.title.toLowerCase().includes(searchTerm));
 
