@@ -1,9 +1,8 @@
-import React from 'react'
-import { Twitter } from 'lucide-react'
-import '../styles/TrendingCard.css'
+import React from 'react';
+import '../styles/TrendingCard.css';
 
-const TrendingCard = ({ title, rating, opportunity, risk, searchTerm }) => {
-  
+const TrendingCard = ({ title, rating, opportunity, risk, searchTerm, onClick }) => {
+    
   // Function to highlight the search term in the title
   const highlightSearchTerm = (text) => {
     if (!searchTerm) return text;
@@ -18,7 +17,7 @@ const TrendingCard = ({ title, rating, opportunity, risk, searchTerm }) => {
   };
 
   return (
-    <div className="trending-card">
+    <div className="trending-card" onClick={() => onClick({ title, rating, opportunity, risk })}>
       <div className="card-header">
         <span>Global Trending</span>
         <h3>{highlightSearchTerm(title)}</h3>
@@ -37,12 +36,9 @@ const TrendingCard = ({ title, rating, opportunity, risk, searchTerm }) => {
           <h4 style={{ color: 'red' }}>Risk:</h4>
           <p>{risk}</p>
         </div>
-        <button className="create-post-btn" onClick={() => window.open("https://x.com", "_blank")}>
-          Create Post
-        </button>
       </div>
     </div>
-  )
-}
+  );
+};
 
 export default TrendingCard
