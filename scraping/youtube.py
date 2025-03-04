@@ -1,7 +1,7 @@
 import os
 import requests
 import json
-import datetime
+from datetime import datetime
 import pytz
 from dotenv import load_dotenv
 
@@ -57,7 +57,7 @@ class YouTubeAPI:
             # Convert from epoch to UTC date and time in ISO format
             epoch_time = video_response["published"]
             print(epoch_time)
-            utc_time = datetime.datetime.fromtimestamp(epoch_time, tz=pytz.UTC)
+            utc_time = datetime.fromtimestamp(epoch_time, tz=pytz.UTC)
             video["published_date"] = utc_time.isoformat()
             print("Published Date")
             video["length_secs"] = video_response["lengthSeconds"]
@@ -76,6 +76,13 @@ class YouTubeAPI:
             return video
         else:
             print(f"{response.status_code}: {response.text}")
+
+
+    def download_video_data(self):
+        for video_id in self.trending_video_ids:
+            self.videos_data.append(self.get_video_data(video_id))
+        with open(f"response/youtube/trend-{datetime.now(tz=pytz.UTC).isoformat()}", "w", encoding="utf-8") as f:
+            json.dump(self.videos_data, f, indent=4)
 
 
 if __name__ == "__main__":
