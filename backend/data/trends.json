@@ -1,0 +1,99 @@
+{
+    "userID": "123",
+    "preferenceProfile": "a1b2c3d4",
+    "lastUpdated": "2025-02-26T19:04:10.568998+00:00",
+    "twitter": [
+        {
+            "trend": "Buffy",
+            "url": "http://twitter.com/search?q=Buffy",
+            "query": "Buffy",
+            "tweetID": "123456789",
+            "userID": "123456789",
+            "title": "Demo Title",
+            "postDate": "2025-03-01T00:00:00Z",
+            "full_text": "Michelle Trachtenberg, known for \u2018Gossip Girl\u2019 and \u2018Buffy The Vampire Slayer\u2019 has passed away at the age of 39.",
+            "ai_summary": "",
+            "sentiment": "positive",
+            "rating": 4.5,
+            "opportunity": "could arise for brands to express condolences authentically, but any marketing attempts directly capitalizing on the situation would be seen as exploitative and highly risky.",
+            "risk": "",
+            "statistics": {
+                "tweet_volume": 32534,
+                "favorite_count": 76664,
+                "reply_count": 1523,
+                "retweet_count": 5925,
+                "lang": "en"
+            }
+        },
+        {
+            "trend": "Romania",
+            "url": "http://twitter.com/search?q=Romania",
+            "query": "Romania",
+            "tweetID": "123456789",
+            "userID": "123456789",
+            "title": "Demo Title",
+            "postDate": "2025-03-01T00:00:00Z",
+            "full_text": "\ud83c\uddf7\ud83c\uddf4 C\u0103lin Georgescu just pulled off a shock win in Romania's presidential election \"Oligarch pedophiIes run the UN\"",
+            "ai_summary": ":** Support organizations combating child exploitation.\n\n**Overall:** Proceed with extreme caution. The risks outweigh the opportunities for most brands.",
+            "sentiment": "positive",
+            "rating": 4.5,
+            "opportunity": ":**\n\n*   **Niche Market:** Brands aligned with his values could gain traction with his supporters.\n*   **Political Commentary:** Brands could engage in discussions about Romanian politics.\n*   **Social Impact:** Support organizations combating child exploitation.\n\n**Overall:** Proceed with extreme caution. The risks outweigh the opportunities for most brands.",
+            "risk": ":**\n\n*   **Brand Association:** Associating with C\u0103lin Georgescu could be risky due to his controversial views.\n*   **Public Backlash:** His statements about the UN could alienate international audiences.\n*   **Reputational Damage:** The \"oligarch pedophiIes\" claim is inflammatory and could damage brand reputation.\n\n**Opportunities:**\n\n*   **Niche Market:** Brands aligned with his values could gain traction with his supporters.\n*   **Political Commentary:** Brands could engage in discussions about Romanian politics.\n*   **Social Impact:** Support organizations combating child exploitation.\n\n**Overall:** Proceed with extreme caution. The risks outweigh the opportunities for most brands.",
+            "statistics": {
+                "tweet_volume": 179316,
+                "favorite_count": 9019,
+                "reply_count": 329,
+                "retweet_count": 1864,
+                "lang": "ro"
+            }
+        },
+        {
+            "trend": "Jennifer Johnston",
+            "url": "http://twitter.com/search?q=%22Jennifer+Johnston%22",
+            "query": "%22Jennifer+Johnston%22",
+            "tweetID": "123456789",
+            "userID": "123456789",
+            "title": "Demo Title",
+            "postDate": "2025-03-01T00:00:00Z",
+            "full_text": "The novelist and playwright Jennifer Johnston has passed away. Her work featured on both the Junior Cycle and Leaving Certificate and was enjoyed by countless teachers and students. Ar dheis D\u00e9 go raibh a hanam.",
+            "ai_summary": ":**\n\n*   **Cultural Relevance:** Johnston's death may prompt renewed interest in her works, particularly in educational settings.\n*   **Nostalgia:** Evokes memories for those who studied her books in school.\n\n**",
+            "sentiment": "positive",
+            "rating": 4.5,
+            "opportunity": ":**\n\n*   **Bookstores/Publishers:** Promote Johnston's works, targeting former students and new readers.\n*   **Educational Resources:** Create or update study guides and analyses of her novels.\n*   **Arts Organizations:** Host commemorative events or discussions.\n\n**",
+            "risk": ":**\n\n*   **Limited Commercial Appeal:** Primarily affects businesses related to literature and education.\n*   **Short-Term Interest:** The surge in interest might be temporary.",
+            "statistics": {
+                "tweet_volume": null,
+                "favorite_count": 17,
+                "reply_count": 0,
+                "retweet_count": 3,
+                "lang": "en"
+            }
+        },
+        {
+            "trend": "#F1Testing",
+            "url": "http://twitter.com/search?q=%23F1Testing",
+            "query": "%23F1Testing",
+            "tweetID": "123456789",
+            "userID": "123456789",
+            "title": "Demo Title",
+            "postDate": "2025-03-01T00:00:00Z",
+            "full_text": "Lewis Hamilton. Ferrari driver \u2764\ufe0f #F1Testing #F1",
+            "ai_summary": ":**\n\n*   **Positive Brand Association:** Hamilton's popularity can boost Ferrari's brand image.\n*   **Increased Visibility:** The hashtag #F1Testing and #F1 will drive more traffic to content featuring Hamilton and Ferrari.\n*   **Merchandise Sales:** Hamilton/Ferrari merchandise sales are likely to increase.\n*   **New Sponsorship",
+            "sentiment": "positive",
+            "rating": 4.5,
+            "opportunity": ":** Attracts brands wanting to associate with a winning team and driver.\n\n**",
+            "risk": ":**\n\n*   **Performance Pressure:** Underperformance could negatively impact brand perception.\n*   **Controversies:** Any off-track issues involving Hamilton could reflect poorly on Ferrari.",
+            "statistics": {
+                "tweet_volume": 58490,
+                "favorite_count": 32906,
+                "reply_count": 196,
+                "retweet_count": 4233,
+                "lang": "en"
+            }
+        }
+    ],
+    "facebook": [],
+    "instagram": [],
+    "reddit": [],
+    "youtube": []
+}
