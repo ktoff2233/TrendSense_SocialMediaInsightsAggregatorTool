@@ -1,6 +1,7 @@
 # Scraped data JSONs
 scraping/response/*.json
 scraping/response/relevant_data/*.json
+scraping/response/youtube/*.json
 
 # OS files
 .DS_Store

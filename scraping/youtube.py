@@ -31,64 +31,83 @@ class YouTubeAPI:
             print(f"{response.status_code}: {response.text}")
 
 
-    def get_video_data(self, video_id: str) -> dict:
-        """Gets relevant video data of video with given `video_id`.
+    def get_video_datav2(self, video_id: str) -> dict:
+        """Gets relevant video data of video with given `video_id`. Uses "Video details(v2)" endpoint.
         :param video_id: String
         :return: Dictionary
         """
         query = {"video_id":video_id, "hl":"en"}
         response = requests.get(self.url + '/v2/video-details', headers=self.headers, params=query)
-        print("Starting")
         if response.status_code == 200:
             video = {}
             video_response = response.json()
             video["title"] = video_response["title"]
-            print("Title")
             video.setdefault("author", {})["name"] = video_response["author"]
-            print("Author")
             video.setdefault("author", {})["verified"] = video_response["authorVerified"]
-            print("Verified")
             video["subscriber_text"] = video_response["subCountText"]
-            print("Subscribers")
             video["like_count"] = video_response["likeCount"]
-            print("Likes")
             video["view_count"] = video_response["viewCount"]
-            print("Views")
             # Convert from epoch to UTC date and time in ISO format
             epoch_time = video_response["published"]
-            print(epoch_time)
             utc_time = datetime.fromtimestamp(epoch_time, tz=pytz.UTC)
             video["published_date"] = utc_time.isoformat()
-            print("Published Date")
             video["length_secs"] = video_response["lengthSeconds"]
-            print("Length Secs")
             video["thumbnail_url"] = video_response["videoThumbnails"][0]["url"]
-            print("Thumbnail URL")
             video["genre"] = video_response["genre"]
-            print("Genre")
             video["description"] = video_response["description"]
-            print("Description")
             for keyword in video_response["keywords"]:
                 video["keywords"].append(keyword)
-            print("Keywords")
             video["family_friendly"] = video_response["isFamilyFriendly"]
-            print("Family Friendly")
             return video
         else:
             print(f"{response.status_code}: {response.text}")
 
 
-    def download_video_data(self):
+    def get_video_data(self, video_id: str) -> dict:
+        """Gets relevant video data of video with given `video_id`. Uses "Video details(v2)" endpoint.
+        :param video_id: String
+        :return: Dictionary
+        """
+        query = {"id":video_id, "hl":"en", "gl":"US"}
+        response = requests.get(self.url + '/video/details/', headers=self.headers, params=query)
+        if response.status_code == 200:
+            video = {}
+            video_response = response.json()
+            video["title"] = video_response["title"]
+            video.setdefault("author", {})["name"] = video_response["author"]["title"]
+            # video.setdefault("author", {})["verified"] = video_response["author"]["isVerified"]
+            # video["subscriber_text"] = video_response["author"]["stats"]["subscribersText"]
+            video["like_count"] = video_response["stats"]["likes"]
+            video["view_count"] = video_response["stats"]["views"]
+            # Convert from epoch to UTC date and time in ISO format
+            epoch_time = video_response["publishedTimestamp"]
+            utc_time = datetime.fromtimestamp(epoch_time, tz=pytz.UTC)
+            video["published_date"] = utc_time.isoformat()
+            video["length_secs"] = video_response["lengthSeconds"]
+            video["thumbnail_url"] = video_response["thumbnails"][-1]["url"]
+            video["description"] = video_response["description"]
+            video["keywords"] = []
+            for keyword in video_response["keywords"]:
+                video["keywords"].append(keyword)
+            return video
+        else:
+            print(f"{response.status_code}: {response.text}")
+
+
+    def download_trending_videos_data(self):
         for video_id in self.trending_video_ids:
             self.videos_data.append(self.get_video_data(video_id))
-        with open(f"response/youtube/trend-{datetime.now(tz=pytz.UTC).isoformat()}", "w", encoding="utf-8") as f:
+            print(f"{video_id} done")
+        timestamp = datetime.now(tz=pytz.UTC).strftime("%d-%m-%y_%H-%M-%S")
+        with open(f"response/youtube/trend-{timestamp}", "w", encoding="utf-8") as f:
             json.dump(self.videos_data, f, indent=4)
 
 
 if __name__ == "__main__":
     yt_api = YouTubeAPI()
-    #yt_api.get_trend_video_ids()
+    yt_api.get_trend_video_ids()
+    yt_api.download_trending_videos_data()
     #print(yt_api.trending_video_ids)
-    print(yt_api.get_video_data('kJQP7kiw5Fk'))
+    #print(yt_api.get_video_data('kJQP7kiw5Fk'))
     #for videoId in yt_api.trending_video_ids:
     #    yt_api.get_video_data(videoId)
