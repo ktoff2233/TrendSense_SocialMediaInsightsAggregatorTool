@@ -5,12 +5,12 @@ from pydantic import BaseModel
 # Add the path to the large_language_models module
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'large_language_models')))
 # Import AIModel class
-import text_analysis 
+from large_language_models import text_analysis
 
 # Add the path to the Scraping module
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'scraping')))
 # Import twitter API
-from twitter import TwitterAPI
+from scraping.twitter import TwitterAPI
 
 # Initialize FastAPI app
 app = FastAPI()
@@ -34,8 +34,8 @@ def read_root():
     return {"message": "Welcome to the AI Analysis API!"}
 
 # Retrieves saved trends already pulled from social media platforms during
-# the last update call. 
-# Parameters: 
+# the last update call.
+# Parameters:
 #               platform: Optional parameter to filter trends by social media platform
 # Returns:
 #               JSON object containing the trends for the specified platform or all platforms
@@ -46,18 +46,18 @@ def get_trends(platform: str = Query(None, description="Optional social media pl
     # TODO: Modify the endpoint to retrieve data from database instead of file
     # TODO: Modify endpoint to use a 'UserID' parameter to fetch trends for a specific user
     try:
-        
+
         update_trending_tweets()
-        
+
         with open("data/trends.json", "r") as file:
             data = json.load(file)
-        
+
         if platform:
             if platform in data:
                 return data[platform]
             else:
                 raise HTTPException(status_code=404, detail="Platform not found")
-        
+
         return data
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -96,12 +96,12 @@ def update_trending_tweets():
                     opportunity = post["ai_summary"].split("Opportunities")[1].split("Risks")[0].strip()
                 if "Risks" in post["ai_summary"]:
                     risk = post["ai_summary"].split("Risks")[1].strip()
-                new_post = {   
+                new_post = {
                     "trend": trend["name"],
                     "url": trend["url"],
                     "query": trend["query"],
-                    "tweetID": "123456789", 
-                    "userID": "123456789", 
+                    "tweetID": "123456789",
+                    "userID": "123456789",
                     "title": "Demo Title", # TODO: Update scraping code to include title in scraped content
                     "postDate": "2025-03-01T00:00:00Z", # TODO: Update scraping code to include post date in scraped content
                     "full_text": post["full_text"],
@@ -119,14 +119,14 @@ def update_trending_tweets():
                     }
                 }
                 trends["twitter"].append(new_post)
-        
+
         # Save the trends to the trends.json file
         with open("data/trends.json", "w") as file:
             json.dump(trends, file, indent=4)
         return trends
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-    
+
 # API endpoint to analyse content (for direct user input prompt)
 @app.post("/analyse_user_prompt/")
 async def analyse_prompt(request: PromptRequest):
@@ -162,7 +162,7 @@ async def analyse(request: ContentRequest = None, prompt_request: PromptRequest 
         
         return {"analysis": result}
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e)) 
+        raise HTTPException(status_code=500, detail=str(e))
 
 
-update_trending_tweets()  
+update_trending_tweets()
