@@ -5,12 +5,14 @@ from pydantic import BaseModel
 # Add the path to the large_language_models module
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'large_language_models')))
 # Import AIModel class
-from large_language_models import text_analysis
+# from large_language_models import text_analysis           # IntelliJ
+import text_analysis                                        # VSCode
 
 # Add the path to the Scraping module
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'scraping')))
 # Import twitter API
-from scraping.twitter import TwitterAPI
+# from scraping.twitter import TwitterAPI                   # IntelliJ    
+from twitter import TwitterAPI                              # VSCode
 
 # Initialize FastAPI app
 app = FastAPI()

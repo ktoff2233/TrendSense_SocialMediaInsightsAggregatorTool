@@ -20,7 +20,6 @@ function StatCard({ title, value, change }) {
 
 
 const Dashboard = ({ searchTerm, socialMedia }) => {
-  let trends = [];
   let overview = [
     {
       "title": "Emergency Contact Videos",
