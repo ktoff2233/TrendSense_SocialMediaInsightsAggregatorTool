@@ -2,14 +2,24 @@ import React from 'react'
 import '../styles/Sidebar.css'
 import logo from "../images/logo.png";
 import { NavLink} from 'react-router-dom';
+import twitterIcon from '../images/twitter-icon.png';
+import tiktokIcon from '../images/tiktok-icon.png';
+import youtubeIcon from '../images/youtube-icon.png';
+import instagramIcon from '../images/instagram-icon.png';
+
 
 const Sidebar = () => {
-  const socialMedias = ['Twitter', 'Tiktok', 'Youtube', 'Instagram'];
+  const socialMedias = [
+    { name: 'Twitter', icon: twitterIcon },
+    { name: 'Tiktok', icon: tiktokIcon },
+    { name: 'Youtube', icon: youtubeIcon },
+    { name: 'Instagram', icon: instagramIcon }
+  ];
+
   return (
     <aside className="sidebar">
       <div className="logo">
         <NavLink to='/'><img src={logo} alt="TrendSenseLogo" /></NavLink>
-        {/*<span>Social Media Trend Aggregator</span>*/}
       </div>
 
       <nav>{/* side bar part with links */}
@@ -19,9 +29,9 @@ const Sidebar = () => {
         <a href="#">Messages</a>
         <div className="trending-section">
           <span>Trending</span>
-          {socialMedias.map(socialMedia =>(
-            <NavLink key = {socialMedia} to={`/${socialMedia}`}>
-              {socialMedia}
+          {socialMedias.map(({ name, icon }) => (
+            <NavLink key={name} to={`/${name}`} className="social-media-link">
+              <img src={icon} alt={`${name} icon`} className="social-icon" /> {name}
               </NavLink>
           ))
           }

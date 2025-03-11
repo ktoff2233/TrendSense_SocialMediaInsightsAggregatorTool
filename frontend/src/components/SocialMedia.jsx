@@ -11,13 +11,13 @@ import '../styles/index.css';
 
 function SocialMedia() {
   const [searchTerm, setSearchTerm] = useState('');
-  const params = useParams();
+  const {socialMedia} = useParams();
   return (
     <div className='app'>
         <main>
          {/* Manages searchTerm state, passing it to Dashboard and setSearchTerm to Header for updates */}
           <Header setSearchTerm={setSearchTerm} />
-          <Dashboard searchTerm={searchTerm} />
+          <Dashboard searchTerm={searchTerm} socialMedia={socialMedia} />
         </main>
     </div>
       )

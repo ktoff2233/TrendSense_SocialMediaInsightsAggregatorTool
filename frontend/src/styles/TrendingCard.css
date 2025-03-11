@@ -76,3 +76,16 @@
 .create-post-btn svg {
   margin-right: 10px;
 }
+
+.trending-card {
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out;
+}
+
+.trending-card:hover {
+  transform: scale(1.02);
+}
+
+.trending-card:active {
+  transform: scale(1.05);
+}
