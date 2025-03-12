@@ -1,6 +1,7 @@
 import sys, os, json
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel
+from fastapi.middleware.cors import CORSMiddleware
 
 # Add the path to the large_language_models module
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'large_language_models')))
@@ -16,6 +17,15 @@ from twitter import TwitterAPI                              # VSCode
 
 # Initialize FastAPI app
 app = FastAPI()
+# Allow frontend to communicate with backend
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],  # Allow only frontend origin
+    allow_credentials=True,
+    allow_methods=["*"],  # Allow all HTTP methods
+    allow_headers=["*"],  # Allow all headers
+)
 
 # Load AI model instance with default parameters
 ai_model = text_analysis.AIModel() 
