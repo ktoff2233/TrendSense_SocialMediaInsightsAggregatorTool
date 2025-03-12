@@ -17,8 +17,23 @@ function App() {
       <Sidebar/>
         <main>
           {location.pathname ==="/"?(<>
-          {/*Edit here to add to the landing/home page */}
-          <Header/>
+            <Header/>
+          {
+          /*Edit here to add to the landing/home page */
+          <>
+          <div className="dashboard">
+            <h1>Welcome to TrendSense</h1>
+            </div>
+          <div className="graphs">
+          <img className='graph' src="" alt="Space for graph"  />  
+            <img className='graph' src="" alt="Space for graph" />
+            <img className='graph' src="" alt="Space for graph"  />
+            <img className='graph' src="" alt="Space for graph"  />
+            <img className='graph' src="" alt="Space for graph"  />
+          </div>
+        </>
+          }
+        
           </>)
           :(
           <Outlet/>

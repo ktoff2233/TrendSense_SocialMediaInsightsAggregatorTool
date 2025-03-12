@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import '../styles/TrendingCard.css';
+import '../styles/Modal.css';
 
-const TrendingCard = ({ title, rating, opportunity, risk, searchTerm, onClick }) => {
+const TrendingCard = ({ title, rating, opportunity, risk, searchTerm }) => {
     
   // Function to highlight the search term in the title
   const highlightSearchTerm = (text) => {
@@ -15,9 +16,18 @@ const TrendingCard = ({ title, rating, opportunity, risk, searchTerm, onClick })
       )
     );
   };
+    // remove the opportunity and risk and create post button, when clicked pull up new window ontop of screen holding the new display format
+  // pop up modal when a trending card is clicked 
+    const [modal, setModal] = useState(false);
+    const toggleModal = () =>{ setModal(!modal)};
+    const handleCardClick=()=>{
+      toggleModal();
+    }
+
 
   return (
-    <div className="trending-card" onClick={() => onClick({ title, rating, opportunity, risk })}>
+    <>
+    <div className="trending-card" onClick={handleCardClick}>
       <div className="card-header">
         <span>Global Trending</span>
         <h3>{highlightSearchTerm(title)}</h3>
@@ -36,12 +46,18 @@ const TrendingCard = ({ title, rating, opportunity, risk, searchTerm, onClick })
           <h4 style={{ color: 'red' }}>Risk:</h4>
           <p>{risk}</p>
         </div>
-        <button className="create-post-btn"
-                onClick={() => window.open("https://x.com", "_blank")}>
-          Create Post
-        </button>
       </div>
     </div>
+    {modal&&(
+      <div className='modal'>
+      <div className= "overlay"></div>
+      <div className='modal-content'>
+        <h2>Trending card</h2>
+        <button className='close-modal' onClick={toggleModal}>CLOSE</button>
+      </div>
+    </div>
+    )}
+    </>
   );
 };
 

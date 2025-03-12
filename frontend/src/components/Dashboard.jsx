@@ -20,7 +20,7 @@ function StatCard({ title, value, change }) {
 
 
 const Dashboard = ({ searchTerm, socialMedia }) => {
-  let overview = [
+  let trends = [
     {
       "title": "Emergency Contact Videos",
       "rating": 4,
@@ -114,23 +114,23 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
   ];
 
   /* Fetches trending data from the backend and stores it in the trends state */
-  const [trends, setTrends] = useState([]);
-  useEffect(() => {
-    const fetchTrends = async () => {
-      try {
-        console.log("fetching trends");
-        const response = await fetch('http://localhost:8000/get_trends/?platform=twitter');
-        const data = await response.json();
-        console.log("data", data);
-        console.log("data twitter", data.twitter);
-        setTrends(data || []);
-        console.log("trends", trends)
-      } catch (error) {
-        console.error('Error fetching trends:', error);
-      }
-    };
-    fetchTrends();
-  }, []);
+  // const [trends, setTrends] = useState([]);
+  // useEffect(() => {
+  //   const fetchTrends = async () => {
+  //     try {
+  //       console.log("fetching trends");
+  //       const response = await fetch('http://localhost:8000/get_trends/?platform=twitter');
+  //       const data = await response.json();
+  //       console.log("data", data);
+  //       console.log("data twitter", data.twitter);
+  //       setTrends(data || []);
+  //       console.log("trends", trends)
+  //     } catch (error) {
+  //       console.error('Error fetching trends:', error);
+  //     }
+  //   };
+  //   fetchTrends();
+  // }, []);
 
   /* Filters the trends array to include only trends whose title contains the search term */
   const filteredTrends = trends.filter(trend => trend.title.toLowerCase().includes(searchTerm.toLowerCase()));
