@@ -55,6 +55,7 @@ class YouTubeAPI:
             video["thumbnail_url"] = video_response["videoThumbnails"][0]["url"]
             video["genre"] = video_response["genre"]
             video["description"] = video_response["description"]
+            video["keywords"] = []
             for keyword in video_response["keywords"]:
                 video["keywords"].append(keyword)
             video["family_friendly"] = video_response["isFamilyFriendly"]
@@ -104,11 +105,12 @@ class YouTubeAPI:
             json.dump(self.videos_data, f, indent=4)
 
 
-if __name__ == "__main__":
-    yt_api = YouTubeAPI()
-    yt_api.get_trend_video_ids()
-    yt_api.download_trending_videos_data()
-    #print(yt_api.trending_video_ids)
-    #print(yt_api.get_video_data('kJQP7kiw5Fk'))
+#   if __name__ == "__main__":
+
+    # yt_api = YouTubeAPI()
+    # yt_api.get_trend_video_ids()
+    # #yt_api.download_trending_videos_data()
+    # print(yt_api.trending_video_ids)
+    # #print(yt_api.get_video_data('kJQP7kiw5Fk'))
     #for videoId in yt_api.trending_video_ids:
     #    yt_api.get_video_data(videoId)

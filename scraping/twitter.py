@@ -7,7 +7,7 @@ from datetime import datetime, timezone
  
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'large_language_models')))
 import text_analysis
-
+TWITTER_API_KEY = os.getenv("APIKEY")
 class TwitterAPI:
     """
     Class to interact with Twitter The Old Bird API v2.0
@@ -34,7 +34,7 @@ class TwitterAPI:
         self.url = "https://twitter-v24.p.rapidapi.com/"
         self.headers = {
             "x-rapidapi-host": "twitter-v24.p.rapidapi.com",
-            "x-rapidapi-key": os.getenv("APIKEY")
+            "x-rapidapi-key": TWITTER_API_KEY
         }
         self.get_available_locations()
     
@@ -304,3 +304,5 @@ class TwitterAPI:
                 os.remove(file_path)
 
 
+twitter = TwitterAPI()
+print(twitter.get_trending_topics_by_WOEID("23424803"))
