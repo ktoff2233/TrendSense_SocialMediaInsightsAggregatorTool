@@ -15,14 +15,14 @@ load_dotenv()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 default_system_instructions = '''
 You are an expert marketing advisor of a business. Your job is to analyse the latest trends and answer questions accurately.
-Always use up to date information. Always respond in English.
+Always answer in a few sentences. Always use up to date information. Always respond in English.
 '''
 default_prompts = [
     "Analyze the potential impact of the following trending content on businesses and marketing strategies.",
     "Identify key opportunities and risks for brands associating with this trending content.",
     "Does this trend violate any safety categories? If so, what are they?",
     "What is the general sentiment towards this trend?",
-    "Do you think a business should associate with this trend?"
+    "Should brands associate with this trend?"
 ]
 default_model_max_tokens = 1000
 default_model_temperature = 0.5
@@ -49,7 +49,7 @@ class AIModel:
     def __repr__(self):
         return f"AIModel(\n\tsystem_instructions={repr(self.system_instruction)}\n\tmodel_max_tokens={repr(self.model_max_tokens)}\n\ttemperature={self.temperature}\n\ttop_p={self.top_p}\n\ttop_k={self.top_k})"
 
-    def generate_content_analysis(self, prompt, content=None, log=False):
+    def generate_content_analysis(self, prompts=default_prompts, content=None, log=False):
         """
         Queries the model with a prompt and content
         
@@ -62,10 +62,8 @@ class AIModel:
         Returns:
             string: Model response
         """
-        if not prompt or prompt == "":
-            raise ValueError("Please enter a valid prompt!")
-        contents = [prompt]
-        
+
+        contents = []
         content_path = None
         # If content is a url upload to client files
         if uri_validator(content):
@@ -82,21 +80,31 @@ class AIModel:
         
         if content:
             contents.append(content)
-        # Cant support grounding and response schema
-        response = self.client.models.generate_content(
-            model="gemini-2.0-flash",
-            contents=contents,
-            config=types.GenerateContentConfig(
-                system_instruction=self.system_instruction,
-                max_output_tokens = self.model_max_tokens,
-                temperature = self.temperature,
-                top_p = self.top_p,
-                top_k = self.top_k,
-                #tools=[types.Tool(google_search=types.GoogleSearch())],
-                response_modalities=["TEXT"],
-                response_mime_type="application/json",
-                response_schema=SummaryFormat
-        ))
+        
+        os.makedirs("output", exist_ok=True)
+        f = open(f"output/{time.strftime("%Y-%m-%d--%H-%M-%S")}.md", "w")
+        #summary: SummaryFormat
+        for prompt in prompts:
+            contents.append(prompt)
+            # Cant support grounding and response schema
+            response = self.client.models.generate_content(
+                model="gemini-2.0-flash",
+                contents=contents,
+                config=types.GenerateContentConfig(
+                    system_instruction=self.system_instruction,
+                    max_output_tokens = self.model_max_tokens,
+                    temperature = self.temperature,
+                    top_p = self.top_p,
+                    top_k = self.top_k,
+                    #tools=[types.Tool(google_search=types.GoogleSearch())],
+                    response_modalities=["TEXT"],
+                    #response_mime_type="application/json",
+                    #response_schema=SummaryFormat
+                )
+            )
+            f.write(response.text)  
+        f.close()
+        
         # Prevent clutter from local download
         if content_path: os.remove(content_path)
         
@@ -106,7 +114,7 @@ class AIModel:
             f.write(response.text)
             f.close()
         
-        return response.text
+        return
     
 def uri_validator(uri):
     try:
@@ -138,4 +146,4 @@ to_analyse = ['Super Bowl LIX: The Eagles dominant win as well as Kendrick Lamar
                'Army Helicopter mid-air crash with American Airlines regional jet, causing both to plunge into the Potomac River, 0 survivors']
 
 model2 = AIModel()
-print(model2.generate_content_analysis("Captain America Brave New World is not great"))
+print(model2.generate_content_analysis(content="https://packaged-media.redd.it/wb1o3b3mucoe1/pb/m2-res_480p.mp4?m=DASHPlaylist.mpd&v=1&e=1741885200&s=a791904b82915f3c28a95d1aa570b8b04fbe32a9#t=3.575369"))
