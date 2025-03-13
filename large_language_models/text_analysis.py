@@ -23,7 +23,7 @@ Provide the safety categories that the content violates.
 If you have no information on one of the schema categories put None as the value
 Use up to date sources.
 '''
-default_model_max_tokens = 1000
+default_model_max_tokens = 2000
 default_model_temperature = 0.5
 default_top_p = 0.95
 default_top_k = 64
@@ -142,55 +142,3 @@ print(model2.generate_content_analysis("Captain America Brave New World is not g
 
 
 
-'''
-#Have to recheck the cached list after the 20th to see if gemini 2.0 has caching
-client = genai.Client(api_key=GEMINI_API_KEY)
-
-for m in client.models.list():
-    for action in m.supported_actions:
-        if action == "createCachedContent":
-            print(m.name)
-            break
-'''
-
-'''
-# Using media
-
-## Model setup
-model = AIModel()
-
-## Images with URL
-imageURL = "https://t3.ftcdn.net/jpg/02/36/99/22/360_F_236992283_sNOxCVQeFLd5pdqaKGh8DRGMZy7P4XKm.jpg"
-image = types.Part.from_bytes(data=requests.get(imageURL).content, mime_type="image/jpeg")
-model.generate_content_analysis("What is the content of this image?", image, True)
-
-## Images with path
-image_path = "path/to/image.*"
-image = types.Part.from_bytes(data=pathlib.Path(image_path).read_bytes(), mime_type="image/*")
-model.generate_content_analysis("What is the content of this image?", image, True)
-# or
-file_ref = model.client.files.upload(file=image_path) # Up to 20GB for project, 2GB max single file, stored for 48h
-model.generate_content_analysis("What is the content of this image?", file_ref, True)
-# Remove image, probably not necessary since we have 20GB and they are delete in 48h
-model.client.files.delete(file_ref.name)
-
-## Videos
-# Upload video
-print("Uploading file...")
-video_path = "path/to/video.mp4"
-video_file = model.client.files.upload(file=video_path) # Up to 20GB for project, 2GB max single file, stored for 48h
-print(f"Completed upload: {video_file.uri}")
-
-# Wait for video to be available
-while video_file.state.name == "PROCESSING":
-    print('.', end='')
-    time.sleep(1)
-    video_file = model.client.files.get(name=video_file.name)
-    
-if video_file.state.name == "FAILED":
-    raise ValueError(video_file.state.name)
-
-model.generate_content_analysis("What is the content of the video?", video_file, True)
-# Remove video, probably not necessary since we have 20GB and they are delete in 48h
-model.client.files.delete(name=video_file.name)
-'''
