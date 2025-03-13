@@ -17,6 +17,13 @@ default_system_instructions = '''
 You are an expert marketing advisor of a business. Your job is to analyse the latest trends and answer questions accurately.
 Always use up to date information. Always respond in English.
 '''
+default_prompts = [
+    "Analyze the potential impact of the following trending content on businesses and marketing strategies.",
+    "Identify key opportunities and risks for brands associating with this trending content.",
+    "Does this trend violate any safety categories? If so, what are they?",
+    "What is the general sentiment towards this trend?",
+    "Do you think a business should associate with this trend?"
+]
 default_model_max_tokens = 1000
 default_model_temperature = 0.5
 default_top_p = 0.95
