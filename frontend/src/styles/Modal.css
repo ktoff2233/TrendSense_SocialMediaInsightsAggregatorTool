@@ -22,22 +22,37 @@ body.active-modal {
 .overlay {
     background: rgba(49,49,49,0.8);
 }
+
 .modal-content {
     position: absolute;
-    top: 40%;
+    top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     line-height: 1.4;
     background: #f1f1f1;
-    padding: 14px 28px;
-    border-radius: 3px;
+    padding: 20px 30px;
+    border-radius: 20px; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     max-width: 600px;
     min-width: 300px;
+    transition: all 0.3s ease-in-out;
 }
 
 .close-modal {
     position: absolute;
     top: 10px;
     right: 10px;
-    padding: 5px 7px;
+    padding: 8px 10px;
+    border: none;
+    background: #ff5a5a;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s ease-in-out;
+}
+
+.close-modal:hover {
+    background: #e04a4a;
 }
