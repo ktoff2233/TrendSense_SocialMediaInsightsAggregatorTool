@@ -14,11 +14,8 @@ from typing import List
 load_dotenv()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 default_system_instructions = '''
-Analyze the potential impact of the following content on businesses and marketing strategies. 
-Identify key opportunities or risks for brands based on the people and items and any other relevant information (opportunities and risks must always be provided).
-Provide the safety categories that the content violates.
-If you have no information on one of the schema categories put None as the value
-Use up to date sources.
+You are an expert marketing advisor of a business. Your job is to analyse the latest trends and answer questions accurately.
+Always use up to date information. Always respond in English.
 '''
 default_model_max_tokens = 1000
 default_model_temperature = 0.5
