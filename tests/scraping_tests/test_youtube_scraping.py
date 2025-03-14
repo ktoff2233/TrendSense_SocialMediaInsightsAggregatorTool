@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch, MagicMock
 from datetime import datetime
 import pytz
-from scraping.youtube import YouTubeAPI  # Make sure to import your actual module
+from scraping.youtube import YouTubeAPI
 
 class TestYoutube(unittest.TestCase):
 
