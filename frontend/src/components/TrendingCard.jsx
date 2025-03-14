@@ -44,7 +44,7 @@ export const TrendingCard = ({ title, rating, opportunity, risk, searchTerm }) =
           <div className="overlay"></div>
           <div className='modal-content'>
             <Popup opportunity={opportunity} risk={risk}/>
-            <button className='close-modal' onClick={toggleModal}>CLOSE</button>
+            <button className="close-modal" onClick={toggleModal}>×</button>
           </div>
         </div>
       )}

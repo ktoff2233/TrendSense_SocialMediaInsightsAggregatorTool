@@ -56,17 +56,21 @@ body.active-modal {
     position: absolute;
     top: 10px;
     right: 10px;
-    padding: 8px 10px;
+    width: 30px;
+    height: 30px; 
     border: none;
-    background: #ff5a5a;
-    color: white;
-    font-size: 14px;
+    background-color: #000; 
+    color: white; 
+    font-size: 20px; 
     font-weight: bold;
-    border-radius: 50%;
+    border-radius: 50%; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
     cursor: pointer;
     transition: background 0.2s ease-in-out;
 }
 
 .close-modal:hover {
-    background: #e04a4a;
+    background-color: #333;
 }
