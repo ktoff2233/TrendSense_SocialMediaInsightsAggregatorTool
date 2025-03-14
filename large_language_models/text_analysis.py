@@ -17,7 +17,7 @@ load_dotenv()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 default_system_instructions = '''
 You are an expert marketing advisor of a business. Your job is to analyse the latest trends and answer questions accurately.
-Always use up to date information. Always respond in English.
+Always use up to date information. Always respond in English. Apply markdown for any formatting.
 '''
 default_model_max_tokens = 1000
 default_model_temperature = 0.4
