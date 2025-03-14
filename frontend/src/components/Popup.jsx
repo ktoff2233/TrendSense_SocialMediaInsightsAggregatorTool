@@ -1,9 +1,9 @@
 import '../styles/TrendingCard.css';
 import '../styles/Modal.css';
-function Popup({opportunity, risk}){
+function Popup({title, opportunity, risk}){
   return (
     <>
-            <h2>Trending card</h2>
+            <h2>{title}</h2> 
             <h4>description</h4>
             <p>trend summary....</p>
             <div className="opportunity">
