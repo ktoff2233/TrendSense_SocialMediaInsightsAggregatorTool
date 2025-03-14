@@ -37,6 +37,7 @@ class GeneralCategories(Enum):
     Video = "Video"
     Technology = "Technology"
     Business = "Business"
+    Other = "Other"
 class SafetyCategories(Enum):
     AdultAndExplicitSexualContent = "Adult & Explicit Sexual Content"
     ArmsAndAmmunition = "Arms & Ammunition"
@@ -45,7 +46,7 @@ class SafetyCategories(Enum):
     OnlinePiracy = "Online Piracy "
     HateSpeechAndActsOfAggression = "Hate Speech & Acts of Aggression"
     ObscenityAndProfanity = "Obscenity and Profanity"
-    IllegalDrugsOrTobaccoOrEcigarettesOrVapingOrAlcohol = "Illegal Drugs/Tobacco/E-Cigarettes/ Vaping/Alcohol"
+    IllegalDrugsOrTobaccoOrEcigarettesOrVapingOrAlcohol = "Illegal Drugs/Tobacco/E-Cigarettes/Vaping/Alcohol"
     SpamOrHarmfulContent = "Spam or Harmful Content"
     Terrorism = "Terrorism"
     SensitiveSocialIssues = "Sensitive Social Issues"
@@ -67,7 +68,7 @@ default_prompts = {
     "Identify key opportunities and risks for brands associating with this trending content. Answer in bullet points.": OppRiskFormat,
     "Categorize the trending content using the available categories.": CategoryFormat,
     "What would be the general public's sentiment towards this trend? Answer in 2-5 lines.": SentimentFormat,
-    "Should brands associate with this trend and what kind of market areas could benift most? Answer in 2-5 lines.": BrandingStrategyFormat
+    "Should brands associate with this trend and what kind of market areas could benefit most? Answer in 2-5 lines.": BrandingStrategyFormat
 }
 
 class AIModel:
@@ -153,3 +154,6 @@ def uri_validator(uri):
         return all([result.scheme, result.netloc])
     except AttributeError:
         return False
+
+model = AIModel()
+print(model.generate_content_analysis(content="New Kendrick Lamar on carti album"))
