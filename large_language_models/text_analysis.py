@@ -20,9 +20,9 @@ You are an expert marketing advisor of a business. Your job is to analyse the la
 Always use up to date information. Always respond in English.
 '''
 default_model_max_tokens = 1000
-default_model_temperature = 0.5
+default_model_temperature = 0.4
 default_top_p = 0.95
-default_top_k = 64
+default_top_k = 40
 
 class GeneralCategories(Enum):
     Sports = "Sports"
@@ -31,6 +31,12 @@ class GeneralCategories(Enum):
     Games = "Games"
     Entertainment = "Entertainment"
     Fashion = "Fashion"
+    Music = "Music"
+    Comedy = "Comedy"
+    Meme = "Meme"
+    Video = "Video"
+    Technology = "Technology"
+    Business = "Business"
 class SafetyCategories(Enum):
     AdultAndExplicitSexualContent = "Adult & Explicit Sexual Content"
     ArmsAndAmmunition = "Arms & Ammunition"
@@ -57,10 +63,10 @@ class BrandingStrategyFormat(BaseModel):
     GeneralBrandingStrategy: str
 
 default_prompts = {
-    "Analyze the potential impact of the following trending content on businesses and marketing strategies. Answer in 2-5 lines.": SummaryFormat,
+    "Summarize the provided trending content. Answer in 2-5 lines.": SummaryFormat,
     "Identify key opportunities and risks for brands associating with this trending content. Answer in bullet points.": OppRiskFormat,
     "Categorize the trending content using the available categories.": CategoryFormat,
-    "What is the general sentiment towards this trend? Answer in 2-5 lines.": SentimentFormat,
+    "What would be the general public's sentiment towards this trend? Answer in 2-5 lines.": SentimentFormat,
     "Should brands associate with this trend and what kind of market areas could benift most? Answer in 2-5 lines.": BrandingStrategyFormat
 }
 
@@ -76,18 +82,18 @@ class AIModel:
     def __repr__(self):
         return f"AIModel(\n\tsystem_instructions={repr(self.system_instruction)}\n\tmodel_max_tokens={repr(self.model_max_tokens)}\n\ttemperature={self.temperature}\n\ttop_p={self.top_p}\n\ttop_k={self.top_k})"
 
-    def generate_content_analysis(self, prompts=default_prompts, content=None, log=False):
+    def generate_content_analysis(self, content=None, prompts=default_prompts, log=False):
         """
-        Queries the model with a prompt and content
+        Queries the model with a series of prompts relating to the input content
         
         Args:
             self: AIModel ref
-            prompt: Takes the form of Dict[string|schema] where the string is the prompt and the schema is the output format
             content: Either text or a valid url to an image or video
-            log: Save response to a file
+            prompts: Takes the form of dict[string|schema] where the string is the prompt and the schema is the output format
+            log: Save responses to a file in JSON
         
         Returns:
-            string: Model response
+            list[JSON]: A list of JSON objects containing responses to corresponding input prompts
         """
 
         contents = []
@@ -147,28 +153,3 @@ def uri_validator(uri):
         return all([result.scheme, result.netloc])
     except AttributeError:
         return False
-
-instruction_1 = "Categorize the following content into one of these categories: News, Products, Internet Culture, Entertainment, Social Issues, Technology, Business, or Music. Return the most relevant category and a brief overview highlighting the key areas of focus."
-content_1 = "Kendrick Lamar and the whole Super Bowl stadium screaming 'A Minor'"
-content_2 = "A lot of ppl think Kendrick was talking to drake, but he was really talking to trump the whole time U+1F602U+1F602..Samuel L.Jackson popping up out of nowhere solidified it U+1F602U+1F602U+1F602"
-content_3 = "Serena Williams crip walking to 'Not like us' during the Superbowl Halftime Show"
-content_4 = "Drake calling his lawyers after the halftime show"
-content_6 = "DOGE (Department of government efficiency) ending social security"
-content_5 = "#SuperBowlLIX #KendrickLamar #HalftimeShow #NotLikeUs #SZA #SerenaWilliams #SamuelLJackson"
-to_analyse = ['Super Bowl LIX: The Eagles dominant win as well as Kendrick Lamar\'s halftime show',
-               'Duolingo bird dying',
-               'Drake new album',
-               'Bianca Censori\'s Grammy Outfit',
-               'Black History Month',
-               'The Pope\'s Health: Reports about the Pope spending a night in the hospital and continuing therapy',
-               'Trump and the Gulf of America',
-               'Trump\'s pardons: former Illinois governor Rod Blagojevich (8 years for corruption) and Ross Ulbricht (life in prison for Silk Road)',
-               '4 nations face-off: Canada boos US national anthem, 3 fights in first 9 seconds',
-               'SNL 50th anniversary and Ryan Reynolds makes joke about ongoing legal battle',
-               'Elon Musk and DOGE',
-               'Elon Musk has offered to give Wikipedia 1 billion dollars to change their name to "Dickipedia"',
-               'Zelenskyy demands Ukraine be involved in peace talks between Russia and US',
-               'Army Helicopter mid-air crash with American Airlines regional jet, causing both to plunge into the Potomac River, 0 survivors']
-
-model2 = AIModel()
-print(model2.generate_content_analysis(content="https://packaged-media.redd.it/wb1o3b3mucoe1/pb/m2-res_480p.mp4?m=DASHPlaylist.mpd&v=1&e=1741885200&s=a791904b82915f3c28a95d1aa570b8b04fbe32a9#t=3.575369", log=True))
