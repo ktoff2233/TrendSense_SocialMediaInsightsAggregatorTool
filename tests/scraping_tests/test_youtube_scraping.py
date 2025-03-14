@@ -1,6 +1,5 @@
 import unittest
 from unittest.mock import patch, MagicMock
-import json
 from datetime import datetime
 import pytz
 from scraping.youtube import YouTubeAPI  # Make sure to import your actual module
@@ -49,6 +48,7 @@ class TestYoutube(unittest.TestCase):
         yt_api = YouTubeAPI()
         video_data = yt_api.get_video_datav2("video123")
 
+        mock_get.assert_called_once_with(yt_api.url + '/v2/video-details', headers=yt_api.headers, params={"video_id":"video123", "hl":"en"})
         # Assert the video data is parsed correctly
         self.assertEqual(video_data["title"], "Test Video")
         self.assertEqual(video_data["author"]["name"], "Test Author")
@@ -87,7 +87,7 @@ class TestYoutube(unittest.TestCase):
         # Instantiate the YouTubeAPI object and call the method
         yt_api = YouTubeAPI()
         video_data = yt_api.get_video_data("video123")
-
+        mock_get.assert_called_once_with(yt_api.url + '/video/details/', headers=yt_api.headers, params={"id":"video123", "hl":"en", "gl":"US"})
         # Assert the video data is parsed correctly
         self.assertEqual(video_data["title"], "Test Video")
         self.assertEqual(video_data["author"]["name"], "Test Author")
