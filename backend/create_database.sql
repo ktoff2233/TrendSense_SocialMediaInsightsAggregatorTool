@@ -15,8 +15,6 @@ CREATE TABLE IF NOT EXISTS SafetyCategories(
 CREATE TABLE IF NOT EXISTS Trends (
     trend_id INT AUTO_INCREMENT PRIMARY KEY,
     platform_id INT NOT NULL,
-    category_id INT NOT NULL,
-    safety_category_id INT NOT NULL,
     summary TEXT NOT NULL,
     opportunity TEXT NOT NULL,
     risk TEXT NOT NULL,
@@ -25,10 +23,21 @@ CREATE TABLE IF NOT EXISTS Trends (
     content_link TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_DATE,
     FOREIGN KEY (platform_id) REFERENCES Platforms(platform_id) ON DELETE CASCADE,
-    FOREIGN KEY (category_id) REFERENCES Categories(category_id) ON DELETE CASCADE,
+);
+CREATE TABLE IF NOT EXISTS TrendCategories (
+    trend_id INT NOT NULL,
+    category_id INT NOT NULL,
+    PRIMARY KEY (trend_id, category_id),
+    FOREIGN KEY (trend_id) REFERENCES Trends(trend_id) ON DELETE CASCADE,
+    FOREIGN KEY (category_id) REFERENCES Categories(category_id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS SafetyTrendCategories(
+    trend_id INT NOT NULL,
+    safety_category_id INT NOT NULL,
+    PRIMARY KEY (trend_id, safety_category_id),
+    FOREIGN KEY (trend_id) REFERENCES Trends(trend_id) ON DELETE CASCADE,
     FOREIGN KEY (safety_category_id) REFERENCES SafetyCategories(safety_category_id) ON DELETE CASCADE
 );
-
 CREATE TABLE IF NOT EXISTS YoutubeTrendData(
     trend_id INT PRIMARY KEY,
     title VARCHAR(100),
