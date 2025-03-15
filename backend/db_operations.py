@@ -1,6 +1,6 @@
 import mysql.connector
 
-def create_tables(conn, creation_file):
+def execute_sql_script(conn, creation_file):
     if not conn:
         return "Database connection not open"
     cursor = conn.cursor()
@@ -8,8 +8,9 @@ def create_tables(conn, creation_file):
         sql_setup_script = sql_tables.read()
         all_queries = sql_setup_script.split(';')
         for query in all_queries:
-            if query.strip():
-                cursor.execute(query)
+            query = query.strip()
+            if query:
+                cursor.execute(query + ";")
     conn.commit()
     cursor.close()
 
@@ -55,3 +56,11 @@ def insert_trending_content(conn, platform, content_link, video_link, summary, o
     cursor.execute(query, data)
     conn.commit()
     cursor.close()
+
+connection = mysql.connector.connect(
+    host="",
+    user="",
+    password="",
+    database="",
+)
+connection.close()
