@@ -98,47 +98,54 @@ class AIModel:
         """
 
         contents = []
-        content_path = None
-        # If content is a url upload to client files
-        if uri_validator(content):
-            content_path = wget.download(content) # Download locally
-            content = self.client.files.upload(file=content_path) # Up to 20GB for project, 2GB max single file, stored for 48h
-
-            # Wait for media to be available
-            while content.state.name == "PROCESSING":
-                time.sleep(1)
-                content = self.client.files.get(name=content.name)
-
-            if content.state.name == "FAILED":
-                raise ValueError(content.state.name)
-        
-        if content:
-            contents.append(content)
-        
         responses = []
-        for prompt in prompts:
-            contents.append(prompt)
-            # Cant support grounding and response schema
-            response = self.client.models.generate_content(
-                model="gemini-2.0-flash",
-                contents=contents,
-                config=types.GenerateContentConfig(
-                    system_instruction=self.system_instruction,
-                    max_output_tokens = self.model_max_tokens,
-                    temperature = self.temperature,
-                    top_p = self.top_p,
-                    top_k = self.top_k,
-                    #tools=[types.Tool(google_search=types.GoogleSearch())],
-                    response_modalities=["TEXT"],
-                    response_mime_type="application/json",
-                    response_schema=prompts[prompt]
+        # If content is a YouTube URL
+        if uri_validator(content):
+            for prompt in prompts:
+                response = self.client.models.generate_content(
+                    model="models/gemini-2.0-flash",
+                    contents=types.Content(
+                        parts=[
+                            types.Part(text=prompt),
+                            types.Part(
+                                file_data=types.FileData(file_uri='https://www.youtube.com/watch?v=9hE5-98ZeCg')
+                            )
+                        ]
+                    ),
+                    config=types.GenerateContentConfig(
+                        system_instruction=self.system_instruction,
+                        max_output_tokens = self.model_max_tokens,
+                        temperature = self.temperature,
+                        top_p = self.top_p,
+                        top_k = self.top_k,
+                        response_modalities=["TEXT"],
+                        response_mime_type="application/json",
+                        response_schema=prompts[prompt]
+                    )
                 )
-            )
-            contents.remove(prompt)
-            responses.append(response.text)
-        
-        # Prevent clutter from local download
-        if content_path: os.remove(content_path)
+                responses.append(response.text)
+        elif content:
+            contents.append(content)
+            for prompt in prompts:
+                contents.append(prompt)
+                # Cant support grounding and response schema
+                response = self.client.models.generate_content(
+                    model="models/gemini-2.0-flash",
+                    contents=contents,
+                    config=types.GenerateContentConfig(
+                        system_instruction=self.system_instruction,
+                        max_output_tokens = self.model_max_tokens,
+                        temperature = self.temperature,
+                        top_p = self.top_p,
+                        top_k = self.top_k,
+                        #tools=[types.Tool(google_search=types.GoogleSearch())],
+                        response_modalities=["TEXT"],
+                        response_mime_type="application/json",
+                        response_schema=prompts[prompt]
+                    )
+                )
+                contents.remove(prompt)
+                responses.append(response.text)
         
         if log:
             os.makedirs("output", exist_ok=True)

@@ -88,6 +88,7 @@ class YouTubeAPI:
             video["thumbnail_url"] = video_response["thumbnails"][-1]["url"]
             video["description"] = video_response["description"]
             video["keywords"] = []
+            video["url"] = "https://www.youtube.com/watch?v="+video_id
             for keyword in video_response["keywords"]:
                 video["keywords"].append(keyword)
             return video
