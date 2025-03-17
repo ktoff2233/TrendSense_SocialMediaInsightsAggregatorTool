@@ -1,8 +1,7 @@
 import os
 import time
 import json
-import urllib.request
-import urllib.parse
+import validators
 from pydantic import BaseModel, Field, validator
 from google.genai import types
 
@@ -99,7 +98,7 @@ class AIModel:
         contents = []
         responses = []
         # If content is a YouTube URL
-        if uri_validator(content):
+        if youtube_url_validator(content):
             for prompt in prompts:
                 print(prompt)
                 response = self.client.models.generate_content(
@@ -154,12 +153,13 @@ class AIModel:
         
         return responses
     
-def uri_validator(uri):
-    try:
-        result = urllib.parse.urlparse(uri)
-        return all([result.scheme, result.netloc])
-    except AttributeError:
+def youtube_url_validator(uri):
+    if uri.startswith("https://www.youtube.com/watch?v="):
+        if not validators.url(uri): print("Invalid video ID")
+        else: return True
+    else:
+        print("Must be a valid YouTube URL")
         return False
 
 model = AIModel()
-print(model.generate_content_analysis(content="https://www.youtube.com/watch?v=y-34-bAKgU8"))
+print(model.generate_content_analysis(content="https://www.dailymotion.com/video/x9g7mak"))
