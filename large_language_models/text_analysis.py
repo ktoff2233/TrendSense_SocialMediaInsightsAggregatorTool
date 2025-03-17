@@ -2,6 +2,9 @@ import os
 import time
 import json
 import validators
+import requests
+import wget
+from google.genai.types import GenerateContentResponse
 from pydantic import BaseModel, Field, validator
 from google.genai import types
 
@@ -69,6 +72,15 @@ default_prompts = {
     "Should brands associate with this trend and what kind of market areas could benefit most? Answer in 2-5 lines.": BrandingStrategyFormat
 }
 
+
+def check_mime(mime: str) -> bool:
+    valid_images = ['image/png', 'image/jpeg', 'image/webp', 'image/heic', "image/heif"]
+    valid_videos = ['video/mp4', 'video/mpeg', 'video/mov', 'video/avi', 'video/x-flv', 'video/mpg', 'video/webm', 'video/wmv', 'video/3gpp']
+    if mime not in valid_images or mime not in valid_videos:
+        return False
+    return True
+
+
 class AIModel:
     def __init__(self, system_instruction=default_system_instructions,model_max_tokens=default_model_max_tokens, temperature = default_model_temperature, top_p = default_top_p, top_k = default_top_k):
         self.system_instruction = system_instruction
@@ -81,24 +93,22 @@ class AIModel:
     def __repr__(self):
         return f"AIModel(\n\tsystem_instructions={repr(self.system_instruction)}\n\tmodel_max_tokens={repr(self.model_max_tokens)}\n\ttemperature={self.temperature}\n\ttop_p={self.top_p}\n\ttop_k={self.top_k})"
 
-    def generate_content_analysis(self, content=None, prompts=default_prompts, log=False):
+    def generate_content_analysis(self, content_arr:list=None, prompts=default_prompts, log=False):
         """
         Queries the model with a series of prompts relating to the input content
         
         Args:
             self: AIModel ref
-            content: Either text or a valid url to an image or video
+            content_arr: List of text or valid url to image/video
             prompts: Takes the form of dict[string|schema] where the string is the prompt and the schema is the output format
             log: Save responses to a file in JSON
         
         Returns:
             list[JSON]: A list of JSON objects containing responses to corresponding input prompts
         """
-
-        contents = []
         responses = []
-        # If content is a YouTube URL
-        if youtube_url_validator(content):
+        # if content contains just a YouTube URL
+        if len(content_arr) == 1 and content_arr[0].startswith("https://www.youtube.com/watch?v="):
             for prompt in prompts:
                 print(prompt)
                 response = self.client.models.generate_content(
@@ -106,7 +116,7 @@ class AIModel:
                     contents=types.Content(
                         parts=[
                             types.Part(text=prompt),
-                            types.Part(file_data=types.FileData(file_uri=content))
+                            types.Part(file_data=types.FileData(file_uri=content_arr[0]))
                         ]
                     ),
                     config=types.GenerateContentConfig(
@@ -122,14 +132,42 @@ class AIModel:
                 )
                 print("  "+response.text)
                 responses.append(response.text)
-        elif content:
-            contents.append(content)
+        # if content contains multiple media (e.g. tweet text + attached media)
+        elif len(content_arr) >= 1:
+            contents = []
+            for content in content_arr:
+                # Is text
+                if not validators.url(content):
+                    contents.append(content)
+                # Is video or image
+                else:
+                    content_path = wget.download(content)
+                    print("Uploading file...")
+                    file = self.client.files.upload(file=content_path)
+
+                    if not check_mime(file.mime_type):
+                        print(f"{file.mime_type}: Unsupported file type")
+                        continue
+
+                    # If video wait until uploaded
+                    if file.mime_type.startswith("video/"):
+                        while file.state.name == "PROCESSING":
+                            print('.', end='')
+                            time.sleep(1)
+                            file = self.client.files.get(name=file.name)
+
+                        if file.state.name == "FAILED":
+                            print(f"{file.uri}: Upload failed")
+                            continue
+
+                    print(f"Completed upload: {file.uri}")
+                    content.append(file)
+
             for prompt in prompts:
-                contents.append(prompt)
-                # Cant support grounding and response schema
+                # Can't support grounding and response schema
                 response = self.client.models.generate_content(
                     model="models/gemini-2.0-flash",
-                    contents=contents,
+                    contents=[prompt]+contents,
                     config=types.GenerateContentConfig(
                         system_instruction=self.system_instruction,
                         max_output_tokens = self.model_max_tokens,
@@ -142,7 +180,6 @@ class AIModel:
                         response_schema=prompts[prompt]
                     )
                 )
-                contents.remove(prompt)
                 responses.append(response.text)
         
         if log:
@@ -152,14 +189,7 @@ class AIModel:
             f.close()
         
         return responses
-    
-def youtube_url_validator(uri):
-    if uri.startswith("https://www.youtube.com/watch?v="):
-        if not validators.url(uri): print("Invalid video ID")
-        else: return True
-    else:
-        print("Must be a valid YouTube URL")
-        return False
+
 
 model = AIModel()
-print(model.generate_content_analysis(content="https://www.dailymotion.com/video/x9g7mak"))
+print(model.generate_content_analysis(content="https://i.ytimg.com/vi/y-34-bAKgU8/maxresdefault.jpg"))
