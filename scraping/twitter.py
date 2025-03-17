@@ -1,3 +1,5 @@
+import re
+
 from dotenv import load_dotenv
 import codecs
 import os, sys
@@ -12,9 +14,9 @@ class TwitterAPI:
     """
     Class to interact with Twitter The Old Bird API v2.0
     Helper Methods:
-        - get_available_locations()                                 # Save available locations where trends exists 
+        - get_available_locations()                             # Save available locations where trends exists
         - is_woeid(woeid)                                       # Check if given WOEID is valid
-        - clear_folder(folder_path)                                 # Clear folder of all files
+        - clear_folder(folder_path)                             # Clear folder of all files
     Methods:
         - get_trending_topics_by_WOEID(woeid)
         - save_trending_topics(woeid)
@@ -177,7 +179,10 @@ class TwitterAPI:
                         media_urls.append(media['media_url_https'])
                     else:
                         # video ([-1] to get highest quality)
-                        media_urls.append(media['video_info']['variants'][-1]['url'])
+                        video = media['video_info']['variants'][-1]['url']
+                        if re.search(r'\?tag=\d+$', video):
+                            video = re.sub(r'\?tag=\d+$', '', video)
+                        media_urls.append(video)
             except KeyError:
                 # tweet has no media
                 pass
@@ -300,3 +305,5 @@ class TwitterAPI:
 
 if __name__ == "__main__":
     twtr = TwitterAPI()
+    twtr.save_trending_topics(twtr.location)
+    twtr.get_relevant_trending_tweets_data(twtr.l_fields, 10)

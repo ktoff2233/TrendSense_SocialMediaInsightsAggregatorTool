@@ -1,4 +1,5 @@
 import os
+import subprocess
 import time
 import json
 import validators
@@ -76,9 +77,9 @@ default_prompts = {
 def check_mime(mime: str) -> bool:
     valid_images = ['image/png', 'image/jpeg', 'image/webp', 'image/heic', "image/heif"]
     valid_videos = ['video/mp4', 'video/mpeg', 'video/mov', 'video/avi', 'video/x-flv', 'video/mpg', 'video/webm', 'video/wmv', 'video/3gpp']
-    if mime not in valid_images or mime not in valid_videos:
-        return False
-    return True
+    if mime in valid_images or mime in valid_videos:
+        return True
+    return False
 
 
 class AIModel:
@@ -93,7 +94,7 @@ class AIModel:
     def __repr__(self):
         return f"AIModel(\n\tsystem_instructions={repr(self.system_instruction)}\n\tmodel_max_tokens={repr(self.model_max_tokens)}\n\ttemperature={self.temperature}\n\ttop_p={self.top_p}\n\ttop_k={self.top_k})"
 
-    def generate_content_analysis(self, content_arr:list=None, prompts=default_prompts, log=False):
+    def generate_content_analysis(self, content_arr: list, prompts: list=default_prompts, log: bool=False):
         """
         Queries the model with a series of prompts relating to the input content
         
@@ -141,9 +142,18 @@ class AIModel:
                     contents.append(content)
                 # Is video or image
                 else:
-                    content_path = wget.download(content)
+                    user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
+                    subprocess.run([
+                        "wget",
+                        "--user-agent=" + user_agent,
+                        "--no-clobber",
+                        "-P", "temp_downloads/",
+                        content
+                    ])
+
                     print("Uploading file...")
-                    file = self.client.files.upload(file=content_path)
+                    # TODO: pass correct file path to upload()
+                    file = self.client.files.upload(file="temp_downloads/Gugr2tlMmBL8uaPh.mp4")
 
                     if not check_mime(file.mime_type):
                         print(f"{file.mime_type}: Unsupported file type")
@@ -161,7 +171,7 @@ class AIModel:
                             continue
 
                     print(f"Completed upload: {file.uri}")
-                    content.append(file)
+                    contents.append(file)
 
             for prompt in prompts:
                 # Can't support grounding and response schema
@@ -192,4 +202,11 @@ class AIModel:
 
 
 model = AIModel()
-print(model.generate_content_analysis(content="https://i.ytimg.com/vi/y-34-bAKgU8/maxresdefault.jpg"))
+tweet = [
+    "ยัยเนวอ้อนบี๋มาก ติดแฟรมากล้วยยย🫠 NEW LINEUP WITH ZNN #DMDLINEUP2025",
+    "https://video.twimg.com/ext_tw_video/1892545195285282816/pu/vid/avc1/720x1280/Gugr2tlMmBL8uaPh.mp4",
+    "https://pbs.twimg.com/media/GkOr0_9WIAAcKRW.jpg",
+    "https://pbs.twimg.com/media/GkOr0_1W0AA-AAg.jpg"
+]
+
+print(model.generate_content_analysis(content_arr=tweet))
