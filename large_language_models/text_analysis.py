@@ -1,6 +1,5 @@
 import os
 import time
-import wget
 import json
 import urllib.request
 import urllib.parse
@@ -102,14 +101,13 @@ class AIModel:
         # If content is a YouTube URL
         if uri_validator(content):
             for prompt in prompts:
+                print(prompt)
                 response = self.client.models.generate_content(
                     model="models/gemini-2.0-flash",
                     contents=types.Content(
                         parts=[
                             types.Part(text=prompt),
-                            types.Part(
-                                file_data=types.FileData(file_uri='https://www.youtube.com/watch?v=9hE5-98ZeCg')
-                            )
+                            types.Part(file_data=types.FileData(file_uri=content))
                         ]
                     ),
                     config=types.GenerateContentConfig(
@@ -123,6 +121,7 @@ class AIModel:
                         response_schema=prompts[prompt]
                     )
                 )
+                print("  "+response.text)
                 responses.append(response.text)
         elif content:
             contents.append(content)
@@ -163,4 +162,4 @@ def uri_validator(uri):
         return False
 
 model = AIModel()
-print(model.generate_content_analysis(content="New Kendrick Lamar on carti album"))
+print(model.generate_content_analysis(content="https://www.youtube.com/watch?v=y-34-bAKgU8"))
