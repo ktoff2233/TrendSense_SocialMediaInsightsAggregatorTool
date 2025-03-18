@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS Categories (
 );
 -- Holds id for safety categories name
 CREATE TABLE IF NOT EXISTS SafetyCategories(
-    safety_categories_id INT AUTO_INCREMENT PRIMARY KEY,
+    safety_category_id INT AUTO_INCREMENT PRIMARY KEY,
     safety_category_name VARCHAR(255) UNIQUE
 );
 -- Create trends run second
@@ -27,7 +27,9 @@ CREATE TABLE IF NOT EXISTS Trends (
     created_at TIMESTAMP DEFAULT CURRENT_DATE,
     FOREIGN KEY (platform_id) REFERENCES Platforms(platform_id) ON DELETE CASCADE
 );
--- Run everything last
+
+-- Run everything else last
+-- Creates table to hold safety trend categories for a trend
 CREATE TABLE IF NOT EXISTS SafetyTrendCategories(
     trend_id INT NOT NULL,
     safety_category_id INT NOT NULL,
@@ -35,7 +37,7 @@ CREATE TABLE IF NOT EXISTS SafetyTrendCategories(
     FOREIGN KEY (trend_id) REFERENCES Trends(trend_id) ON DELETE CASCADE,
     FOREIGN KEY (safety_category_id) REFERENCES SafetyCategories(safety_category_id) ON DELETE CASCADE
 );
-
+-- Creates table to hold trend categories for a trend
 CREATE TABLE IF NOT EXISTS TrendCategories (
     trend_id INT NOT NULL,
     category_id INT NOT NULL,
@@ -43,7 +45,7 @@ CREATE TABLE IF NOT EXISTS TrendCategories (
     FOREIGN KEY (trend_id) REFERENCES Trends(trend_id) ON DELETE CASCADE,
     FOREIGN KEY (category_id) REFERENCES Categories(category_id) ON DELETE CASCADE
 );
-
+-- Creates table to hold youtube trend data
 CREATE TABLE IF NOT EXISTS YoutubeTrendData(
     trend_id INT PRIMARY KEY,
     title VARCHAR(100),
@@ -57,7 +59,7 @@ CREATE TABLE IF NOT EXISTS YoutubeTrendData(
     description TEXT,
     FOREIGN KEY (trend_id) REFERENCES Trends(trend_id) ON DELETE CASCADE
 );
-
+-- Creates table to hold youtube trend data
 CREATE TABLE IF NOT EXISTS TwitterTrendData(
     trend_id INT PRIMARY KEY,
     tweet_name VARCHAR(100),
@@ -65,6 +67,6 @@ CREATE TABLE IF NOT EXISTS TwitterTrendData(
     favourite_count INT DEFAULT 0,
     reply_count INT DEFAULT 0,
     retweet_count INT DEFAULT 0,
-    tweet_language VARCHAR(20)
+    tweet_language VARCHAR(20),
     FOREIGN KEY (trend_id) REFERENCES Trends(trend_id) ON DELETE CASCADE
 );
