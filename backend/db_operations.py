@@ -128,6 +128,31 @@ def insert_trend_safetycategories(conn, trend_id, safety_category_ids):
     cursor.close()
 
 
+def insert_twitter_data(conn, trend_id, tweet_name, favourite_count, reply_count, retweet_count, tweet_language):
+    if not conn:
+        return "Database connection not open"
+    cursor = conn.cursor()
+    query = """
+    INSERT INTO TwitterTrendData (trend_id,tweet_name,favourite_count,reply_count,retweet_count,tweet_language)    
+    """.strip()
+    cursor.execute(query,trend_id,tweet_name,favourite_count,reply_count,retweet_count,tweet_language)
+    conn.commit()
+    cursor.close()
+
+def insert_youtube_data(conn,trend_id, title, author, like_count,comment_count,view_count,published_date,length_secs,thumbnail_url,description):
+    if not conn:
+        return "Database connection not open"
+    cursor = conn.cursor()
+    query = """
+    INSERT INTO YoutubeTrendData (trend_id, title, author, like_count,comment_count,view_count,published_date,length_secs,thumbnail_url,description)
+    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s);    
+    """.strip()
+    cursor.execute(query, trend_id, title, author, like_count,comment_count,view_count,published_date,length_secs,thumbnail_url,description)
+    conn.commit()
+    cursor.close()
+
+
+
 connection = mysql.connector.connect(
     host="",
     user="",
