@@ -2,6 +2,8 @@ import os
 import subprocess
 import time
 import json
+from urllib.parse import urlparse
+
 import validators
 import requests
 import wget
@@ -73,10 +75,10 @@ default_prompts = {
     "Should brands associate with this trend and what kind of market areas could benefit most? Answer in 2-5 lines.": BrandingStrategyFormat
 }
 
+valid_images = ['image/png', 'image/jpeg', 'image/webp', 'image/heic', "image/heif"]
+valid_videos = ['video/mp4', 'video/mpeg', 'video/mov', 'video/avi', 'video/x-flv', 'video/mpg', 'video/webm', 'video/wmv', 'video/3gpp']
 
 def check_mime(mime: str) -> bool:
-    valid_images = ['image/png', 'image/jpeg', 'image/webp', 'image/heic', "image/heif"]
-    valid_videos = ['video/mp4', 'video/mpeg', 'video/mov', 'video/avi', 'video/x-flv', 'video/mpg', 'video/webm', 'video/wmv', 'video/3gpp']
     if mime in valid_images or mime in valid_videos:
         return True
     return False
@@ -151,9 +153,9 @@ class AIModel:
                         content
                     ])
 
+                    basename = os.path.basename(urlparse(content).path)
                     print("Uploading file...")
-                    # TODO: pass correct file path to upload()
-                    file = self.client.files.upload(file="temp_downloads/Gugr2tlMmBL8uaPh.mp4")
+                    file = self.client.files.upload(file="temp_downloads/"+basename)
 
                     if not check_mime(file.mime_type):
                         print(f"{file.mime_type}: Unsupported file type")
@@ -203,10 +205,8 @@ class AIModel:
 
 model = AIModel()
 tweet = [
-    "ยัยเนวอ้อนบี๋มาก ติดแฟรมากล้วยยย🫠 NEW LINEUP WITH ZNN #DMDLINEUP2025",
-    "https://video.twimg.com/ext_tw_video/1892545195285282816/pu/vid/avc1/720x1280/Gugr2tlMmBL8uaPh.mp4",
-    "https://pbs.twimg.com/media/GkOr0_9WIAAcKRW.jpg",
-    "https://pbs.twimg.com/media/GkOr0_1W0AA-AAg.jpg"
+    "YOU MAGA MOTHERFUCKERS SAID TRUMP WAS A \"NO WARS\" PRESIDENT AND HE'S ALREADY BOMBING YEMEN IN LESS THAN 2 MONTHS, YOU FELL FOR IT AGAIN, MORONS",
+    "https://pbs.twimg.com/media/GmJM2fnacAA9tCp.jpg",
 ]
 
 print(model.generate_content_analysis(content_arr=tweet))
