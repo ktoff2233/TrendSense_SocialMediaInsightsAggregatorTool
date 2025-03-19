@@ -188,6 +188,7 @@ def insert_twitter_post_volume(db: Session, trend_id: int, tweet_volume: int):
         db.rollback()
         print(f"Unexpected error: {str(e)}")
 
+#Get content
 def get_trend_by_platform_date(db: Session, start_date,end_date,platform_name:str, query_limit: int = 0):
     try:
         start_date_format = start_date.strftime('%Y-%m-%d')
@@ -247,7 +248,84 @@ def get_trend_by_platform_date(db: Session, start_date,end_date,platform_name:st
         print(f"Unexpected error: {str(e)}")
         return None
 
+def get_platform_id(db: Session, platform_name: str):
+    try:
+        platform = db.query(Platform).filter(Platform.platform_name == platform_name).first()
+        if platform:
+            return platform.platform_id
+        else:
+            return None
+    except SQLAlchemyError as e:
+        print(f"Error during database operation: {str(e)}")
+    except Exception as e:
+        print(f"Unexpected error: {str(e)}")
 
+def get_category_id(db: Session, category_name: str):
+    try:
+        category = db.query(Category).filter(Category.category_name == category_name).first()
+        if category:
+            return category.category_id
+        else:
+            return None
+    except SQLAlchemyError as e:
+        print(f"Error during database operation: {str(e)}")
+    except Exception as e:
+        print(f"Unexpected error: {str(e)}")
+def get_safety_category_id(db: Session, safety_category_name: str):
+    try:
+        safety_category = db.query(SafetyCategory).filter(SafetyCategory.safety_category_name == safety_category_name).first()
+        if safety_category:
+            return safety_category.safety_category_id
+        else:
+            return None
+
+    except SQLAlchemyError as e:
+        print(f"Error during database operation: {str(e)}")
+    except Exception as e:
+        print(f"Unexpected error: {str(e)}")
+
+def get_twitter_post_volume(db: Session, trend_id: int):
+    try:
+        twitter_post_volume = db.query(TwitterPostVolume).filter(TwitterPostVolume.trend_id == trend_id).first()
+
+        if twitter_post_volume:
+            return twitter_post_volume.tweet_volume
+        else:
+            return None
+    except SQLAlchemyError as e:
+        print(f"Error during database operation: {str(e)}")
+    except Exception as e:
+        print(f"Unexpected error: {str(e)}")
+def get_all_platforms(db: Session):
+    try:
+        platforms = db.query(Platform).all()
+        return platforms
+    except SQLAlchemyError as e:
+        print(f"Error during database operation: {str(e)}")
+    except Exception as e:
+        print(f"Unexpected error: {str(e)}")
+
+def get_all_categories(db: Session):
+    try:
+        categories = db.query(Category).all()
+        return categories
+    except SQLAlchemyError as e:
+        print(f"Error during database operation: {str(e)}")
+    except Exception as e:
+        print(f"Unexpected error: {str(e)}")
+
+def get_all_safety_categories(db: Session):
+    try:
+        safety_categories = db.query(SafetyCategory).all()
+        return safety_categories
+    except SQLAlchemyError as e:
+        print(f"Error during database operation: {str(e)}")
+    except Exception as e:
+        print(f"Unexpected error: {str(e)}")
 # init_categories(next(get_db()))
 # init_safety_categories(next(get_db()))
 # init_platforms(next(get_db()))
+#print(get_platform_id(next(get_db()), "Twitter"))
+# print(get_safety_category_id(next(get_db()), "Adult & Explicit Sexual Content"))
+# print(get_category_id(next(get_db()), "Entertainment"))
+#print(get_twitter_post_volume(next(get_db()), 1))
