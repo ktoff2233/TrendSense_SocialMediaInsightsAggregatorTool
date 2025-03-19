@@ -39,7 +39,7 @@ class AITrendResponse(Base):
 
     trend_id = Column(Integer, primary_key=True, autoincrement=True)
     platform_id = Column(Integer, ForeignKey('Platforms.platform_id'), nullable=False)
-    trend_name = Column(String(255), nullable=False)
+    trend_name = Column(Text, nullable=False)
     summary = Column(Text, nullable=False)
     opportunity = Column(Text, nullable=False)
     risk = Column(Text, nullable=False)
