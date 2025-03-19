@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import '../styles/TrendingCard.css';
 import '../styles/Modal.css';
 import Popup from './Popup';
-export const TrendingCard = ({ title, rating, opportunity, risk, searchTerm }) => {
+export const TrendingCard = ({ title, rating, opportunity, risk, searchTerm, category }) => {
 
   // Function to highlight the search term in the title
   const highlightSearchTerm = (text) => {
@@ -37,6 +37,7 @@ export const TrendingCard = ({ title, rating, opportunity, risk, searchTerm }) =
           </div>
         </div>
         <div className="card-content">
+            <button className='category'>{category}</button>
         </div>
       </div>
       {modal && (

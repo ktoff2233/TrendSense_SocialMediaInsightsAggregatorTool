@@ -4,7 +4,7 @@ function Popup({title, opportunity, risk}){
   return (
     <>
             <h2>{title}</h2> 
-            <h4>description</h4>
+            <h4>Description:</h4>
             <p>trend summary....</p>
             <div className="opportunity">
               <h4 style={{ color: 'green' }}>Opportunity:</h4>
