@@ -1,9 +1,10 @@
 import '../styles/TrendingCard.css';
 import '../styles/Modal.css';
-function Popup({title, opportunity, risk}){
+function Popup({title, opportunity, risk, url, post_date}){
   return (
     <>
             <h2>{title}</h2> 
+            <p>Link: <a href="">{url}</a><br/> Date: {post_date}</p>
             <h4>Description:</h4>
             <p>trend summary....</p>
             <div className="opportunity">

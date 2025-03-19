@@ -93,6 +93,7 @@
   border-radius: 20px;
   background-color:rgb(186, 255, 204);
   padding-top: 2px;
+  border: white;
 }
 .category:hover{
   cursor: pointer;
