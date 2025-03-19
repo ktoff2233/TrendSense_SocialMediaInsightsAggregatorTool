@@ -99,7 +99,6 @@ class TwitterTrendData(Base):
     twitter_post_id = Column(Integer, primary_key=True, autoincrement=True)
     trend_id = Column(Integer, ForeignKey('AITrendResponses.trend_id'), nullable=False)
     tweet_name = Column(String(100))
-    tweet_volume = Column(Integer, default=0)
     favourite_count = Column(Integer, default=0)
     reply_count = Column(Integer, default=0)
     retweet_count = Column(Integer, default=0)
