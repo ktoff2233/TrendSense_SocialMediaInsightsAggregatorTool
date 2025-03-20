@@ -1,9 +1,13 @@
 import os
+import subprocess
 import time
-import wget
 import json
-import urllib.request
-import urllib.parse
+from urllib.parse import urlparse
+
+import validators
+import requests
+import wget
+from google.genai.types import GenerateContentResponse
 from pydantic import BaseModel, Field, validator
 from google.genai import types
 
@@ -71,6 +75,15 @@ default_prompts = {
     "Should brands associate with this trend and what kind of market areas could benefit most? Answer in 2-5 lines.": BrandingStrategyFormat
 }
 
+valid_images = ['image/png', 'image/jpeg', 'image/webp', 'image/heic', "image/heif"]
+valid_videos = ['video/mp4', 'video/mpeg', 'video/mov', 'video/avi', 'video/x-flv', 'video/mpg', 'video/webm', 'video/wmv', 'video/3gpp']
+
+def check_mime(mime: str) -> bool:
+    if mime in valid_images or mime in valid_videos:
+        return True
+    return False
+
+
 class AIModel:
     def __init__(self, system_instruction=default_system_instructions,model_max_tokens=default_model_max_tokens, temperature = default_model_temperature, top_p = default_top_p, top_k = default_top_k):
         self.system_instruction = system_instruction
@@ -83,62 +96,103 @@ class AIModel:
     def __repr__(self):
         return f"AIModel(\n\tsystem_instructions={repr(self.system_instruction)}\n\tmodel_max_tokens={repr(self.model_max_tokens)}\n\ttemperature={self.temperature}\n\ttop_p={self.top_p}\n\ttop_k={self.top_k})"
 
-    def generate_content_analysis(self, content=None, prompts=default_prompts, log=False):
+    def generate_content_analysis(self, content_arr: list, prompts: list=default_prompts, log: bool=False):
         """
         Queries the model with a series of prompts relating to the input content
         
         Args:
             self: AIModel ref
-            content: Either text or a valid url to an image or video
+            content_arr: List of text or valid url to image/video
             prompts: Takes the form of dict[string|schema] where the string is the prompt and the schema is the output format
             log: Save responses to a file in JSON
         
         Returns:
             list[JSON]: A list of JSON objects containing responses to corresponding input prompts
         """
-
-        contents = []
-        content_path = None
-        # If content is a url upload to client files
-        if uri_validator(content):
-            content_path = wget.download(content) # Download locally
-            content = self.client.files.upload(file=content_path) # Up to 20GB for project, 2GB max single file, stored for 48h
-
-            # Wait for media to be available
-            while content.state.name == "PROCESSING":
-                time.sleep(1)
-                content = self.client.files.get(name=content.name)
-
-            if content.state.name == "FAILED":
-                raise ValueError(content.state.name)
-        
-        if content:
-            contents.append(content)
-        
         responses = []
-        for prompt in prompts:
-            contents.append(prompt)
-            # Cant support grounding and response schema
-            response = self.client.models.generate_content(
-                model="gemini-2.0-flash",
-                contents=contents,
-                config=types.GenerateContentConfig(
-                    system_instruction=self.system_instruction,
-                    max_output_tokens = self.model_max_tokens,
-                    temperature = self.temperature,
-                    top_p = self.top_p,
-                    top_k = self.top_k,
-                    #tools=[types.Tool(google_search=types.GoogleSearch())],
-                    response_modalities=["TEXT"],
-                    response_mime_type="application/json",
-                    response_schema=prompts[prompt]
+        # if content contains just a YouTube URL
+        if len(content_arr) == 1 and content_arr[0].startswith("https://www.youtube.com/watch?v="):
+            for prompt in prompts:
+                print(prompt)
+                response = self.client.models.generate_content(
+                    model="models/gemini-2.0-flash",
+                    contents=types.Content(
+                        parts=[
+                            types.Part(text=prompt),
+                            types.Part(file_data=types.FileData(file_uri=content_arr[0]))
+                        ]
+                    ),
+                    config=types.GenerateContentConfig(
+                        system_instruction=self.system_instruction,
+                        max_output_tokens = self.model_max_tokens,
+                        temperature = self.temperature,
+                        top_p = self.top_p,
+                        top_k = self.top_k,
+                        response_modalities=["TEXT"],
+                        response_mime_type="application/json",
+                        response_schema=prompts[prompt]
+                    )
                 )
-            )
-            contents.remove(prompt)
-            responses.append(response.text)
-        
-        # Prevent clutter from local download
-        if content_path: os.remove(content_path)
+                print("  "+response.text)
+                responses.append(response.text)
+        # if content contains multiple media (e.g. tweet text + attached media)
+        elif len(content_arr) >= 1:
+            contents = []
+            for content in content_arr:
+                # Is text
+                if not validators.url(content):
+                    contents.append(content)
+                # Is video or image
+                else:
+                    user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
+                    subprocess.run([
+                        "wget",
+                        "--user-agent=" + user_agent,
+                        "--no-clobber",
+                        "-P", "temp_downloads/",
+                        content
+                    ])
+
+                    basename = os.path.basename(urlparse(content).path)
+                    print("Uploading file...")
+                    file = self.client.files.upload(file="temp_downloads/"+basename)
+
+                    if not check_mime(file.mime_type):
+                        print(f"{file.mime_type}: Unsupported file type")
+                        continue
+
+                    # If video wait until uploaded
+                    if file.mime_type.startswith("video/"):
+                        while file.state.name == "PROCESSING":
+                            print('.', end='')
+                            time.sleep(1)
+                            file = self.client.files.get(name=file.name)
+
+                        if file.state.name == "FAILED":
+                            print(f"{file.uri}: Upload failed")
+                            continue
+
+                    print(f"Completed upload: {file.uri}")
+                    contents.append(file)
+
+            for prompt in prompts:
+                # Can't support grounding and response schema
+                response = self.client.models.generate_content(
+                    model="models/gemini-2.0-flash",
+                    contents=[prompt]+contents,
+                    config=types.GenerateContentConfig(
+                        system_instruction=self.system_instruction,
+                        max_output_tokens = self.model_max_tokens,
+                        temperature = self.temperature,
+                        top_p = self.top_p,
+                        top_k = self.top_k,
+                        #tools=[types.Tool(google_search=types.GoogleSearch())],
+                        response_modalities=["TEXT"],
+                        response_mime_type="application/json",
+                        response_schema=prompts[prompt]
+                    )
+                )
+                responses.append(response.text)
         
         if log:
             os.makedirs("output", exist_ok=True)
@@ -147,13 +201,12 @@ class AIModel:
             f.close()
         
         return responses
-    
-def uri_validator(uri):
-    try:
-        result = urllib.parse.urlparse(uri)
-        return all([result.scheme, result.netloc])
-    except AttributeError:
-        return False
+
 
 model = AIModel()
-print(model.generate_content_analysis(content="New Kendrick Lamar on carti album"))
+tweet = [
+    "YOU MAGA MOTHERFUCKERS SAID TRUMP WAS A \"NO WARS\" PRESIDENT AND HE'S ALREADY BOMBING YEMEN IN LESS THAN 2 MONTHS, YOU FELL FOR IT AGAIN, MORONS",
+    "https://pbs.twimg.com/media/GmJM2fnacAA9tCp.jpg",
+]
+
+print(model.generate_content_analysis(content_arr=tweet))
