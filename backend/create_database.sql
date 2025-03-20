@@ -7,10 +7,6 @@ CREATE TABLE IF NOT EXISTS Categories (
     category_id INT AUTO_INCREMENT PRIMARY KEY,
     category_name VARCHAR(255) UNIQUE
 );
-CREATE TABLE IF NOT EXISTS SafetyCategories(
-    safety_categories_id INT AUTO_INCREMENT PRIMARY KEY,
-    safety_category_name VARCHAR(255) UNIQUE
-);
 
 CREATE TABLE IF NOT EXISTS Trends (
     trend_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -21,16 +17,15 @@ CREATE TABLE IF NOT EXISTS Trends (
     sentiment TEXT NOT NULL,
     branding_strategy TEXT NOT NULL,
     content_link TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_DATE,
-    FOREIGN KEY (platform_id) REFERENCES Platforms(platform_id) ON DELETE CASCADE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (platform_id) REFERENCES Platforms(platform_id) ON DELETE CASCADE
 );
-CREATE TABLE IF NOT EXISTS TrendCategories (
-    trend_id INT NOT NULL,
-    category_id INT NOT NULL,
-    PRIMARY KEY (trend_id, category_id),
-    FOREIGN KEY (trend_id) REFERENCES Trends(trend_id) ON DELETE CASCADE,
-    FOREIGN KEY (category_id) REFERENCES Categories(category_id) ON DELETE CASCADE
+
+CREATE TABLE IF NOT EXISTS SafetyCategories(
+    safety_category_id INT AUTO_INCREMENT PRIMARY KEY,
+    safety_category_name VARCHAR(255) UNIQUE
 );
+
 CREATE TABLE IF NOT EXISTS SafetyTrendCategories(
     trend_id INT NOT NULL,
     safety_category_id INT NOT NULL,
@@ -38,6 +33,15 @@ CREATE TABLE IF NOT EXISTS SafetyTrendCategories(
     FOREIGN KEY (trend_id) REFERENCES Trends(trend_id) ON DELETE CASCADE,
     FOREIGN KEY (safety_category_id) REFERENCES SafetyCategories(safety_category_id) ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS TrendCategories (
+    trend_id INT NOT NULL,
+    category_id INT NOT NULL,
+    PRIMARY KEY (trend_id, category_id),
+    FOREIGN KEY (trend_id) REFERENCES Trends(trend_id) ON DELETE CASCADE,
+    FOREIGN KEY (category_id) REFERENCES Categories(category_id) ON DELETE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS YoutubeTrendData(
     trend_id INT PRIMARY KEY,
     title VARCHAR(100),
@@ -59,6 +63,6 @@ CREATE TABLE IF NOT EXISTS TwitterTrendData(
     favourite_count INT DEFAULT 0,
     reply_count INT DEFAULT 0,
     retweet_count INT DEFAULT 0,
-    lang VARCHAR(20)
+    lang VARCHAR(20),
     FOREIGN KEY (trend_id) REFERENCES Trends(trend_id) ON DELETE CASCADE
 );

@@ -117,23 +117,24 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
   const [trends, setTrends] = useState([]);
   useEffect(() => {
     const fetchTrends = async () => {
+      if (!socialMedia) return;  // Prevents fetching if no social media is selected
       try {
-        console.log("fetching trends");
-        const response = await fetch('http://localhost:8000/get_trends/?platform=twitter');
+        console.log(`Fetching trends for ${socialMedia}`);
+        const response = await fetch(`http://localhost:8000/get_trends/?platform=${socialMedia.toLowerCase()}`);
         const data = await response.json();
-        console.log("data", data);
-        console.log("data twitter", data.twitter);
+        console.log("Fetched data:", data);
         setTrends(data || []);
-        console.log("trends", trends)
       } catch (error) {
         console.error('Error fetching trends:', error);
       }
     };
+  
     fetchTrends();
-  }, []);
+  }, [socialMedia]);  // Dependency array ensures this effect runs when socialMedia changes
+  
 
   /* Filters the trends array to include only trends whose title contains the search term */
-  const filteredTrends = trends.filter(trend => trend.title.toLowerCase().includes(searchTerm.toLowerCase()));
+  // const filteredTrends = trends.filter(trend => trend.title.toLowerCase().includes(searchTerm.toLowerCase()));
 
   return (
     <div className="dashboard">
@@ -159,7 +160,8 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
         <StatCard title = "Clicks" value={1800} change={100}></StatCard>
       </div>
       <div className="trending-cards">
-        {filteredTrends.map((trend, index) => (
+        <p>Hello</p>
+        {trends.map((overview, index) => (
           <TrendingCard key={index} {...trend} searchTerm={searchTerm} />
         ))}
       </div>

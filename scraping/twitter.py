@@ -4,9 +4,6 @@ import os, sys
 import requests
 import json
 from datetime import datetime, timezone
- 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'large_language_models')))
-import text_analysis
 
 class TwitterAPI:
     """
@@ -252,13 +249,13 @@ class TwitterAPI:
             rev = True  # Define rev variable
             self.get_relevant_tweet_data_specific_trend(tweets, trend_name, legacy_fields, sort_by, rev)
 
-    def update_trending_data(self, limit: int) -> list:
+    def get_trends(self, limit: int = 1) -> list:
         """
         Reads from `trending_topics.json` and for each trend, writes `limit` number of tweets of that trend to data JSON.
         :param limit: int <= 50
         :return: tweets JSON data for each trend
         """
-        
+        limit += 1
         data = {
             "trends": [],
             "locations": self.location,
@@ -266,6 +263,7 @@ class TwitterAPI:
         }
         trending_topics = self.get_trending_topics_by_WOEID(self.location)
         counter = 5
+
         for trend in trending_topics[0]['trends']:
             counter = counter - 1
             if (counter == 0):
@@ -283,7 +281,6 @@ class TwitterAPI:
                 for result in search_results:
                     # Filter out irrelevant data to only include fileds listed in l_fields
                     filtered_result = self.filter_relevant_tweet_data_specific_tweet(result, self.l_fields)
-                    filtered_result["ai_summary"] = text_analysis.AIModel().generate_content_analysis(filtered_result["full_text"])
                     filtered_results.append(filtered_result)
                     trend["posts"] = filtered_results
 
@@ -304,3 +301,5 @@ class TwitterAPI:
                 os.remove(file_path)
 
 
+# print("Get Trending Data")
+# print(TwitterAPI().get_trends(1))
