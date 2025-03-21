@@ -13,3 +13,8 @@ class ChatBot:
         
     def chat(self, msg):
         return self.model.send_message(msg).text
+
+bot = ChatBot()
+print(f"{bot.chat("Hello!")}\n")
+print(f"{bot.chat("My name is Jhon")}\n")
+print(f"{bot.chat("What is my name?")}\n")
