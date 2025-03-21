@@ -150,17 +150,21 @@ def get_trend_by_platform_date(db: Session, start_date,end_date,platform_name:st
         #     all_trends = all_trends.limit(query_limit)
         #
         # return all_trends.all()
+
+        #Test more
         get_trend_query = """
             SELECT 
             t.*,
             GROUP_CONCAT(DISTINCT c.category_name) AS categories, 
             GROUP_CONCAT(DISTINCT sc.safety_category_name ) AS safety_categories
+            GROUP_CONCAT(DISTINCT tu.trend_url) AS trend_urls
             FROM AITrendResponses t
             JOIN Platforms p ON t.platform_id = p.platform_id
             JOIN TrendCategories tc ON t.trend_id = tc.trend_id
             JOIN Categories c ON tc.category_id = c.category_id
             JOIN SafetyTrendCategories tsc ON t.trend_id = tsc.trend_id
             JOIN SafetyCategories sc ON tsc.safety_category_id = sc.safety_category_id
+            LEFT JOIN TrendUrls tu ON t.trend_id = tu.trend_id
             WHERE p.platform_name = :platform_name AND t.created_at BETWEEN :start_date AND :end_date
             GROUP BY t.trend_id
             """.strip()

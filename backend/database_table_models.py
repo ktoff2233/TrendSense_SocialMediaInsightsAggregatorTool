@@ -45,7 +45,7 @@ class AITrendResponse(Base):
     risk = Column(Text, nullable=False)
     sentiment = Column(Text, nullable=False)
     branding_strategy = Column(Text, nullable=False)
-    content_url = Column(Text)
+    #content_url = Column(Text)
     created_at = Column(Date, default=current_date())
 
 
@@ -55,7 +55,7 @@ class AITrendResponse(Base):
     youtube_trend_data = relationship("YoutubeTrendData", uselist=False, back_populates="trend")
     twitter_trend_data = relationship("TwitterTrendData", uselist=False, back_populates="trend")
     twitter_post_volume = relationship("TwitterPostVolume", uselist=False, back_populates="trend")
-
+    trend_urls = relationship("TrendUrl", back_populates="trend", cascade="all, delete-orphan")
 class SafetyTrendCategory(Base):
     __tablename__ = 'SafetyTrendCategories'
 
@@ -114,3 +114,11 @@ class TwitterPostVolume(Base):
     tweet_volume = Column(Integer, default=0)
 
     trend = relationship("AITrendResponse", back_populates="twitter_post_volume")
+
+class TrendUrl(Base):
+    __tablename__ = 'TrendUrls'
+
+    trend_id = Column(Integer, ForeignKey('AITrendResponses.trend_id'), primary_key=True)
+    trend_url = Column(Text, primary_key=True)
+
+    trend = relationship("AITrendResponse", back_populates="trend_urls")
