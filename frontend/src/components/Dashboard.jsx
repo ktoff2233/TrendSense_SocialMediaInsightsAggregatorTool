@@ -22,6 +22,7 @@ function StatCard({ title, value, change }) {
 const Dashboard = ({ searchTerm, socialMedia }) => {
   let trends = [
       {
+        "trendId": "t001",
         "trend": "Emergency Contact Videos",
         "url": "https://socialmedia.com/post/12345",
         "query": "emergency contact trend",
@@ -38,6 +39,7 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
         "category": "Viral Trends"
       },
       {
+        "trendId": "t002",
         "trend": "Nonchalant Elevator Entrances",
         "url": "https://fashiontrends.com/elevator-entrance",
         "query": "cool elevator entrances trend",
@@ -54,6 +56,7 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
         "category": "Fashion & Lifestyle"
       },
       {
+        "trendId": "t003",
         "trend": "Phone-Free February",
         "url": "https://digitaldetox.com/phonefreefeb",
         "query": "digital detox February",
@@ -70,6 +73,7 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
         "category": "Health & Wellness"
       },
       {
+        "trendId": "t004",
         "trend": "AI-Powered Content Creation",
         "url": "https://technews.com/ai-content",
         "query": "AI-generated content trend",
@@ -86,6 +90,7 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
         "category": "Technology & AI"
       },
       {
+        "trendId": "t005",
         "trend": "Social Commerce Expansion",
         "url": "https://ecommercetrends.com/social-shopping",
         "query": "social media shopping trend",
@@ -102,6 +107,7 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
         "category": "E-commerce & Retail"
       },
       {
+        "trendId": "t006",
         "trend": "Micro-Influencer Partnerships",
         "url": "https://influencermarketing.com/micro-trend",
         "query": "micro-influencers brand collaboration",
@@ -118,6 +124,7 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
         "category": "Influencer Marketing"
       },
       {
+        "trendId": "t007",
         "trend": "Short-Form Video Dominance",
         "url": "https://contenttrends.com/short-video",
         "query": "TikTok short video trend",
@@ -134,6 +141,7 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
         "category": "Social Media Trends"
       },
       {
+        "trendId": "t008",
         "trend": "Sustainability and Social Responsibility",
         "url": "https://greenmarketing.com/sustainable-trends",
         "query": "sustainable brand initiatives",
