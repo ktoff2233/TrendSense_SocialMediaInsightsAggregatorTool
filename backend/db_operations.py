@@ -156,7 +156,7 @@ def get_trend_by_platform_date(db: Session, start_date,end_date,platform_name:st
             SELECT 
             t.*,
             GROUP_CONCAT(DISTINCT c.category_name) AS categories, 
-            GROUP_CONCAT(DISTINCT sc.safety_category_name ) AS safety_categories
+            GROUP_CONCAT(DISTINCT sc.safety_category_name ) AS safety_categories,
             GROUP_CONCAT(DISTINCT tu.trend_url) AS trend_urls
             FROM AITrendResponses t
             JOIN Platforms p ON t.platform_id = p.platform_id
@@ -187,6 +187,11 @@ def get_trend_by_platform_date(db: Session, start_date,end_date,platform_name:st
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
         return None
+
+def get_trend_stats_platform_time(db: Session, start_date, end_date, platform_name:str, query_limit: int = 0):
+    start_date_format = start_date.strftime('%Y-%m-%d')
+    end_date_format = end_date.strftime('%Y-%m-%d')
+
 
 def get_platform_id(db: Session, platform_name: str):
     try:
@@ -271,8 +276,8 @@ def get_all_safety_categories(db: Session):
 #print(get_twitter_post_volume(next(get_db()), 1))
 # start_date = datetime(2025, 3, 18)
 # end_date = datetime(2025, 3, 20)
-# start_date = datetime.now() - timedelta(days=30)
+# start_date = datetime.now() - timedelta(days=1)
 # end_date = datetime.now()
-# print(get_trend_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 10))
-# #trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 1)
-# #print(trends)
+# # print(get_trend_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 10))
+# trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 2)
+# print(trends)
