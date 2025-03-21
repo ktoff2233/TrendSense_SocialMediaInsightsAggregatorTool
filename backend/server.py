@@ -6,6 +6,8 @@ import mysql.connector
 from apscheduler.schedulers.background import BackgroundScheduler
 from db_operations import get_trend_by_platform_date, insert_twitter_trend_data, insert_trending_content_summary
 from database import get_db
+import calendar
+
 
 # Add paths to necessary modules
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "large_language_models")))
@@ -45,12 +47,20 @@ def read_root():
 def get_trends(
     platform: str = Query(None, description="Optional social media platform to filter trends"),
     query_limit: int = Query(10, description="Limit the number of trends returned"),
+    time_period: str = Query("daily", description="Retrieve trends within the specified range")
 ):
     try:
         print("Getting Trends...")
-        # Define data range 
+        # Define data range
+        today = datetime.today()
+        current_year = today.year
+        current_month = today.month
+        days_in_month = calendar.monthrange(current_year, current_month)[1]
+        days_in_year = 366 if calendar.isleap(current_year) else 365
+        time_ranges = {"daily":1, "weekly":7, "monthly":days_in_month, "yearly":days_in_year}
+        posts_range = time_ranges[time_period.lower()] if time_period.lower() in time_ranges else 1
         end_date = datetime.now()
-        start_date = end_date - timedelta(days=1)
+        start_date = end_date - timedelta(days=posts_range)
 
         # Fetch trends using `get_trend_by_platform_date`
         trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, platform, query_limit)
