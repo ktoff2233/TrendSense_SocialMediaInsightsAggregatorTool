@@ -10,3 +10,6 @@ class ChatBot:
     def __init__(self):
         self.client = genai.Client(api_key=GEMINI_API_KEY)
         self.model = self.client.chats.create(model="models/gemini-2.0-flash")
+        
+    def chat(self, msg):
+        return self.model.send_message(msg).text
