@@ -83,6 +83,55 @@ def check_mime(mime: str) -> bool:
         return True
     return False
 
+def convert_contents(client: genai.Client, content_arr: list):
+    contents = types.Content()
+    contents.parts = []
+    
+    # if content contains just a YouTube URL
+    if len(content_arr) == 1 and content_arr[0].startswith("https://www.youtube.com/watch?v="):
+        contents.parts.append(types.Part(file_data=types.FileData(file_uri=content_arr[0])))
+                
+    # if content contains multiple media (e.g. tweet text + attached media)
+    elif len(content_arr) >= 1:    
+        for content in content_arr:
+            # Is text
+            if not validators.url(content):
+                contents.parts.append(types.Part(text=content))
+            # Is video or image
+            else:
+                user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
+                subprocess.run([
+                    "wget",
+                    "--user-agent=" + user_agent,
+                    "--no-clobber",
+                    "-P", "temp_downloads/",
+                    content
+                ])
+                
+                basename = os.path.basename(urlparse(content).path)
+                print("Uploading file...")
+                file = client.files.upload(file="temp_downloads/"+basename)
+                
+                if not check_mime(file.mime_type):
+                    print(f"{file.mime_type}: Unsupported file type")
+                    continue
+                
+                # If video wait until uploaded
+                if file.mime_type.startswith("video/"):
+                    while file.state.name == "PROCESSING":
+                        print('.', end='')
+                        time.sleep(1)
+                        file = client.files.get(name=file.name)
+                
+                    if file.state.name == "FAILED":
+                        print(f"{file.uri}: Upload failed")
+                        continue
+                
+                print(f"Completed upload: {file.uri}")
+                contents.parts.append(types.Part(file_data=types.FileData(file_uri=file.uri)))
+    
+    return contents
+
 
 class AIModel:
     def __init__(self, system_instruction=default_system_instructions,model_max_tokens=default_model_max_tokens, temperature = default_model_temperature, top_p = default_top_p, top_k = default_top_k):
@@ -110,89 +159,26 @@ class AIModel:
             list[JSON]: A list of JSON objects containing responses to corresponding input prompts
         """
         responses = []
-        # if content contains just a YouTube URL
-        if len(content_arr) == 1 and content_arr[0].startswith("https://www.youtube.com/watch?v="):
-            for prompt in prompts:
-                print(prompt)
-                response = self.client.models.generate_content(
-                    model="models/gemini-2.0-flash",
-                    contents=types.Content(
-                        parts=[
-                            types.Part(text=prompt),
-                            types.Part(file_data=types.FileData(file_uri=content_arr[0]))
-                        ]
-                    ),
-                    config=types.GenerateContentConfig(
-                        system_instruction=self.system_instruction,
-                        max_output_tokens = self.model_max_tokens,
-                        temperature = self.temperature,
-                        top_p = self.top_p,
-                        top_k = self.top_k,
-                        response_modalities=["TEXT"],
-                        response_mime_type="application/json",
-                        response_schema=prompts[prompt]
-                    )
+        contents = convert_contents(self.client, content_arr)
+        for prompt in prompts:
+            contents.parts.append(types.Part(text=prompt))
+            # Can't support grounding and response schema
+            response = self.client.models.generate_content(
+                model="models/gemini-2.0-flash",
+                contents=contents,
+                config=types.GenerateContentConfig(
+                    system_instruction=self.system_instruction,
+                    max_output_tokens = self.model_max_tokens,
+                    temperature = self.temperature,
+                    top_p = self.top_p,
+                    top_k = self.top_k,
+                    #tools=[types.Tool(google_search=types.GoogleSearch())],
+                    response_modalities=["TEXT"],
+                    response_mime_type="application/json",
+                    response_schema=prompts[prompt]
                 )
-                print("  "+response.text)
-                responses.append(response.text)
-        # if content contains multiple media (e.g. tweet text + attached media)
-        elif len(content_arr) >= 1:
-            contents = []
-            for content in content_arr:
-                # Is text
-                if not validators.url(content):
-                    contents.append(content)
-                # Is video or image
-                else:
-                    user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
-                    subprocess.run([
-                        "wget",
-                        "--user-agent=" + user_agent,
-                        "--no-clobber",
-                        "-P", "temp_downloads/",
-                        content
-                    ])
-
-                    basename = os.path.basename(urlparse(content).path)
-                    print("Uploading file...")
-                    file = self.client.files.upload(file="temp_downloads/"+basename)
-
-                    if not check_mime(file.mime_type):
-                        print(f"{file.mime_type}: Unsupported file type")
-                        continue
-
-                    # If video wait until uploaded
-                    if file.mime_type.startswith("video/"):
-                        while file.state.name == "PROCESSING":
-                            print('.', end='')
-                            time.sleep(1)
-                            file = self.client.files.get(name=file.name)
-
-                        if file.state.name == "FAILED":
-                            print(f"{file.uri}: Upload failed")
-                            continue
-
-                    print(f"Completed upload: {file.uri}")
-                    contents.append(file)
-
-            for prompt in prompts:
-                # Can't support grounding and response schema
-                response = self.client.models.generate_content(
-                    model="models/gemini-2.0-flash",
-                    contents=[prompt]+contents,
-                    config=types.GenerateContentConfig(
-                        system_instruction=self.system_instruction,
-                        max_output_tokens = self.model_max_tokens,
-                        temperature = self.temperature,
-                        top_p = self.top_p,
-                        top_k = self.top_k,
-                        #tools=[types.Tool(google_search=types.GoogleSearch())],
-                        response_modalities=["TEXT"],
-                        response_mime_type="application/json",
-                        response_schema=prompts[prompt]
-                    )
-                )
-                responses.append(response.text)
+            )
+            responses.append(response.text)
         
         if log:
             os.makedirs("output", exist_ok=True)
