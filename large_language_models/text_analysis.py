@@ -161,7 +161,7 @@ class AIModel:
         responses = []
         contents = convert_contents(self.client, content_arr)
         for prompt in prompts:
-            contents.parts.append(types.Part(text=prompt))
+            contents.parts.insert(0, types.Part(text=prompt))
             # Can't support grounding and response schema
             response = self.client.models.generate_content(
                 model="models/gemini-2.0-flash",
@@ -179,6 +179,7 @@ class AIModel:
                 )
             )
             responses.append(response.text)
+            contents.parts.remove(types.Part(text=prompt))
         
         if log:
             os.makedirs("output", exist_ok=True)
