@@ -86,49 +86,53 @@ def check_mime(mime: str) -> bool:
 def convert_contents(client: genai.Client, content_arr: list):
     contents = types.Content()
     contents.parts = []
-    
-    # if content contains just a YouTube URL
-    if len(content_arr) == 1 and content_arr[0].startswith("https://www.youtube.com/watch?v="):
-        contents.parts.append(types.Part(file_data=types.FileData(file_uri=content_arr[0])))
-                
-    # if content contains multiple media (e.g. tweet text + attached media)
-    elif len(content_arr) >= 1:    
-        for content in content_arr:
-            # Is text
-            if not validators.url(content):
-                contents.parts.append(types.Part(text=content))
-            # Is video or image
+    yt_video_uploaded = False # Only 1 yt video per request
+
+    for content in content_arr:
+        # Is text
+        if not validators.url(content):
+            contents.parts.append(types.Part(text=content))
+        
+        # Is YouTube video
+        elif content.startswith("https://www.youtube.com/"):
+            if not yt_video_uploaded:
+                contents.parts.append(types.Part(file_data=types.FileData(file_uri=content)))
+                yt_video_uploaded = True
             else:
-                user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
-                subprocess.run([
-                    "wget",
-                    "--user-agent=" + user_agent,
-                    "--no-clobber",
-                    "-P", "temp_downloads/",
-                    content
-                ])
-                
-                basename = os.path.basename(urlparse(content).path)
-                print("Uploading file...")
-                file = client.files.upload(file="temp_downloads/"+basename)
-                
-                if not check_mime(file.mime_type):
-                    print(f"{file.mime_type}: Unsupported file type")
+                continue # Currently implementation does not allow downloading videos, so skip over extra ones
+        
+        # Is video or image
+        else:
+            user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
+            subprocess.run([
+                "wget",
+                "--user-agent=" + user_agent,
+                "--no-clobber",
+                "-P", "temp_downloads/",
+                content
+            ])
+            
+            basename = os.path.basename(urlparse(content).path)
+            print("Uploading file...")
+            file = client.files.upload(file="temp_downloads/"+basename)
+            
+            if not check_mime(file.mime_type):
+                print(f"{file.mime_type}: Unsupported file type")
+                continue
+            
+            # If video wait until uploaded
+            if file.mime_type.startswith("video/"):
+                while file.state.name == "PROCESSING":
+                    print('.', end='')
+                    time.sleep(1)
+                    file = client.files.get(name=file.name)
+            
+                if file.state.name == "FAILED":
+                    print(f"{file.uri}: Upload failed")
                     continue
-                
-                # If video wait until uploaded
-                if file.mime_type.startswith("video/"):
-                    while file.state.name == "PROCESSING":
-                        print('.', end='')
-                        time.sleep(1)
-                        file = client.files.get(name=file.name)
-                
-                    if file.state.name == "FAILED":
-                        print(f"{file.uri}: Upload failed")
-                        continue
-                
-                print(f"Completed upload: {file.uri}")
-                contents.parts.append(types.Part(file_data=types.FileData(file_uri=file.uri)))
+            
+            print(f"Completed upload: {file.uri}")
+            contents.parts.append(types.Part(file_data=types.FileData(file_uri=file.uri)))
     
     return contents
 
