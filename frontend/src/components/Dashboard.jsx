@@ -36,7 +36,8 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
         "rating": 4,
         "opportunity": "Brands can engage by encouraging users to share humorous 'emergency contact' videos featuring their products, fostering organic promotion.",
         "risk": "Misinterpretation of the trend could lead to insensitivity, especially in serious contexts.",
-        "category": "Viral Trends"
+        "category": "Viral Trends",
+        "safetyCategories": ["Privacy Concerns", "Misinterpretation"]
       },
       {
         "trendId": "t002",
@@ -70,7 +71,8 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
         "rating": 5,
         "opportunity": "Wellness brands can promote digital detox products and experiences, aligning with the movement towards reduced screen time.",
         "risk": "Brands heavily reliant on digital engagement may see decreased interaction during this period.",
-        "category": "Health & Wellness"
+        "category": "Health & Wellness",
+        "safetyCategories": ["Digital Well-being", "Social Isolation"]
       },
       {
         "trendId": "t004",
@@ -87,7 +89,8 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
         "rating": 5,
         "opportunity": "Advertising firms can utilize AI to generate personalized content at scale, enhancing campaign efficiency and relevance.",
         "risk": "Overreliance on AI may lead to a lack of human touch, potentially alienating audiences seeking authenticity.",
-        "category": "Technology & AI"
+        "category": "Technology & AI",
+        "safetyCategories": ["Misinformation", "Privacy Concerns", "Job Displacement"]
       },
       {
         "trendId": "t005",
@@ -104,7 +107,8 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
         "rating": 5,
         "opportunity": "Brands can leverage in-app shopping features on platforms like TikTok and Instagram to streamline purchases and boost sales.",
         "risk": "Consumer skepticism towards in-app purchases due to privacy concerns may hinder adoption.",
-        "category": "E-commerce & Retail"
+        "category": "E-commerce & Retail",
+        "safetyCategories": ["Consumer Protection", "Fraud Risk", "Privacy Concerns"]
       },
       {
         "trendId": "t006",
@@ -189,8 +193,6 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
         <h1>{socialMedia}</h1>
       )}
 
-
-
       <div className="trending-posts">
         <h2>Trending Posts</h2>
         <select>
@@ -206,7 +208,11 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
       </div>
       <div className="trending-cards">
         {filteredTrends.map((trend, index) => (
-          <TrendingCard key={index} {...trend} searchTerm={searchTerm} />
+          <TrendingCard key={index} {...trend} 
+          searchTerm={searchTerm}
+          category={trend.category.split(',')} // Split categories into an array
+          safetyCategories={trend.safetyCategories || []} // Pass safety categories
+           />
         ))}
       </div>
     </div>
