@@ -117,8 +117,7 @@ class TwitterPostVolume(Base):
 
 class TrendUrl(Base):
     __tablename__ = 'TrendUrls'
-
     trend_id = Column(Integer, ForeignKey('AITrendResponses.trend_id'), primary_key=True)
-    trend_url = Column(Text, primary_key=True)
+    trend_url = Column(Text,primary_key=True)
 
     trend = relationship("AITrendResponse", back_populates="trend_urls")

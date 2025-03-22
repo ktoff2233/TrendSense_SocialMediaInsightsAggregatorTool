@@ -1,6 +1,7 @@
 from requests import session
 from sqlalchemy.orm import sessionmaker,declarative_base, relationship, Session, aliased
-from database_table_models import Base, Platform, Category, SafetyCategory, AITrendResponse, SafetyTrendCategory, TrendCategory, YoutubeTrendData, TwitterTrendData, TwitterPostVolume
+from database_table_models import Base, Platform, Category, SafetyCategory, AITrendResponse, SafetyTrendCategory, \
+    TrendCategory, YoutubeTrendData, TwitterTrendData, TwitterPostVolume, TrendUrl
 from sqlalchemy import Column, Integer, String, Text, ForeignKey, TIMESTAMP, create_engine, func,text
 from sqlalchemy.ext.declarative import declarative_base
 from datetime import datetime, timedelta
@@ -169,7 +170,7 @@ def insert_trend_safety_category(db: Session, trend_id, safety_category_id):
 
 def insert_youtube_trend_data(db: Session, trend_id: int, title: str, author: str, like_count: int, comment_count: int, view_count: int, published_date: str, length_secs: int, thumbnail_url: str, description: str):
     try:
-        if not trend_id or not db:
+        if not trend_id:
             return "Trend id not provided"
         youtube_trend_data = YoutubeTrendData(
             trend_id=trend_id,
@@ -192,6 +193,20 @@ def insert_youtube_trend_data(db: Session, trend_id: int, title: str, author: st
         db.rollback()
         print(f"Unexpected error: {str(e)}")
 
+def insert_trend_url(db: Session, trend_id: int, url: str):
+    try:
+        if not trend_id or not url:
+            return "Trend id not provided"
+        trend_url = TrendUrl(trend_id=trend_id, trend_url=url)
+        db.add(trend_url)
+        db.commit()
+
+    except SQLAlchemyError as e:
+        db.rollback()
+        print(f"Error during database operation: {str(e)}")
+    except Exception as e:
+        db.rollback()
+        print(f"Unexpected error: {str(e)}")
 def insert_twitter_trend_data(db: Session, trend_id: int, tweet_name: str,favourite_count: int, reply_count: int, retweet_count: int, tweet_language: str):
     try:
         twitter_trend_data = TwitterTrendData(
