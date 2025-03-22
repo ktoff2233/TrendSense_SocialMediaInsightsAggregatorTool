@@ -20,118 +20,167 @@ function StatCard({ title, value, change }) {
 
 
 const Dashboard = ({ searchTerm, socialMedia }) => {
-  let overview = [
-    {
-      "title": "Emergency Contact Videos",
-      "rating": 4,
-      "opportunity": "Brands can engage by encouraging users to share humorous 'emergency contact' videos featuring their products, fostering organic promotion.",
-      "risk": "Misinterpretation of the trend could lead to insensitivity, especially in serious contexts."
-    },
-    {
-      "title": "Nonchalant Elevator Entrances",
-      "rating": 3,
-      "opportunity": "Fashion brands can showcase apparel through smooth, stylish elevator entrances, aligning with the trend's cool aesthetic.",
-      "risk": "Overuse may render the content monotonous, reducing audience engagement."
-    },
-    {
-      "title": "Phone-Free February",
-      "rating": 5,
-      "opportunity": "Wellness brands can promote digital detox products and experiences, aligning with the movement towards reduced screen time.",
-      "risk": "Brands heavily reliant on digital engagement may see decreased interaction during this period."
-    },
-    {
-      "title": "AI-Powered Content Creation",
-      "rating": 5,
-      "opportunity": "Advertising firms can utilize AI to generate personalized content at scale, enhancing campaign efficiency and relevance.",
-      "risk": "Overreliance on AI may lead to a lack of human touch, potentially alienating audiences seeking authenticity."
-    },
-    {
-      "title": "Social Commerce Expansion",
-      "rating": 5,
-      "opportunity": "Brands can leverage in-app shopping features on platforms like TikTok and Instagram to streamline purchases and boost sales.",
-      "risk": "Consumer skepticism towards in-app purchases due to privacy concerns may hinder adoption."
-    },
-    {
-      "title": "Micro-Influencer Partnerships",
-      "rating": 4,
-      "opportunity": "Collaborating with micro-influencers allows brands to reach niche audiences with higher engagement rates at a lower cost.",
-      "risk": "Ensuring brand alignment and managing numerous partnerships can be resource-intensive."
-    },
-    {
-      "title": "Short-Form Video Dominance",
-      "rating": 5,
-      "opportunity": "Brands can create engaging, bite-sized content for platforms like TikTok and Instagram Reels to capture audience attention quickly.",
-      "risk": "The fast-paced nature of short-form content may lead to rapid content fatigue among audiences."
-    },
-    {
-      "title": "Sustainability and Social Responsibility",
-      "rating": 4,
-      "opportunity": "Brands showcasing genuine eco-friendly practices can attract environmentally conscious consumers.",
-      "risk": "Superficial or misleading claims (greenwashing) can lead to public backlash and damage credibility."
-    },
-    {
-      "title": "Live Social Media Shopping",
-      "rating": 4,
-      "opportunity": "Real-time product demonstrations can drive immediate purchases and enhance customer engagement.",
-      "risk": "Technical issues during live sessions can negatively impact user experience and brand perception."
-    },
-    {
-      "title": "Video Podcasts on YouTube",
-      "rating": 3,
-      "opportunity": "Brands can sponsor video podcasts to reach engaged audiences seeking in-depth content.",
-      "risk": "The oversaturation of podcasts may make it challenging for new entries to gain traction."
-    },
-    {
-      "title": "Fusion of Fashion and Food",
-      "rating": 4,
-      "opportunity": "Collaborations between fashion brands and eateries can create unique experiential marketing opportunities.",
-      "risk": "Misalignment between brand identities may confuse consumers and dilute brand messaging."
-    },
-    {
-      "title": "Decentralized Social Networks",
-      "rating": 3,
-      "opportunity": "Brands can explore emerging platforms that prioritize user control and privacy, appealing to tech-savvy audiences.",
-      "risk": "These platforms may have smaller user bases, limiting reach and impact."
-    },
-    {
-      "title": "Indie Sleaze Revival",
-      "rating": 3,
-      "opportunity": "Brands can tap into nostalgia by incorporating early 2000s aesthetics into their marketing campaigns.",
-      "risk": "The niche appeal may not resonate with broader audiences, limiting the trend's effectiveness."
-    },
-    {
-      "title": "Increased Focus on Mental Health",
-      "rating": 5,
-      "opportunity": "Brands promoting mental wellness can engage authentically with audiences by supporting mental health initiatives.",
-      "risk": "Insensitive or insincere approaches can lead to criticism and harm brand reputation."
-    },
-    {
-      "title": "User-Generated Content Emphasis",
-      "rating": 4,
-      "opportunity": "Encouraging customers to create content fosters community and authentic promotion.",
-      "risk": "Lack of control over user-generated content can lead to off-brand or negative associations."
-    }
+  let trends = [
+      {
+        "trendId": "t001",
+        "trend": "Emergency Contact Videos",
+        "url": "https://socialmedia.com/post/12345",
+        "query": "emergency contact trend",
+        "tweetId": "t123456789",
+        "userId": "user56789",
+        "title": "Emergency Contact Videos",
+        "post_date": "2025-03-10",
+        "full_text": "Everyone’s making emergency contact videos! 😂 If I get kidnapped, my best friend is my emergency contact, and she’ll just send memes back!",
+        "ai_summary": "Users are humorously creating videos showcasing their emergency contacts' reactions to serious situations.",
+        "sentiment": "positive",
+        "rating": 4,
+        "opportunity": "Brands can engage by encouraging users to share humorous 'emergency contact' videos featuring their products, fostering organic promotion.",
+        "risk": "Misinterpretation of the trend could lead to insensitivity, especially in serious contexts.",
+        "category": "Viral Trends",
+        "safetyCategories": ["Privacy Concerns", "Misinterpretation"]
+      },
+      {
+        "trendId": "t002",
+        "trend": "Nonchalant Elevator Entrances",
+        "url": "https://fashiontrends.com/elevator-entrance",
+        "query": "cool elevator entrances trend",
+        "tweetId": "t987654321",
+        "userId": "user12345",
+        "title": "Nonchalant Elevator Entrances",
+        "post_date": "2025-03-11",
+        "full_text": "The way people casually walk out of elevators in these videos is so smooth, I need to master this. 😎",
+        "ai_summary": "A trend where users showcase stylish, effortless exits from elevators, often in fashionable outfits.",
+        "sentiment": "positive",
+        "rating": 3,
+        "opportunity": "Fashion brands can showcase apparel through smooth, stylish elevator entrances, aligning with the trend's cool aesthetic.",
+        "risk": "Overuse may render the content monotonous, reducing audience engagement.",
+        "category": "Fashion & Lifestyle"
+      },
+      {
+        "trendId": "t003",
+        "trend": "Phone-Free February",
+        "url": "https://digitaldetox.com/phonefreefeb",
+        "query": "digital detox February",
+        "tweetId": "t543219876",
+        "userId": "user67890",
+        "title": "Phone-Free February",
+        "post_date": "2025-02-28",
+        "full_text": "I survived #PhoneFreeFebruary! Feels weird being back online, but I actually loved the break. Highly recommend.",
+        "ai_summary": "A movement encouraging users to take a break from phones and social media for mental well-being.",
+        "sentiment": "positive",
+        "rating": 5,
+        "opportunity": "Wellness brands can promote digital detox products and experiences, aligning with the movement towards reduced screen time.",
+        "risk": "Brands heavily reliant on digital engagement may see decreased interaction during this period.",
+        "category": "Health & Wellness",
+        "safetyCategories": ["Digital Well-being", "Social Isolation"]
+      },
+      {
+        "trendId": "t004",
+        "trend": "AI-Powered Content Creation",
+        "url": "https://technews.com/ai-content",
+        "query": "AI-generated content trend",
+        "tweetId": "t765432198",
+        "userId": "user99887",
+        "title": "AI-Powered Content Creation",
+        "post_date": "2025-03-08",
+        "full_text": "AI is taking over content creation! 🤖 The ads I see are so personalized now, it's almost creepy.",
+        "ai_summary": "AI is being increasingly used to automate and personalize content creation for marketing and social media.",
+        "sentiment": "neutral",
+        "rating": 5,
+        "opportunity": "Advertising firms can utilize AI to generate personalized content at scale, enhancing campaign efficiency and relevance.",
+        "risk": "Overreliance on AI may lead to a lack of human touch, potentially alienating audiences seeking authenticity.",
+        "category": "Technology & AI",
+        "safetyCategories": ["Misinformation", "Privacy Concerns", "Job Displacement"]
+      },
+      {
+        "trendId": "t005",
+        "trend": "Social Commerce Expansion",
+        "url": "https://ecommercetrends.com/social-shopping",
+        "query": "social media shopping trend",
+        "tweetId": "t456789012",
+        "userId": "user33445",
+        "title": "Social Commerce Expansion",
+        "post_date": "2025-03-07",
+        "full_text": "I just bought an outfit straight from TikTok—this is too easy! 😂🛍️",
+        "ai_summary": "Social media platforms are integrating more in-app shopping features, making purchases seamless.",
+        "sentiment": "positive",
+        "rating": 5,
+        "opportunity": "Brands can leverage in-app shopping features on platforms like TikTok and Instagram to streamline purchases and boost sales.",
+        "risk": "Consumer skepticism towards in-app purchases due to privacy concerns may hinder adoption.",
+        "category": "E-commerce & Retail",
+        "safetyCategories": ["Consumer Protection", "Fraud Risk", "Privacy Concerns"]
+      },
+      {
+        "trendId": "t006",
+        "trend": "Micro-Influencer Partnerships",
+        "url": "https://influencermarketing.com/micro-trend",
+        "query": "micro-influencers brand collaboration",
+        "tweetId": "t345678901",
+        "userId": "user77788",
+        "title": "Micro-Influencer Partnerships",
+        "post_date": "2025-03-06",
+        "full_text": "More brands are working with smaller influencers now, and honestly, their recommendations feel way more real.",
+        "ai_summary": "Companies are partnering with niche influencers who have smaller but highly engaged audiences.",
+        "sentiment": "positive",
+        "rating": 4,
+        "opportunity": "Collaborating with micro-influencers allows brands to reach niche audiences with higher engagement rates at a lower cost.",
+        "risk": "Ensuring brand alignment and managing numerous partnerships can be resource-intensive.",
+        "category": "Influencer Marketing"
+      },
+      {
+        "trendId": "t007",
+        "trend": "Short-Form Video Dominance",
+        "url": "https://contenttrends.com/short-video",
+        "query": "TikTok short video trend",
+        "tweetId": "t987654789",
+        "userId": "user55667",
+        "title": "Short-Form Video Dominance",
+        "post_date": "2025-03-05",
+        "full_text": "I feel like I only watch short videos now—YouTube who? 😂",
+        "ai_summary": "Short-form videos continue to dominate online content, especially on platforms like TikTok and Instagram Reels.",
+        "sentiment": "positive",
+        "rating": 5,
+        "opportunity": "Brands can create engaging, bite-sized content for platforms like TikTok and Instagram Reels to capture audience attention quickly.",
+        "risk": "The fast-paced nature of short-form content may lead to rapid content fatigue among audiences.",
+        "category": "Social Media Trends"
+      },
+      {
+        "trendId": "t008",
+        "trend": "Sustainability and Social Responsibility",
+        "url": "https://greenmarketing.com/sustainable-trends",
+        "query": "sustainable brand initiatives",
+        "tweetId": "t112233445",
+        "userId": "user99876",
+        "title": "Sustainability and Social Responsibility",
+        "post_date": "2025-03-04",
+        "full_text": "Just found a clothing brand that’s actually sustainable—finally, no greenwashing! 🌿",
+        "ai_summary": "Brands emphasizing sustainability and corporate social responsibility are gaining consumer trust.",
+        "sentiment": "positive",
+        "rating": 4,
+        "opportunity": "Brands showcasing genuine eco-friendly practices can attract environmentally conscious consumers.",
+        "risk": "Superficial or misleading claims (greenwashing) can lead to public backlash and damage credibility.",
+        "category": "Sustainability & Ethics"
+      }
   ];
 
-  /* Fetches trending data from the backend and stores it in the trends state */
-  const [trends, setTrends] = useState([]);
-  useEffect(() => {
-    const fetchTrends = async () => {
-      if (!socialMedia) return;  // Prevents fetching if no social media is selected
-      try {
-        console.log(`Fetching trends for ${socialMedia}`);
-        const response = await fetch(`http://localhost:8000/get_trends/?platform=${socialMedia.toLowerCase()}`);
-        const data = await response.json();
-        console.log("Fetched data:", data);
-        setTrends(data || []);
-      } catch (error) {
-        console.error('Error fetching trends:', error);
-      }
-    };
-  
-    fetchTrends();
-  }, [socialMedia]);  // Dependency array ensures this effect runs when socialMedia changes
-  
+  //  Fetches trending data from the backend and stores it in the trends state 
+  //  const [trends, setTrends] = useState([]);
+  //  useEffect(() => {
+  //    const fetchTrends = async () => {
+  //      try {
+  //        console.log("fetching trends");
+  //        const response = await fetch('http://localhost:8000/get_trends/?platform=twitter');
+  //        const data = await response.json();
+  //        console.log("data", data);
+  //        console.log("data twitter", data.twitter);
+  //        setTrends(data || []);
+  //        console.log("trends", trends)
+  //      } catch (error) {
+  //        console.error('Error fetching trends:', error);
+  //      }
+  //    };
+  //    fetchTrends();
+  //  }, []);
 
   /* Filters the trends array to include only trends whose title contains the search term */
   // const filteredTrends = trends.filter(trend => trend.title.toLowerCase().includes(searchTerm.toLowerCase()));
@@ -143,8 +192,6 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
       ) : (
         <h1>{socialMedia}</h1>
       )}
-
-
 
       <div className="trending-posts">
         <h2>Trending Posts</h2>
@@ -160,9 +207,12 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
         <StatCard title = "Clicks" value={1800} change={100}></StatCard>
       </div>
       <div className="trending-cards">
-        <p>Hello</p>
-        {trends.map((overview, index) => (
-          <TrendingCard key={index} {...trend} searchTerm={searchTerm} />
+        {filteredTrends.map((trend, index) => (
+          <TrendingCard key={index} {...trend} 
+          searchTerm={searchTerm}
+          category={trend.category.split(',')} // Split categories into an array
+          safetyCategories={trend.safetyCategories || []} // Pass safety categories
+           />
         ))}
       </div>
     </div>
