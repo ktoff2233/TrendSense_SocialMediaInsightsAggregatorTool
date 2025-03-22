@@ -89,12 +89,43 @@
 .trending-card:active {
   transform: scale(1.05);
 }
-.category{
-  border-radius: 20px;
-  background-color:rgb(186, 255, 204);
-  padding-top: 2px;
-  border: white;
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
 }
-.category:hover{
+
+.category {
+  border-radius: 20px;
+  background-color: rgb(186, 255, 204);
+  padding: 5px 10px;
+  border: white;
+  font-size: 12px;
   cursor: pointer;
+}
+
+.category:hover {
+  background-color: rgb(150, 230, 180);
+}
+
+.safety-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.safety-category {
+  border-radius: 20px;
+  background-color: rgb(255, 204, 204);
+  padding: 5px 10px;
+  border: none;
+  font-size: 12px;
+  color: red;
+  cursor: pointer;
+}
+
+.safety-category:hover {
+  background-color: rgb(255, 180, 180);
 }
