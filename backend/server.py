@@ -112,6 +112,7 @@ def get_trends(
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+# TODO needs to be updated to new format
 @app.get("update_database/")
 def update_database():
     try:
