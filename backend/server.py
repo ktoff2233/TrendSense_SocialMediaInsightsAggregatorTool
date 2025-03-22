@@ -1,137 +1,167 @@
 import sys, os, json
-from fastapi import FastAPI, HTTPException, Query
+from datetime import datetime, timedelta
+from fastapi import FastAPI, HTTPException, Query, Depends
 from pydantic import BaseModel
+import mysql.connector
+from apscheduler.schedulers.background import BackgroundScheduler
+from database import get_trend_by_platform_date, insert_twitter_trend_data, insert_trending_content_summary, get_db
+import calendar
 
-# Add the path to the large_language_models module
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'large_language_models')))
-# Import AIModel class
+
+# Add paths to necessary modules
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "large_language_models")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "scraping")))
 # from large_language_models import text_analysis           # IntelliJ
 import text_analysis                                        # VSCode
-
-# Add the path to the Scraping module
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'scraping')))
-# Import twitter API
 # from scraping.twitter import TwitterAPI                   # IntelliJ    
 from twitter import TwitterAPI                              # VSCode
 
-# Initialize FastAPI app
+#---------------------------------------------------------------
+# Server Configuration
+#---------------------------------------------------------------
 app = FastAPI()
 
-# Load AI model instance with default parameters
+# Initialize AI Model and Twitter API
 ai_model = text_analysis.AIModel() 
-
-# Load TwitterAPI instance with default parameters
 twitter_api = TwitterAPI()
 
-# Define request body models for the API
+#---------------------------------------------------------------
+# Request Body Models
+#---------------------------------------------------------------
 class PromptRequest(BaseModel):
+    """Define request body models for the API"""
     prompt: str  # User input prompt for analysis
-
 class ContentRequest(BaseModel):
     content: str  # Content that might be scraped or passed directly
 
-# Root route to avoid 404 errors when visiting the base URL
+#---------------------------------------------------------------
+# API Endpoints: 
+#---------------------------------------------------------------
 @app.get("/")
 def read_root():
+    """Root endpoint for the API"""
     return {"message": "Welcome to the AI Analysis API!"}
 
-# Retrieves saved trends already pulled from social media platforms during
-# the last update call.
-# Parameters:
-#               platform: Optional parameter to filter trends by social media platform
-# Returns:
-#               JSON object containing the trends for the specified platform or all platforms
-#               if no platform is specified
-# Sample Call: http://127.0.0.1:8000/get_trends/?platform=twitter
 @app.get("/get_trends/")
-def get_trends(platform: str = Query(None, description="Optional social media platform to filter trends")):
-    # TODO: Modify the endpoint to retrieve data from database instead of file
-    # TODO: Modify endpoint to use a 'UserID' parameter to fetch trends for a specific user
+def get_trends(
+    platform: str = Query(None, description="Social media platform to filter trends"),
+    query_limit: int = Query(10, description="Limit the number of trends returned"),
+    time_period: str = Query("daily", description="Retrieve trends within the specified range")
+):
     try:
+        print("Getting Trends...")
+        # Define data range
+        today = datetime.today()
+        current_year = today.year
+        current_month = today.month
+        days_in_month = calendar.monthrange(current_year, current_month)[1]
+        days_in_year = 366 if calendar.isleap(current_year) else 365
+        time_ranges = {"daily":1, "weekly":7, "monthly":days_in_month, "yearly":days_in_year}
+        posts_range = time_ranges[time_period.lower()] if time_period.lower() in time_ranges else 1
+        end_date = datetime.now()
+        start_date = end_date - timedelta(days=posts_range)
 
-        update_trending_tweets()
-
-        with open("data/trends.json", "r") as file:
-            data = json.load(file)
-
-        if platform:
-            if platform in data:
-                return data[platform]
-            else:
-                raise HTTPException(status_code=404, detail="Platform not found")
-
-        return data
+        # Fetch trends using `get_trend_by_platform_date`
+        trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, platform, query_limit)
+        
+        print("Trends are", trends)
+        # Process results into structured response
+        trend_list = []
+        for trend in trends:
+            trend_dict = {
+                "trend_id": trend[0],
+                "trend_name": trend[2],
+                "summary": trend[3],
+                "opportunity": trend[4],
+                "risk": trend[5],
+                "sentiment": trend[6],
+                "branding_strategy": trend[7],
+                "created_at": trend[8],
+                "categories": trend[9].split(",") if trend[9] else [],
+                "safety_categories": trend[10].split(",") if trend[10] else [],
+                "urls": trend[11].split(",") if trend[11] else []
+            }
+            trend_list.append(trend_dict)
+        # for trend in trends:
+        #     platform_name = trend["platform_name"].lower()  # Use platform name as key
+        #     if platform_name not in structured_data:
+        #         structured_data[platform_name] = []  # Initialize list if not exists
+        #
+        #     trend_entry = {
+        #         "trend": trend["summary"],
+        #         "url": trend["content_link"],
+        #         "sentiment": trend["sentiment"],
+        #         "opportunity": trend["opportunity"],
+        #         "risk": trend["risk"],
+        #         "branding_strategy": trend["branding_strategy"],
+        #         # TODO: Add Statistics that gets from the posts with associated trendID
+        #         # "statistics": {
+        #         #     "tweet_volume": trend.get("tweet_volume"),
+        #         #     "favorite_count": trend.get("favourite_count", 0),
+        #         #     "reply_count": trend.get("reply_count", 0),
+        #         #     "retweet_count": trend.get("retweet_count", 0),
+        #         #     "lang": trend.get("lang", "en")
+        #         # },
+        #         "postDate": trend["created_at"].isoformat() if isinstance(trend["created_at"], datetime) else str(trend["created_at"])
+        #     }
+        #     structured_data[platform_name].append(trend_entry)
+        # Save the structured data to a file
+        with open("structured_data.json", "w") as json_file:
+            json.dump(trend_list, json_file, indent=4)
+        return json.dumps(trend_list, indent=4)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-# API endpoint to update trending tweets by calling the TwitterAPI getting
-# the analyses of the tweets saving the results to the data>trends.json file
-# Sample Call: http://
-@app.get("/get_trending_tweets/")
-def update_trending_tweets():
-    # TODO: Modify the function to take social media as a parameter to allow fetching trends from other platforms
+@app.get("update_database/")
+def update_database():
     try:
-        # Call the TwitterAPI to get trending tweets in scraped_data.json
-        twitter_api.update_trending_data(2)
-        with open("data/scraped_data.json", "r") as file:
-                scraped_data = json.load(file)
-
-        # Parse the scraped_data.json file creating the trends.json file from the response of the AI model
-        trends = {
-            "userID": "123", #Default user ID # TODO: Update to user ID parameter
-            "preferenceProfile": "a1b2c3d4", # TODO: Implement preference profile for accounts with overlapping trend preferences
-            "lastUpdated": scraped_data["as_of"],
-            "twitter" : [],
-            "facebook" : [],
-            "instagram" : [],
-            "reddit" : [],
-            "youtube" : []
-        }
-        for trend in scraped_data["trends"]:
+        # Return data from scraping side
+        trends = twitter_api.get_trends(1)
+        for trend in trends["trends"]:
+            # Summarising Top Trending Posts in the Trend
+            aiPrompt = ""
             for post in trend["posts"]:
-                impact = ""
-                opportunity = ""
-                risk = ""
-                if "Impact" in post["ai_summary"]:
-                    impact = post["ai_summary"].split("Impact")[1].split("Opportunities")[0].strip()
-                if "Opportunities" in post["ai_summary"]:
-                    opportunity = post["ai_summary"].split("Opportunities")[1].split("Risks")[0].strip()
-                if "Risks" in post["ai_summary"]:
-                    risk = post["ai_summary"].split("Risks")[1].strip()
-                new_post = {
-                    "trend": trend["name"],
-                    "url": trend["url"],
-                    "query": trend["query"],
-                    "tweetID": "123456789",
-                    "userID": "123456789",
-                    "title": "Demo Title", # TODO: Update scraping code to include title in scraped content
-                    "postDate": "2025-03-01T00:00:00Z", # TODO: Update scraping code to include post date in scraped content
-                    "full_text": post["full_text"],
-                    "ai_summary": impact,
-                    "sentiment": "positive", # TODO: Get sentiment analysis from AI model
-                    "rating" : 4.5, # TODO: Get from AI model
-                    "opportunity": opportunity,
-                    "risk": risk,
-                    "statistics" : {
-                        "tweet_volume": trend["tweet_volume"],
-                        "favorite_count": post["favorite_count"],
-                        "reply_count": post["reply_count"],
-                        "retweet_count": post["retweet_count"],
-                        "lang": post["lang"]
-                    }
-                }
-                trends["twitter"].append(new_post)
-
-        # Save the trends to the trends.json file
-        with open("data/trends.json", "w") as file:
-            json.dump(trends, file, indent=4)
-        return trends
+                aiPrompt += post["full_text"] + " "
+            aiSummary = ai_model.generate_content_analysis(aiPrompt)
+            
+            # Extract opportunity, risk, sentimanet and branding strategy from AI summary
+            safetyCategory = aiSummary.split("SafetyCategory")[1].strip() if "SafetyCategory" in aiSummary else ""
+            generalImpact = aiSummary.split("GeneralImpact")[1].strip() if "Impact" in aiSummary else ""
+            opportunity = aiSummary.split("Opportunities")[1].strip() if "Opportunities" in aiSummary else ""
+            risk = aiSummary.split("Risks")[1].strip() if "Risks" in aiSummary else ""
+            sentiment = aiSummary.split("Sentiment")[1].strip() if "Sentiment" in aiSummary else ""
+            brandingStrategy = aiSummary.split("GeneralBrandingStrategy")[1].strip() if "GeneralBrandingStrategy" in aiSummary else ""
+            aiSummary = aiSummary.split("Summary")[0].strip() if "Summary" in aiSummary else aiSummary
+            
+            # Insert trend into Database
+            trend_id = insert_trending_content_summary(next(get_db()), 
+                                                       1, 
+                                                       trend["name"], 
+                                                       aiSummary, 
+                                                       opportunity, 
+                                                       risk, 
+                                                       sentiment, 
+                                                       brandingStrategy, 
+                                                       trend["url"])
+            if not trend_id:
+                print("Failed to insert the trend.")
+                return None
+            # Insert posts for trend into database
+            for post in trend["posts"]:
+                insert_twitter_trend_data(
+                    next(get_db()), 
+                    trend_id, 
+                    post["full_text"], 
+                    post["favorite_count"], 
+                    post["reply_count"], 
+                    post["retweet_count"], 
+                    post["lang"])
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-# API endpoint to analyse content (for direct user input prompt)
 @app.post("/analyse_user_prompt/")
 async def analyse_prompt(request: PromptRequest):
+    """API endpoint to analyse content (for direct user input prompt)"""
     try:
         # Call the AI model to generate content analysis based on the user prompt
         result = ai_model.generate_content_analysis(request.prompt)
@@ -139,9 +169,9 @@ async def analyse_prompt(request: PromptRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-# API endpoint to analyse content (for scraped or backend data)
 @app.post("/analyse_content/")
 async def analyse_content(request: ContentRequest):
+    """API endpoint to analyse content (for scraped or backend data)"""
     try:
         # Call the AI model to generate content analysis based on the scraped data
         result = ai_model.generate_content_analysis(request.content)
@@ -149,9 +179,9 @@ async def analyse_content(request: ContentRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-# Combine both endpoints into one
 @app.post("/analyse/")
 async def analyse(request: ContentRequest = None, prompt_request: PromptRequest = None):
+    """Combine both endpoints into one"""
     try:
         # If content is passed (from scraping)
         if request and request.content:
@@ -166,5 +196,15 @@ async def analyse(request: ContentRequest = None, prompt_request: PromptRequest 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+#---------------------------------------------------------------
+# Scheduler Configuration
+#---------------------------------------------------------------
+# Configure Scheduler for periodic database updates
+# scheduler = BackgroundScheduler()
+# update_times = [6, 12, 8, 23]
+# for hour in update_times:
+#     scheduler.add_job(update_database, 'cron', hour=hour)
+# scheduler.start()
 
-update_trending_tweets()
+#---------------------------------------------------------------
+#---------------------------------------------------------------

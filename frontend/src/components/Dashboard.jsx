@@ -183,7 +183,7 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
   //  }, []);
 
   /* Filters the trends array to include only trends whose title contains the search term */
-  const filteredTrends = trends.filter(trend => trend.title.toLowerCase().includes(searchTerm.toLowerCase()));
+  // const filteredTrends = trends.filter(trend => trend.title.toLowerCase().includes(searchTerm.toLowerCase()));
 
   return (
     <div className="dashboard">
