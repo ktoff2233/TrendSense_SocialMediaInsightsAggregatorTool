@@ -42,7 +42,7 @@ class AIModel:
 
     def generate_content_analysis(self, content_arr: list, prompts: list=default_prompts, log: bool=False):
         """
-        Queries the model with a series of prompts relating to the input content
+        Queries the model with a series of prompts relating to the input content.
         
         Args:
             self: AIModel ref

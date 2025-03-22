@@ -64,6 +64,18 @@ def check_mime(mime: str) -> bool:
     return False
 
 def convert_contents(client: genai.Client, content_arr: list):
+    """
+        Converts different forms of content into data the AI model can understand.
+        Note that only one YouTube url can be used in a request, any additional
+        YouTube urls will be skipped.
+        
+        Args:
+            self: AIModel ref
+            content_arr: List of text and/or valid urls to images/videos
+        
+        Returns:
+            Content: Contains parts that correspond to the input content
+    """
     contents = types.Content()
     contents.parts = []
     yt_video_uploaded = False # Only 1 yt video per request
