@@ -4,8 +4,7 @@ from fastapi import FastAPI, HTTPException, Query, Depends
 from pydantic import BaseModel
 import mysql.connector
 from apscheduler.schedulers.background import BackgroundScheduler
-from db_operations import get_trend_by_platform_date, insert_twitter_trend_data, insert_trending_content_summary
-from database import get_db
+from database import get_trend_by_platform_date, insert_twitter_trend_data, insert_trending_content_summary, get_db
 import calendar
 
 
@@ -45,7 +44,7 @@ def read_root():
 
 @app.get("/get_trends/")
 def get_trends(
-    platform: str = Query(None, description="Optional social media platform to filter trends"),
+    platform: str = Query(None, description="Social media platform to filter trends"),
     query_limit: int = Query(10, description="Limit the number of trends returned"),
     time_period: str = Query("daily", description="Retrieve trends within the specified range")
 ):
@@ -67,34 +66,49 @@ def get_trends(
         
         print("Trends are", trends)
         # Process results into structured response
-        structured_data = {}
+        trend_list = []
         for trend in trends:
-            platform_name = trend["platform_name"].lower()  # Use platform name as key
-            if platform_name not in structured_data:
-                structured_data[platform_name] = []  # Initialize list if not exists
-        
-            trend_entry = {
-                "trend": trend["summary"],
-                "url": trend["content_link"],
-                "sentiment": trend["sentiment"],
-                "opportunity": trend["opportunity"],
-                "risk": trend["risk"],
-                "branding_strategy": trend["branding_strategy"],
-                # TODO: Add Statistics that gets from the posts with associated trendID
-                # "statistics": {
-                #     "tweet_volume": trend.get("tweet_volume"),
-                #     "favorite_count": trend.get("favourite_count", 0),
-                #     "reply_count": trend.get("reply_count", 0),
-                #     "retweet_count": trend.get("retweet_count", 0),
-                #     "lang": trend.get("lang", "en")
-                # },
-                "postDate": trend["created_at"].isoformat() if isinstance(trend["created_at"], datetime) else str(trend["created_at"])
+            trend_dict = {
+                "trend_id": trend[0],
+                "trend_name": trend[2],
+                "summary": trend[3],
+                "opportunity": trend[4],
+                "risk": trend[5],
+                "sentiment": trend[6],
+                "branding_strategy": trend[7],
+                "created_at": trend[8],
+                "categories": trend[9].split(",") if trend[9] else [],
+                "safety_categories": trend[10].split(",") if trend[10] else [],
+                "urls": trend[11].split(",") if trend[11] else []
             }
-            structured_data[platform_name].append(trend_entry)
+            trend_list.append(trend_dict)
+        # for trend in trends:
+        #     platform_name = trend["platform_name"].lower()  # Use platform name as key
+        #     if platform_name not in structured_data:
+        #         structured_data[platform_name] = []  # Initialize list if not exists
+        #
+        #     trend_entry = {
+        #         "trend": trend["summary"],
+        #         "url": trend["content_link"],
+        #         "sentiment": trend["sentiment"],
+        #         "opportunity": trend["opportunity"],
+        #         "risk": trend["risk"],
+        #         "branding_strategy": trend["branding_strategy"],
+        #         # TODO: Add Statistics that gets from the posts with associated trendID
+        #         # "statistics": {
+        #         #     "tweet_volume": trend.get("tweet_volume"),
+        #         #     "favorite_count": trend.get("favourite_count", 0),
+        #         #     "reply_count": trend.get("reply_count", 0),
+        #         #     "retweet_count": trend.get("retweet_count", 0),
+        #         #     "lang": trend.get("lang", "en")
+        #         # },
+        #         "postDate": trend["created_at"].isoformat() if isinstance(trend["created_at"], datetime) else str(trend["created_at"])
+        #     }
+        #     structured_data[platform_name].append(trend_entry)
         # Save the structured data to a file
-        with open("structured_data2.json", "w") as json_file:
-            json.dump(structured_data, json_file, indent=4)
-        return json.dumps(structured_data, indent=4)
+        with open("structured_data.json", "w") as json_file:
+            json.dump(trend_list, json_file, indent=4)
+        return json.dumps(trend_list, indent=4)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
