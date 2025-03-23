@@ -44,7 +44,7 @@ def read_root():
 
 @app.get("/get_trends/")
 def get_trends(
-    platform: str = Query(None, description="Social media platform to filter trends"),
+    platform: str = Query("Twitter", description="Social media platform to filter trends"),
     query_limit: int = Query(10, description="Limit the number of trends returned"),
     time_period: str = Query("daily", description="Retrieve trends within the specified range")
 ):
@@ -62,7 +62,7 @@ def get_trends(
         start_date = end_date - timedelta(days=posts_range)
 
         # Fetch trends using `get_trend_by_platform_date`
-        trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, platform, query_limit)
+        trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, platform.capitalize(), query_limit)
         
         print("Trends are", trends)
         # Process results into structured response
