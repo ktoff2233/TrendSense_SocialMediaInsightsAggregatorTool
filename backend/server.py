@@ -6,6 +6,8 @@ import mysql.connector
 from apscheduler.schedulers.background import BackgroundScheduler
 from database import get_trend_by_platform_date, insert_twitter_trend_data, insert_trending_content_summary, get_db
 import calendar
+import uvicorn
+from fastapi.middleware.cors import CORSMiddleware
 
 
 # Add paths to necessary modules
@@ -24,7 +26,14 @@ app = FastAPI()
 # Initialize AI Model and Twitter API
 ai_model = text_analysis.AIModel() 
 twitter_api = TwitterAPI()
-
+origins = ["http://localhost:3000"]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 #---------------------------------------------------------------
 # Request Body Models
 #---------------------------------------------------------------
