@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import '../styles/TrendingCard.css';
 import '../styles/Modal.css';
 import Popup from './Popup';
-export const TrendingCard = ({ title, rating, opportunity, risk, searchTerm, category, safetyCategories = [], url, post_date, ai_summary }) => {
+export const TrendingCard = ({ trendId, title, rating, opportunity, risk, searchTerm, category, safetyCategories = [], url, post_date, ai_summary }) => {
   
   // Function to highlight the search term in the title
   const highlightSearchTerm = (text) => {
