@@ -417,6 +417,37 @@ def get_all_safety_categories(db: Session):
         print(f"Error during database operation: {str(e)}")
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
+
+def get_all_trend_categories(db: Session, start_date,end_date, query_limit: int = 10):
+    try:
+        start_date_format = start_date.strftime('%Y-%m-%d')
+        end_date_format = end_date.strftime('%Y-%m-%d')
+        get_trend_categories_query = """
+        SELECT 
+        tc.trend_id,
+        GROUP_CONCAT(DISTINCT c.category_name) AS categories
+        FROM TrendCategories tc
+        JOIN Categories c ON tc.category_id = c.category_id
+        JOIN AITrendResponses ait ON tc.trend_id = ait.trend_id
+        WHERE ait.created_at BETWEEN :start_date AND :end_date
+        GROUP BY tc.trend_id
+        """.strip()
+        if query_limit > 0:
+            get_trend_categories_query += " LIMIT :query_limit"
+        get_trend_categories_query += ";"
+        result = db.execute(text(get_trend_categories_query), {
+            'start_date': start_date_format,
+            'end_date': end_date_format,
+            'query_limit': query_limit  # Pass the limit as a parameter
+        })
+
+        trends = result.fetchall()
+
+        return trends
+    except SQLAlchemyError as e:
+        print(f"Error during database operation: {str(e)}")
+    except Exception as e:
+        print(f"Unexpected error: {str(e)}")
 # start_date = datetime.now() - timedelta(days=10)
 # end_date = datetime.now()
 # trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 2)
@@ -432,3 +463,6 @@ def get_all_safety_categories(db: Session):
 # end_date = datetime.now()
 # trend_data = get_twitter_trend_data(next(get_db()), start_date, end_date)
 # print(trend_data)
+# start_date = datetime.now() - timedelta(days=30)
+# end_date = datetime.now()
+# print(get_all_trend_categories(next(get_db()), start_date, end_date, 10))

@@ -4,7 +4,8 @@ from fastapi import FastAPI, HTTPException, Query, Depends
 from pydantic import BaseModel
 import mysql.connector
 #from apscheduler.schedulers.background import BackgroundScheduler
-from database import get_trend_by_platform_date, insert_twitter_trend_data, insert_trending_content_summary, get_db, get_twitter_trend_data
+#from database import get_trend_by_platform_date, insert_twitter_trend_data, insert_trending_content_summary, get_db, get_twitter_trend_data
+from database import *
 import calendar
 import uvicorn
 from fastapi.middleware.cors import CORSMiddleware
@@ -120,7 +121,6 @@ def get_twitter_data(    query_limit: int = 10,
 
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
-        print(start_date, end_date)
         trends = get_twitter_trend_data(next(get_db()), start_date, end_date, int(query_limit))
         if not trends:
             return []
@@ -135,12 +135,38 @@ def get_twitter_data(    query_limit: int = 10,
                 "reply_count": trend[3],
                 "retweet_count": trend[4],
                 "tweet_language": trend[5],
-                "tweet_creation_date": trend[6],
+                "tweet_creation_date": trend[6]
             }
             trend_list.append(trend_dict)
         return trend_list
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+@app.get("get_trend_categories")
+def get_trend_categories(    query_limit: int = 10,
+                         time_period: str = Query("daily", description="Retrieve trends within the specified range")):
+    try:
+        print("Getting Trends...")
+
+        end_date = datetime.now()
+        start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
+        trends = get_all_trend_categories(next(get_db()), start_date, end_date, int(query_limit))
+        if not trends:
+            return []
+        print("Trends are", trends)
+        # Process results into structured response
+        trend_list = []
+        for trend in trends:
+            trend_dict = {
+                "trend_id": trend[0],
+                "categories": trend[1]
+            }
+            trend_list.append(trend_dict)
+        return trend_list
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+
 
 def get_post_range(time_period: str = Query("daily", description="Retrieve trends within the specified range")):
     # Define data range
@@ -257,3 +283,6 @@ def get_post_range(time_period: str = Query("daily", description="Retrieve trend
 # # trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 2)
 # # print(f"Raw database trends: {trends}")  # Debugging lin
 # print(get_twitter_data(time_period="monthly"))
+# start_date = datetime.now() - timedelta(days=30)
+# end_date = datetime.now()
+# print(get_trend_categories(time_period="monthly"))
