@@ -52,8 +52,8 @@ function App() {
           </div>
         </>
           }
-        
           </>)
+
           :(
           <Outlet/>
         )}
