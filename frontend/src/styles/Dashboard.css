@@ -70,7 +70,9 @@
     bottom: 5%;
     border-radius: 25px; 
     overflow: hidden;
-
+  }
+  .assistant-box:hover{
+    cursor: pointer;
   }
   .assistant-text{
     text-align: center;
@@ -81,7 +83,11 @@
     transform: scale(1.75);
     transform-origin: center;
   }
+  .assistant-text:hover{
+    cursor: pointer;
+  }
   .chat-box {
+    min-height: 700px;
     position: fixed;
     bottom: 150px;
     right: 3%;
@@ -130,13 +136,13 @@
   
   .chat-input-area {
     display: flex;
-    padding: 10px;
+    padding: 20px;
     border-top: 1px solid #ddd;
   }
   
   .chat-input-area input {
     flex-grow: 1;
-    padding: 6px 10px;
+    padding: 10px 10px;
     border: 1px solid #ccc;
     border-radius: 5px;
   }
