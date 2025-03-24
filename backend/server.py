@@ -117,7 +117,7 @@ def get_trends(
         # Save the structured data to a file
         with open("structured_data.json", "w") as json_file:
             json.dump(trend_list, json_file, indent=4)
-        return json.dumps(trend_list, indent=4)
+        return trend_list
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
