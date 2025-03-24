@@ -4,7 +4,7 @@ from fastapi import FastAPI, HTTPException, Query, Depends
 from pydantic import BaseModel
 import mysql.connector
 #from apscheduler.schedulers.background import BackgroundScheduler
-from database import get_trend_by_platform_date, insert_twitter_trend_data, insert_trending_content_summary, get_db
+from database import get_trend_by_platform_date, insert_twitter_trend_data, insert_trending_content_summary, get_db, get_twitter_trend_data
 import calendar
 import uvicorn
 from fastapi.middleware.cors import CORSMiddleware
@@ -59,16 +59,8 @@ def get_trends(
 ):
     try:
         print("Getting Trends...")
-        # Define data range
-        today = datetime.today()
-        current_year = today.year
-        current_month = today.month
-        days_in_month = calendar.monthrange(current_year, current_month)[1]
-        days_in_year = 366 if calendar.isleap(current_year) else 365
-        time_ranges = {"daily":1, "weekly":7, "monthly":days_in_month, "yearly":days_in_year}
-        posts_range = time_ranges[time_period.lower()] if time_period.lower() in time_ranges else 1
         end_date = datetime.now()
-        start_date = end_date - timedelta(days=posts_range)
+        start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
 
         # Fetch trends using `get_trend_by_platform_date`
         trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, platform.capitalize(), query_limit)
@@ -120,7 +112,46 @@ def get_trends(
         return trend_list
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+@app.get("get_twitter_trend_data")
+def get_twitter_data(    query_limit: int = 10,
+                               time_period: str = Query("daily", description="Retrieve trends within the specified range")):
+    try:
+        print("Getting Trends...")
 
+        end_date = datetime.now()
+        start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
+        print(start_date, end_date)
+        trends = get_twitter_trend_data(next(get_db()), start_date, end_date, int(query_limit))
+        if not trends:
+            return []
+        print("Trends are", trends)
+        # Process results into structured response
+        trend_list = []
+        for trend in trends:
+            trend_dict = {
+                "trend_id": trend[0],
+                "tweet_name": trend[1],
+                "favourite_count": trend[2],
+                "reply_count": trend[3],
+                "retweet_count": trend[4],
+                "tweet_language": trend[5],
+                "tweet_creation_date": trend[6],
+            }
+            trend_list.append(trend_dict)
+        return trend_list
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+def get_post_range(time_period: str = Query("daily", description="Retrieve trends within the specified range")):
+    # Define data range
+    today = datetime.today()
+    current_year = today.year
+    current_month = today.month
+    days_in_month = calendar.monthrange(current_year, current_month)[1]
+    days_in_year = 366 if calendar.isleap(current_year) else 365
+    time_ranges = {"daily":1, "weekly":7, "monthly":days_in_month, "yearly":days_in_year}
+    posts_range = time_ranges[time_period.lower()] if time_period.lower() in time_ranges else 1
+    return posts_range
 # TODO needs to be updated to new format
 # @app.get("update_database/")
 # def update_database():
@@ -218,8 +249,11 @@ def get_trends(
 
 # ---------------------------------------------------------------
 # ---------------------------------------------------------------
+
+
 # start_date = datetime.now() - timedelta(days=10)
 # print(start_date)
 # end_date = datetime.now()
-# trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 2)
-# print(f"Raw database trends: {trends}")  # Debugging lin
+# # trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 2)
+# # print(f"Raw database trends: {trends}")  # Debugging lin
+# print(get_twitter_data(time_period="monthly"))
