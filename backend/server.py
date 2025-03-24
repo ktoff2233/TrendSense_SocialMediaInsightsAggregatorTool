@@ -164,6 +164,29 @@ def get_trend_categories(    query_limit: int = 10,
         return trend_list
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+@app.get("get_trend_safety_categories")
+def get_trend_safety_categories(    query_limit: int = 10,
+                             time_period: str = Query("daily", description="Retrieve trends within the specified range")):
+    try:
+        print("Getting Trends...")
+
+        end_date = datetime.now()
+        start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
+        trends = get_all_trend_safety_categories(next(get_db()), start_date, end_date, int(query_limit))
+        if not trends:
+            return []
+        print("Trends are", trends)
+        # Process results into structured response
+        trend_list = []
+        for trend in trends:
+            trend_dict = {
+                "trend_id": trend[0],
+                "safety_categories": trend[1]
+            }
+            trend_list.append(trend_dict)
+        return trend_list
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 
@@ -283,6 +306,6 @@ def get_post_range(time_period: str = Query("daily", description="Retrieve trend
 # # trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 2)
 # # print(f"Raw database trends: {trends}")  # Debugging lin
 # print(get_twitter_data(time_period="monthly"))
-# start_date = datetime.now() - timedelta(days=30)
-# end_date = datetime.now()
-# print(get_trend_categories(time_period="monthly"))
+start_date = datetime.now() - timedelta(days=30)
+end_date = datetime.now()
+print(get_trend_safety_categories(time_period="monthly"))
