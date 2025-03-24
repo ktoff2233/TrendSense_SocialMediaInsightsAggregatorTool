@@ -306,6 +306,6 @@ def get_post_range(time_period: str = Query("daily", description="Retrieve trend
 # # trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 2)
 # # print(f"Raw database trends: {trends}")  # Debugging lin
 # print(get_twitter_data(time_period="monthly"))
-start_date = datetime.now() - timedelta(days=30)
-end_date = datetime.now()
-print(get_trend_safety_categories(time_period="monthly"))
+# start_date = datetime.now() - timedelta(days=30)
+# end_date = datetime.now()
+# print(get_trend_safety_categories(time_period="monthly"))
