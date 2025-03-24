@@ -3,23 +3,29 @@ import TrendingCard from './TrendingCard';
 import '../styles/Dashboard.css';
 import { useParams } from 'react-router-dom';
 
-function StatCard({ title, value, change }) {
-  const growth = value !== 0 ? ((change / value) * 100).toFixed(2) : 0;
-  const growthSymbol = change >= 0 ? "↑" : "↓";
-
-  return (
-    <div className="stat-card">
-      <span>{title}</span>
-      <h3>{value.toLocaleString()}</h3>
-      <span className="growth">
-        {change.toLocaleString()} {growthSymbol} {Math.abs(growth)}%
-      </span>
-    </div>
-  );
-}
-
+import StatCard from './StatCard';
 
 const Dashboard = ({ searchTerm, socialMedia }) => {
+// state tracking for chatbox
+const [openChat,setOpenChat] = useState(false);
+const [chatInput, setChatInput] = useState('');
+const [chatMessages, setChatMessages] = useState([]);
+
+const handleSendMessage = () => {
+  if (chatInput.trim() === '') return;
+
+  setChatMessages(prev => [...prev, { sender: 'user', text: chatInput }]);
+  setChatInput(''); // clear input
+
+  // Simulate AI response (Replace with an API call)
+  setTimeout(() => {
+    setChatMessages(prev => [...prev, { sender: 'ai', text: "Thanks for your message!" }]);
+  }, 500);
+};
+// clear inputs
+const clearChat = () => {
+  setChatMessages([]);
+};
 
   let overview = [
     {
@@ -207,15 +213,13 @@ switch(socialMedia){
   //  }, []);
 
   /* Filters the trends array to include only trends whose title contains the search term */
-  const filteredTrends = trends.filter(trend => trend.title.toLowerCase().includes(searchTerm.toLowerCase()));
+  const filteredTrends = trends.filter(trend =>
+     trend.title.toLowerCase().includes(searchTerm.toLowerCase())
+    );
 
   return (
     <div className="dashboard">
-      {socialMedia == null ? (
-        <h1>Hi Group 20!</h1>
-      ) : (
-        <h1>{socialMedia}</h1>
-      )}
+      {socialMedia == null ? (<h1>Hi Group 20!</h1>) : (<h1>{socialMedia}</h1>)}
 
       <div className="trending-posts">
         <h2>Trending Posts</h2>
@@ -239,6 +243,37 @@ switch(socialMedia){
            />
         ))}
       </div>
+
+      {/* Assistant Button */}
+      <div className='assistant-box' onClick={() => setOpenChat(prev => !prev)}>
+        <p className="assistant-text">
+        {openChat ? 'X' : 'TS'}
+          </p>
+      </div>
+
+      {openChat && (
+      <div className="chat-box">
+        <div className="chat-header">AI Assistant
+        <button className="clear-btn" onClick={clearChat}>Clear</button>
+        </div>
+        <div className="chat-body">
+          {chatMessages.map((msg, index) => (
+          <p key={index} className={msg.sender === 'user' ? 'user-msg' : 'ai-msg'}>
+            {msg.text}
+          </p>
+        ))}
+      </div>
+      <div className="chat-input-area">
+        <input
+          type="text"
+          value={chatInput}
+          onChange={(e) => setChatInput(e.target.value)}
+          placeholder="Type a message..."
+        />
+        <button onClick={handleSendMessage}>Send</button>
+      </div>
+    </div>
+  )}
     </div>
   );
 };

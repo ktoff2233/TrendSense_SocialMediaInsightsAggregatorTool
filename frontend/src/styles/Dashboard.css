@@ -61,3 +61,104 @@
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 20px;
   }
+  .assistant-box{
+    background-color: #4caf50;
+    min-height: 65px;
+    min-width: 65px;
+    position: fixed;
+    right: 3%; 
+    bottom: 5%;
+    border-radius: 25px; 
+    overflow: hidden;
+
+  }
+  .assistant-text{
+    text-align: center;
+    font-family:Tahoma;
+    text-shadow: #333;
+    font-weight: bold;
+    color: rgb(54, 60, 59);
+    transform: scale(1.75);
+    transform-origin: center;
+  }
+  .chat-box {
+    position: fixed;
+    bottom: 150px;
+    right: 3%;
+    width: 400px;
+    max-height: 700px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    z-index: 1000;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .chat-header {
+    background-color: #4caf50;
+    color: white;
+    padding: 10px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+  }
+  .clear-btn {
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 12px;
+    margin-left: auto;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+
+  .clear-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  
+  .chat-body {
+    padding: 10px;
+    flex-grow: 1;
+    overflow-y: auto;
+    font-size: 14px;
+  }
+  
+  .chat-input-area {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+  }
+  
+  .chat-input-area input {
+    flex-grow: 1;
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  .chat-input-area button {
+    margin-left: 8px;
+    background-color: #4caf50;
+    border: none;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .user-msg {
+    text-align: right;
+    color: #333;
+    margin: 4px 0;
+  }
+  
+  .ai-msg {
+    text-align: left;
+    color: #4caf50;
+    margin: 4px 0;
+  }
