@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String, Text, ForeignKey, Date, TIMESTAMP
 from sqlalchemy.orm import relationship
-from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import declarative_base
 from datetime import datetime, timezone
 from sqlalchemy.sql.functions import current_date
 Base = declarative_base()
@@ -117,8 +117,7 @@ class TwitterPostVolume(Base):
 
 class TrendUrl(Base):
     __tablename__ = 'TrendUrls'
-
     trend_id = Column(Integer, ForeignKey('AITrendResponses.trend_id'), primary_key=True)
-    trend_url = Column(Text, primary_key=True)
+    trend_url = Column(Text,primary_key=True)
 
     trend = relationship("AITrendResponse", back_populates="trend_urls")

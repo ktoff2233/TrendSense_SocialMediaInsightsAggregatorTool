@@ -104,10 +104,10 @@ class YouTubeAPI:
             json.dump(self.videos_data, f, indent=4)
 
 
-if __name__ == "__main__":
-    yt_api = YouTubeAPI()
-    yt_api.get_trend_video_ids()
-    yt_api.download_trending_videos_data()
+# if __name__ == "__main__":
+#     # yt_api = YouTubeAPI()
+    # yt_api.get_trend_video_ids()
+    # yt_api.download_trending_videos_data()
     #print(yt_api.trending_video_ids)
     #print(yt_api.get_video_data('kJQP7kiw5Fk'))
     #for videoId in yt_api.trending_video_ids:
