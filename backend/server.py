@@ -3,29 +3,29 @@ from datetime import datetime, timedelta
 from fastapi import FastAPI, HTTPException, Query, Depends
 from pydantic import BaseModel
 import mysql.connector
-from apscheduler.schedulers.background import BackgroundScheduler
+#from apscheduler.schedulers.background import BackgroundScheduler
 from database import get_trend_by_platform_date, insert_twitter_trend_data, insert_trending_content_summary, get_db
 import calendar
 import uvicorn
 from fastapi.middleware.cors import CORSMiddleware
-
-
-# Add paths to necessary modules
+#
+#
+# # Add paths to necessary modules
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "large_language_models")))
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "scraping")))
-# from large_language_models import text_analysis           # IntelliJ
+#sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "scraping")))
+#from large_language_models import text_analysis           # IntelliJ)
 import text_analysis                                        # VSCode
-# from scraping.twitter import TwitterAPI                   # IntelliJ    
-from twitter import TwitterAPI                              # VSCode
+# from scraping.twitter import TwitterAPI                   # IntelliJ
+# from twitter import TwitterAPI                              # VSCode
 
-#---------------------------------------------------------------
+# ---------------------------------------------------------------
 # Server Configuration
-#---------------------------------------------------------------
+# ---------------------------------------------------------------
 app = FastAPI()
 
 # Initialize AI Model and Twitter API
-ai_model = text_analysis.AIModel() 
-twitter_api = TwitterAPI()
+ai_model = text_analysis.AIModel()
+# twitter_api = TwitterAPI()
 origins = ["http://localhost:3000"]
 app.add_middleware(
     CORSMiddleware,
@@ -42,10 +42,10 @@ class PromptRequest(BaseModel):
     prompt: str  # User input prompt for analysis
 class ContentRequest(BaseModel):
     content: str  # Content that might be scraped or passed directly
-
-#---------------------------------------------------------------
-# API Endpoints: 
-#---------------------------------------------------------------
+#
+# ---------------------------------------------------------------
+# API Endpoints:
+# ---------------------------------------------------------------
 @app.get("/")
 def read_root():
     """Root endpoint for the API"""
@@ -72,7 +72,7 @@ def get_trends(
 
         # Fetch trends using `get_trend_by_platform_date`
         trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, platform.capitalize(), query_limit)
-        
+
         print("Trends are", trends)
         # Process results into structured response
         trend_list = []
@@ -122,93 +122,93 @@ def get_trends(
         raise HTTPException(status_code=500, detail=str(e))
 
 # TODO needs to be updated to new format
-@app.get("update_database/")
-def update_database():
-    try:
-        # Return data from scraping side
-        trends = twitter_api.get_trends(1)
-        for trend in trends["trends"]:
-            # Summarising Top Trending Posts in the Trend
-            aiPrompt = ""
-            for post in trend["posts"]:
-                aiPrompt += post["full_text"] + " "
-            aiSummary = ai_model.generate_content_analysis(aiPrompt)
-            
-            # Extract opportunity, risk, sentimanet and branding strategy from AI summary
-            safetyCategory = aiSummary.split("SafetyCategory")[1].strip() if "SafetyCategory" in aiSummary else ""
-            generalImpact = aiSummary.split("GeneralImpact")[1].strip() if "Impact" in aiSummary else ""
-            opportunity = aiSummary.split("Opportunities")[1].strip() if "Opportunities" in aiSummary else ""
-            risk = aiSummary.split("Risks")[1].strip() if "Risks" in aiSummary else ""
-            sentiment = aiSummary.split("Sentiment")[1].strip() if "Sentiment" in aiSummary else ""
-            brandingStrategy = aiSummary.split("GeneralBrandingStrategy")[1].strip() if "GeneralBrandingStrategy" in aiSummary else ""
-            aiSummary = aiSummary.split("Summary")[0].strip() if "Summary" in aiSummary else aiSummary
-            
-            # Insert trend into Database
-            trend_id = insert_trending_content_summary(next(get_db()), 
-                                                       1, 
-                                                       trend["name"], 
-                                                       aiSummary, 
-                                                       opportunity, 
-                                                       risk, 
-                                                       sentiment, 
-                                                       brandingStrategy, 
-                                                       trend["url"])
-            if not trend_id:
-                print("Failed to insert the trend.")
-                return None
-            # Insert posts for trend into database
-            for post in trend["posts"]:
-                insert_twitter_trend_data(
-                    next(get_db()), 
-                    trend_id, 
-                    post["full_text"], 
-                    post["favorite_count"], 
-                    post["reply_count"], 
-                    post["retweet_count"], 
-                    post["lang"])
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+# @app.get("update_database/")
+# def update_database():
+#     try:
+#         # Return data from scraping side
+#         trends = twitter_api.get_trends(1)
+#         for trend in trends["trends"]:
+#             # Summarising Top Trending Posts in the Trend
+#             aiPrompt = ""
+#             for post in trend["posts"]:
+#                 aiPrompt += post["full_text"] + " "
+#             aiSummary = ai_model.generate_content_analysis(aiPrompt)
+#
+#             # Extract opportunity, risk, sentimanet and branding strategy from AI summary
+#             safetyCategory = aiSummary.split("SafetyCategory")[1].strip() if "SafetyCategory" in aiSummary else ""
+#             generalImpact = aiSummary.split("GeneralImpact")[1].strip() if "Impact" in aiSummary else ""
+#             opportunity = aiSummary.split("Opportunities")[1].strip() if "Opportunities" in aiSummary else ""
+#             risk = aiSummary.split("Risks")[1].strip() if "Risks" in aiSummary else ""
+#             sentiment = aiSummary.split("Sentiment")[1].strip() if "Sentiment" in aiSummary else ""
+#             brandingStrategy = aiSummary.split("GeneralBrandingStrategy")[1].strip() if "GeneralBrandingStrategy" in aiSummary else ""
+#             aiSummary = aiSummary.split("Summary")[0].strip() if "Summary" in aiSummary else aiSummary
+#
+#             # Insert trend into Database
+#             trend_id = insert_trending_content_summary(next(get_db()),
+#                                                        1,
+#                                                        trend["name"],
+#                                                        aiSummary,
+#                                                        opportunity,
+#                                                        risk,
+#                                                        sentiment,
+#                                                        brandingStrategy,
+#                                                        trend["url"])
+#             if not trend_id:
+#                 print("Failed to insert the trend.")
+#                 return None
+#             # Insert posts for trend into database
+#             for post in trend["posts"]:
+#                 insert_twitter_trend_data(
+#                     next(get_db()),
+#                     trend_id,
+#                     post["full_text"],
+#                     post["favorite_count"],
+#                     post["reply_count"],
+#                     post["retweet_count"],
+#                     post["lang"])
+#     except Exception as e:
+#         raise HTTPException(status_code=500, detail=str(e))
+#
+# @app.post("/analyse_user_prompt/")
+# async def analyse_prompt(request: PromptRequest):
+#     """API endpoint to analyse content (for direct user input prompt)"""
+#     try:
+#         # Call the AI model to generate content analysis based on the user prompt
+#         result = ai_model.generate_content_analysis(request.prompt)
+#         return {"analysis": result}
+#     except Exception as e:
+#         raise HTTPException(status_code=500, detail=str(e))
+#
+# @app.post("/analyse_content/")
+# async def analyse_content(request: ContentRequest):
+#     """API endpoint to analyse content (for scraped or backend data)"""
+#     try:
+#         # Call the AI model to generate content analysis based on the scraped data
+#         result = ai_model.generate_content_analysis(request.content)
+#         return {"analysis": result}
+#     except Exception as e:
+#         raise HTTPException(status_code=500, detail=str(e))
+#
+# @app.post("/analyse/")
+# async def analyse(request: ContentRequest = None, prompt_request: PromptRequest = None):
+#     """Combine both endpoints into one"""
+#     try:
+#         # If content is passed (from scraping)
+#         if request and request.content:
+#             result = ai_model.generate_content_analysis(request.content)
+#         # If prompt is passed (from user input)
+#         elif prompt_request and prompt_request.prompt:
+#             result = ai_model.generate_content_analysis(prompt_request.prompt)
+#         else:
+#             raise HTTPException(status_code=400, detail="Either content or prompt is required")
+#
+#         return {"analysis": result}
+#     except Exception as e:
+#         raise HTTPException(status_code=500, detail=str(e))
 
-@app.post("/analyse_user_prompt/")
-async def analyse_prompt(request: PromptRequest):
-    """API endpoint to analyse content (for direct user input prompt)"""
-    try:
-        # Call the AI model to generate content analysis based on the user prompt
-        result = ai_model.generate_content_analysis(request.prompt)
-        return {"analysis": result}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
-
-@app.post("/analyse_content/")
-async def analyse_content(request: ContentRequest):
-    """API endpoint to analyse content (for scraped or backend data)"""
-    try:
-        # Call the AI model to generate content analysis based on the scraped data
-        result = ai_model.generate_content_analysis(request.content)
-        return {"analysis": result}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
-
-@app.post("/analyse/")
-async def analyse(request: ContentRequest = None, prompt_request: PromptRequest = None):
-    """Combine both endpoints into one"""
-    try:
-        # If content is passed (from scraping)
-        if request and request.content:
-            result = ai_model.generate_content_analysis(request.content)
-        # If prompt is passed (from user input)
-        elif prompt_request and prompt_request.prompt:
-            result = ai_model.generate_content_analysis(prompt_request.prompt)
-        else:
-            raise HTTPException(status_code=400, detail="Either content or prompt is required")
-        
-        return {"analysis": result}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
-
-#---------------------------------------------------------------
+# ---------------------------------------------------------------
 # Scheduler Configuration
-#---------------------------------------------------------------
+# ---------------------------------------------------------------
 # Configure Scheduler for periodic database updates
 # scheduler = BackgroundScheduler()
 # update_times = [6, 12, 8, 23]
@@ -216,5 +216,10 @@ async def analyse(request: ContentRequest = None, prompt_request: PromptRequest 
 #     scheduler.add_job(update_database, 'cron', hour=hour)
 # scheduler.start()
 
-#---------------------------------------------------------------
-#---------------------------------------------------------------
+# ---------------------------------------------------------------
+# ---------------------------------------------------------------
+# start_date = datetime.now() - timedelta(days=10)
+# print(start_date)
+# end_date = datetime.now()
+# trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 2)
+# print(f"Raw database trends: {trends}")  # Debugging lin

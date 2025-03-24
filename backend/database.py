@@ -387,7 +387,7 @@ def get_all_safety_categories(db: Session):
         print(f"Error during database operation: {str(e)}")
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
-# start_date = datetime.now() - timedelta(days=1)
+# start_date = datetime.now() - timedelta(days=10)
 # end_date = datetime.now()
 # trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 2)
 # print(trends)
