@@ -268,6 +268,12 @@ switch(socialMedia){
           type="text"
           value={chatInput}
           onChange={(e) => setChatInput(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault(); // prevents line breaks or form submission
+              handleSendMessage();
+            }
+          }}
           placeholder="Type a message..."
         />
         <button onClick={handleSendMessage}>Send</button>
