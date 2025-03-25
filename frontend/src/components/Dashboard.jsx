@@ -7,280 +7,264 @@ import StatCard from './StatCard';
 
 const Dashboard = ({ searchTerm, socialMedia }) => {
 // state tracking for chatbox
-const [openChat,setOpenChat] = useState(false);
-const [chatInput, setChatInput] = useState('');
-const [chatMessages, setChatMessages] = useState([]);
+  const [openChat,setOpenChat] = useState(false);
+  const [chatInput, setChatInput] = useState('');
+  const [chatMessages, setChatMessages] = useState([]);
 
-const handleSendMessage = () => {
-  if (chatInput.trim() === '') return;
+  const handleSendMessage = () => {
+    if (chatInput.trim() === '') return;
 
-  setChatMessages(prev => [...prev, { sender: 'user', text: chatInput }]);
-  setChatInput(''); // clear input
+    setChatMessages(prev => [...prev, { sender: 'user', text: chatInput }]);
+    setChatInput(''); // clear input
 
-  // Simulate AI response (Replace with an API call)
-  setTimeout(() => {
-    setChatMessages(prev => [...prev, { sender: 'ai', text: "Thanks for your message!" }]);
-  }, 500);
-};
+    // Simulate AI response (Replace with an API call)
+    setTimeout(() => {
+      setChatMessages(prev => [...prev, { sender: 'ai', text: "Thanks for your message!" }]);
+    }, 500);
+  };
 // clear inputs
-const clearChat = () => {
-  setChatMessages([]);
-};
+  const clearChat = () => {
+    setChatMessages([]);
+  };
 
   let overview = [
     {
-      "trendId": "t001",
-      "trend": "Emergency Contact Videos",
-      "url": "https://socialmedia.com/post/12345",
-      "query": "emergency contact trend",
-      "tweetId": "t123456789",
-      "userId": "user56789",
-      "title": "Emergency Contact Videos",
-      "post_date": "2025-03-10",
-      "full_text": "Everyone’s making emergency contact videos! 😂 If I get kidnapped, my best friend is my emergency contact, and she’ll just send memes back!",
-      "ai_summary": "Users are humorously creating videos showcasing their emergency contacts' reactions to serious situations.",
+      "trend_id": "t001",
+      "trend_name": "Emergency Contact Videos",
+      "urls": ["https://socialmedia.com/post/12345","https://socialmedia.com/post/12345","https://socialmedia.com/post/12345","https://socialmedia.com/post/12345"],
+      "searchTerm": "emergency contact trend",
       "sentiment": "positive",
       "rating": 4,
       "opportunity": "Brands can engage by encouraging users to share humorous 'emergency contact' videos featuring their products, fostering organic promotion.",
       "risk": "Misinterpretation of the trend could lead to insensitivity, especially in serious contexts.",
-      "category": "Viral Trends",
-      "safetyCategories": ["Privacy Concerns", "Misinterpretation"]
+      "categories": ["Viral Trends"],
+      "safety_categories": ["Privacy Concerns", "Misinterpretation"],
+      "created_at": "2025-03-10",
+      "summary": "Users are humorously creating videos showcasing their emergency contacts' reactions to serious situations."
     },
     {
-      "trendId": "t002",
-      "trend": "Nonchalant Elevator Entrances",
-      "url": "https://fashiontrends.com/elevator-entrance",
-      "query": "cool elevator entrances trend",
-      "tweetId": "t987654321",
-      "userId": "user12345",
-      "title": "Nonchalant Elevator Entrances",
-      "post_date": "2025-03-11",
-      "full_text": "The way people casually walk out of elevators in these videos is so smooth, I need to master this. 😎",
-      "ai_summary": "A trend where users showcase stylish, effortless exits from elevators, often in fashionable outfits.",
+      "trend_id": "t002",
+      "trend_name": "Nonchalant Elevator Entrances",
+      "urls": ["https://fashiontrends.com/elevator-entrance"],
+      "searchTerm": "cool elevator entrances trend",
       "sentiment": "positive",
       "rating": 3,
       "opportunity": "Fashion brands can showcase apparel through smooth, stylish elevator entrances, aligning with the trend's cool aesthetic.",
       "risk": "Overuse may render the content monotonous, reducing audience engagement.",
-      "category": "Fashion & Lifestyle"
+      "categories": ["Fashion & Lifestyle"],
+      "safety_categories": [],
+      "created_at": "2025-03-11",
+      "summary": "A trend where users showcase stylish, effortless exits from elevators, often in fashionable outfits."
     },
     {
-      "trendId": "t003",
-      "trend": "Phone-Free February",
-      "url": "https://digitaldetox.com/phonefreefeb",
-      "query": "digital detox February",
-      "tweetId": "t543219876",
-      "userId": "user67890",
-      "title": "Phone-Free February",
-      "post_date": "2025-02-28",
-      "full_text": "I survived #PhoneFreeFebruary! Feels weird being back online, but I actually loved the break. Highly recommend.",
-      "ai_summary": "A movement encouraging users to take a break from phones and social media for mental well-being.",
+      "trend_id": "t003",
+      "trend_name": "Phone-Free February",
+      "urls": ["https://digitaldetox.com/phonefreefeb"],
+      "searchTerm": "digital detox February",
       "sentiment": "positive",
       "rating": 5,
       "opportunity": "Wellness brands can promote digital detox products and experiences, aligning with the movement towards reduced screen time.",
       "risk": "Brands heavily reliant on digital engagement may see decreased interaction during this period.",
-      "category": "Health & Wellness",
-      "safetyCategories": ["Digital Well-being", "Social Isolation"]
+      "categories": ["Health & Wellness"],
+      "safety_categories": ["Digital Well-being", "Social Isolation"],
+      "created_at": "2025-02-28",
+      "summary": "A movement encouraging users to take a break from phones and social media for mental well-being."
     },
     {
-      "trendId": "t004",
-      "trend": "AI-Powered Content Creation",
-      "url": "https://technews.com/ai-content",
-      "query": "AI-generated content trend",
-      "tweetId": "t765432198",
-      "userId": "user99887",
-      "title": "AI-Powered Content Creation",
-      "post_date": "2025-03-08",
-      "full_text": "AI is taking over content creation! 🤖 The ads I see are so personalized now, it's almost creepy.",
-      "ai_summary": "AI is being increasingly used to automate and personalize content creation for marketing and social media.",
+      "trend_id": "t004",
+      "trend_name": "AI-Powered Content Creation",
+      "urls": ["https://technews.com/ai-content"],
+      "searchTerm": "AI-generated content trend",
       "sentiment": "neutral",
       "rating": 5,
       "opportunity": "Advertising firms can utilize AI to generate personalized content at scale, enhancing campaign efficiency and relevance.",
       "risk": "Overreliance on AI may lead to a lack of human touch, potentially alienating audiences seeking authenticity.",
-      "category": "Technology & AI",
-      "safetyCategories": ["Misinformation", "Privacy Concerns", "Job Displacement"]
+      "categories": ["Technology & AI"],
+      "safety_categories": ["Misinformation", "Privacy Concerns", "Job Displacement"],
+      "created_at": "2025-03-08",
+      "summary": "AI is being increasingly used to automate and personalize content creation for marketing and social media."
     },
     {
-      "trendId": "t005",
-      "trend": "Social Commerce Expansion",
-      "url": "https://ecommercetrends.com/social-shopping",
-      "query": "social media shopping trend",
-      "tweetId": "t456789012",
-      "userId": "user33445",
-      "title": "Social Commerce Expansion",
-      "post_date": "2025-03-07",
-      "full_text": "I just bought an outfit straight from TikTok—this is too easy! 😂🛍️",
-      "ai_summary": "Social media platforms are integrating more in-app shopping features, making purchases seamless.",
+      "trend_id": "t005",
+      "trend_name": "Social Commerce Expansion",
+      "urls": ["https://ecommercetrends.com/social-shopping"],
+      "searchTerm": "social media shopping trend",
       "sentiment": "positive",
       "rating": 5,
       "opportunity": "Brands can leverage in-app shopping features on platforms like TikTok and Instagram to streamline purchases and boost sales.",
       "risk": "Consumer skepticism towards in-app purchases due to privacy concerns may hinder adoption.",
-      "category": "E-commerce & Retail",
-      "safetyCategories": ["Consumer Protection", "Fraud Risk", "Privacy Concerns"]
+      "categories": ["E-commerce & Retail"],
+      "safety_categories": ["Consumer Protection", "Fraud Risk", "Privacy Concerns"],
+      "created_at": "2025-03-07",
+      "summary": "Social media platforms are integrating more in-app shopping features, making purchases seamless."
     },
     {
-      "trendId": "t006",
-      "trend": "Micro-Influencer Partnerships",
-      "url": "https://influencermarketing.com/micro-trend",
-      "query": "micro-influencers brand collaboration",
-      "tweetId": "t345678901",
-      "userId": "user77788",
-      "title": "Micro-Influencer Partnerships",
-      "post_date": "2025-03-06",
-      "full_text": "More brands are working with smaller influencers now, and honestly, their recommendations feel way more real.",
-      "ai_summary": "Companies are partnering with niche influencers who have smaller but highly engaged audiences.",
+      "trend_id": "t006",
+      "trend_name": "Micro-Influencer Partnerships",
+      "urls": ["https://influencermarketing.com/micro-trend"],
+      "searchTerm": "micro-influencers brand collaboration",
       "sentiment": "positive",
       "rating": 4,
       "opportunity": "Collaborating with micro-influencers allows brands to reach niche audiences with higher engagement rates at a lower cost.",
       "risk": "Ensuring brand alignment and managing numerous partnerships can be resource-intensive.",
-      "category": "Influencer Marketing"
+      "categories": ["Influencer Marketing"],
+      "safety_categories": [],
+      "created_at": "2025-03-06",
+      "summary": "Companies are partnering with niche influencers who have smaller but highly engaged audiences."
     },
     {
-      "trendId": "t007",
-      "trend": "Short-Form Video Dominance",
-      "url": "https://contenttrends.com/short-video",
-      "query": "TikTok short video trend",
-      "tweetId": "t987654789",
-      "userId": "user55667",
-      "title": "Short-Form Video Dominance",
-      "post_date": "2025-03-05",
-      "full_text": "I feel like I only watch short videos now—YouTube who? 😂",
-      "ai_summary": "Short-form videos continue to dominate online content, especially on platforms like TikTok and Instagram Reels.",
+      "trend_id": "t007",
+      "trend_name": "Short-Form Video Dominance",
+      "urls": ["https://contenttrends.com/short-video"],
+      "searchTerm": "TikTok short video trend",
       "sentiment": "positive",
       "rating": 5,
       "opportunity": "Brands can create engaging, bite-sized content for platforms like TikTok and Instagram Reels to capture audience attention quickly.",
       "risk": "The fast-paced nature of short-form content may lead to rapid content fatigue among audiences.",
-      "category": "Social Media Trends"
+      "categories": ["Social Media Trends"],
+      "safety_categories": [],
+      "created_at": "2025-03-05",
+      "summary": "Short-form videos continue to dominate online content, especially on platforms like TikTok and Instagram Reels."
     },
     {
-      "trendId": "t008",
-      "trend": "Sustainability and Social Responsibility",
-      "url": "https://greenmarketing.com/sustainable-trends",
-      "query": "sustainable brand initiatives",
-      "tweetId": "t112233445",
-      "userId": "user99876",
-      "title": "Sustainability and Social Responsibility",
-      "post_date": "2025-03-04",
-      "full_text": "Just found a clothing brand that’s actually sustainable—finally, no greenwashing! 🌿",
-      "ai_summary": "Brands emphasizing sustainability and corporate social responsibility are gaining consumer trust.",
+      "trend_id": "t008",
+      "trend_name": "Sustainability and Social Responsibility",
+      "urls": ["https://greenmarketing.com/sustainable-trends"],
+      "searchTerm": "sustainable brand initiatives",
       "sentiment": "positive",
       "rating": 4,
       "opportunity": "Brands showcasing genuine eco-friendly practices can attract environmentally conscious consumers.",
       "risk": "Superficial or misleading claims (greenwashing) can lead to public backlash and damage credibility.",
-      "category": "Sustainability & Ethics"
+      "categories": ["Sustainability & Ethics"],
+      "safety_categories": [],
+      "created_at": "2025-03-04",
+      "summary": "Brands emphasizing sustainability and corporate social responsibility are gaining consumer trust."
     }
-];
+  ];
+
   let twitterTrends = overview;
   let tiktokTrends = overview;
   let youtubeTrends = [];
   let instagramTrends = overview;
+  //
+  // let trends = twitterTrends;
+  // switch(socialMedia){
+  //   case "Twitter":
+  //     trends = twitterTrends;
+  //     break;
+  //   case "Youtube":
+  //     trends = youtubeTrends;
+  //     break;
+  //   case "Instagram":
+  //     trends = instagramTrends;
+  //     break;
+  //   case "Tiktok":
+  //     trends = tiktokTrends;
+  //     break;
+  //   default:
+  //     trends = overview;
+  //     break;
+  // }
 
-let trends = twitterTrends;
-switch(socialMedia){
-  case "Twitter":
-    trends = twitterTrends;
-    break;
-  case "Youtube":
-    trends = youtubeTrends;
-    break;
-  case "Instagram":
-    trends = instagramTrends;
-    break;
-  case "Tiktok":
-    trends = tiktokTrends;
-    break;
-  default:
-    trends = overview;
-    break;
-}
-
-  //  Fetches trending data from the backend and stores it in the trends state 
-  //  const [trends, setTrends] = useState([]);
-  //  useEffect(() => {
-  //    const fetchTrends = async () => {
-  //      try {
-  //        console.log("fetching trends");
-  //        const response = await fetch('http://localhost:8000/get_trends/?platform=twitter');
-  //        const data = await response.json();
-  //        console.log("data", data);
-  //        console.log("data twitter", data.twitter);
-  //        setTrends(data || []);
-  //        console.log("trends", trends)
-  //      } catch (error) {
-  //        console.error('Error fetching trends:', error);
-  //      }
-  //    };
-  //    fetchTrends();
-  //  }, []);
+  // Fetches trending data from the backend and stores it in the trends state
+   const [trends, setTrends] = useState([]);
+   useEffect(() => {
+     const fetchTrends = async () => {
+       try {
+         //console.log("fetching trends");
+         const response = await fetch('http://localhost:8000/get_trends/?platform=twitter');
+         const data = await response.json();
+         //console.log("data", data);
+         //console.log("data twitter", data.twitter);
+         setTrends(data || []);
+         console.log("trends", trends)
+       } catch (error) {
+         console.error('Error fetching trends:', error);
+       }
+     };
+     fetchTrends();
+   }, []);
 
   /* Filters the trends array to include only trends whose title contains the search term */
   const filteredTrends = trends.filter(trend =>
-     trend.title.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+      trend.trend_name.toLowerCase().includes(searchTerm.toLowerCase())  // Use trend_name instead of title
+  );
 
   return (
-    <div className="dashboard">
-      {socialMedia == null ? (<h1>Hi Group 20!</h1>) : (<h1>{socialMedia}</h1>)}
+      <div className="dashboard">
+        {socialMedia == null ? (<h1>Hi Group 20!</h1>) : (<h1>{socialMedia}</h1>)}
 
-      <div className="trending-posts">
-        <h2>Trending Posts</h2>
-        <select>
-          <option>Daily</option>
-          <option>Monthly</option>
-          <option>Yearly</option>
-        </select>
-      </div>
-      <div className="stats">
-        <StatCard title = "Views" value={150000} change={28000}></StatCard>
-        <StatCard title = "Likes" value={12445} change={1020}></StatCard>
-        <StatCard title = "Clicks" value={1800} change={100}></StatCard>
-      </div>
-      <div className="trending-cards">
-        {filteredTrends.map((trend, index) => (
-          <TrendingCard key={index} {...trend} 
-          searchTerm={searchTerm}
-          category={trend.category.split(',')} // Split categories into an array
-          safetyCategories={trend.safetyCategories || []} // Pass safety categories
-           />
-        ))}
-      </div>
-
-      {/* Assistant Button */}
-      <div className='assistant-box' onClick={() => setOpenChat(prev => !prev)}>
-        <p className="assistant-text">
-        {openChat ? 'X' : 'TS'}
-          </p>
-      </div>
-
-      {openChat && (
-      <div className="chat-box">
-        <div className="chat-header">AI Assistant
-        <button className="clear-btn" onClick={clearChat}>Clear</button>
+        <div className="trending-posts">
+          <h2>Trending Posts</h2>
+          <select>
+            <option>Daily</option>
+            <option>Monthly</option>
+            <option>Yearly</option>
+          </select>
         </div>
-        <div className="chat-body">
-          {chatMessages.map((msg, index) => (
-          <p key={index} className={msg.sender === 'user' ? 'user-msg' : 'ai-msg'}>
-            {msg.text}
+        <div className="stats">
+          <StatCard title="Views" value={150000} change={28000}></StatCard>
+          <StatCard title="Likes" value={12445} change={1020}></StatCard>
+          <StatCard title="Clicks" value={1800} change={100}></StatCard>
+        </div>
+        <div className="trending-cards">
+          {filteredTrends.map((trend, index) => (
+              <TrendingCard
+                  key={trend.trend_id}
+                  trend_id={trend.trend_id}  // Pass trend_id as trend_id
+                  trend_name={trend.trend_name}  // Pass trend_name as trend_name
+                  rating={trend.rating}  // Pass rating
+                  opportunity={trend.opportunity}  // Pass opportunity
+                  risk={trend.risk}  // Pass risk
+                  sentiment={trend.sentiment}  // Pass sentiment
+                  branding_strategy={trend.branding_strategy || ''}  // Pass branding strategy
+                  categories={trend.categories}  // Directly pass categories (array)
+                  safety_categories={trend.safety_categories || []}  // Directly pass safety_categories (array)
+                  urls={trend.urls}  // Pass URLs
+                  created_at={trend.created_at}  // Pass created_at
+                  summary={trend.summary}  // Pass summary
+                  searchTerm={searchTerm}  // Pass searchTerm for highlighting
+              />
+          ))}
+        </div>
+
+        {/* Assistant Button */}
+        <div className='assistant-box' onClick={() => setOpenChat(prev => !prev)}>
+          <p className="assistant-text">
+            {openChat ? 'X' : 'TS'}
           </p>
-        ))}
+        </div>
+
+        {openChat && (
+            <div className="chat-box">
+              <div className="chat-header">AI Assistant
+                <button className="clear-btn" onClick={clearChat}>Clear</button>
+              </div>
+              <div className="chat-body">
+                {chatMessages.map((msg, index) => (
+                    <p key={index} className={msg.sender === 'user' ? 'user-msg' : 'ai-msg'}>
+                      {msg.text}
+                    </p>
+                ))}
+              </div>
+              <div className="chat-input-area">
+                <input
+                    type="text"
+                    value={chatInput}
+                    onChange={(e) => setChatInput(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault(); // prevents line breaks or form submission
+                        handleSendMessage();
+                      }
+                    }}
+                    placeholder="Type a message..."
+                />
+                <button onClick={handleSendMessage}>Send</button>
+              </div>
+            </div>
+        )}
       </div>
-      <div className="chat-input-area">
-        <input
-          type="text"
-          value={chatInput}
-          onChange={(e) => setChatInput(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') {
-              e.preventDefault(); // prevents line breaks or form submission
-              handleSendMessage();
-            }
-          }}
-          placeholder="Type a message..."
-        />
-        <button onClick={handleSendMessage}>Send</button>
-      </div>
-    </div>
-  )}
-    </div>
   );
 };
 

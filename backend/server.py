@@ -27,7 +27,7 @@ app = FastAPI()
 # Initialize AI Model and Twitter API
 ai_model = text_analysis.AIModel()
 # twitter_api = TwitterAPI()
-origins = ["http://localhost:3000"]
+origins = ["http://localhost:3000", "*"]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -55,18 +55,19 @@ def read_root():
 @app.get("/get_trends/")
 def get_trends(
     platform: str = Query("Twitter", description="Social media platform to filter trends"),
-    query_limit: int = Query(10, description="Limit the number of trends returned"),
-    time_period: str = Query("daily", description="Retrieve trends within the specified range")
+    query_limit: int = 10,
+    time_period: str = Query("weekly", description="Retrieve trends within the specified range")
 ):
     try:
-        print("Getting Trends...")
+        #print("Getting Trends...")
+        #print("Queries are: ", platform +  str(query_limit) + time_period)
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
-
+        print(start_date, end_date)
         # Fetch trends using `get_trend_by_platform_date`
-        trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, platform.capitalize(), query_limit)
+        trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, platform.capitalize(), int(query_limit))
 
-        print("Trends are", trends)
+        #print("Trends are", trends)
         # Process results into structured response
         trend_list = []
         for trend in trends:
@@ -303,8 +304,9 @@ def get_post_range(time_period: str = Query("daily", description="Retrieve trend
 # start_date = datetime.now() - timedelta(days=10)
 # print(start_date)
 # end_date = datetime.now()
-# # trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 2)
-# # print(f"Raw database trends: {trends}")  # Debugging lin
+# trends = get_trends("Twitter",10,"weekly")
+# print(trends)
+# print(f"Raw database trends: {trends}")  # Debugging lin
 # print(get_twitter_data(time_period="monthly"))
 # start_date = datetime.now() - timedelta(days=30)
 # end_date = datetime.now()
