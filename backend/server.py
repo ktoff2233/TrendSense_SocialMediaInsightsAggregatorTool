@@ -56,16 +56,17 @@ def read_root():
 def get_trends(
     platform: str = Query("Twitter", description="Social media platform to filter trends"),
     query_limit: int = 10,
-    time_period: str = Query("weekly", description="Retrieve trends within the specified range")
+    time_period: str = Query("weekly", description="Retrieve trends within the specified range"),
+    offset: int = 0
 ):
     try:
         #print("Getting Trends...")
         #print("Queries are: ", platform +  str(query_limit) + time_period)
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
-        print(start_date, end_date)
+        #print(start_date, end_date)
         # Fetch trends using `get_trend_by_platform_date`
-        trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, platform.capitalize(), int(query_limit))
+        trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, platform.capitalize(), int(query_limit), offset)
 
         #print("Trends are", trends)
         # Process results into structured response

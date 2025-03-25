@@ -5,11 +5,14 @@ import { useParams } from 'react-router-dom';
 
 import StatCard from './StatCard';
 
-const Dashboard = ({ searchTerm, socialMedia }) => {
+const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLimit, offset }) => {
 // state tracking for chatbox
   const [openChat,setOpenChat] = useState(false);
   const [chatInput, setChatInput] = useState('');
   const [chatMessages, setChatMessages] = useState([]);
+  const [trends, setTrends] = useState([]); // State for trends
+  const [loading, setLoading] = useState(true); // State for loading
+  const [error, setError] = useState(null); // State for errors
 
   const handleSendMessage = () => {
     if (chatInput.trim() === '') return;
@@ -27,163 +30,41 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
     setChatMessages([]);
   };
 
-  let overview = [
-    {
-      "trend_id": "t001",
-      "trend_name": "Emergency Contact Videos",
-      "urls": ["https://socialmedia.com/post/12345","https://socialmedia.com/post/12345","https://socialmedia.com/post/12345","https://socialmedia.com/post/12345"],
-      "searchTerm": "emergency contact trend",
-      "sentiment": "positive",
-      "rating": 4,
-      "opportunity": "Brands can engage by encouraging users to share humorous 'emergency contact' videos featuring their products, fostering organic promotion.",
-      "risk": "Misinterpretation of the trend could lead to insensitivity, especially in serious contexts.",
-      "categories": ["Viral Trends"],
-      "safety_categories": ["Privacy Concerns", "Misinterpretation"],
-      "created_at": "2025-03-10",
-      "summary": "Users are humorously creating videos showcasing their emergency contacts' reactions to serious situations."
-    },
-    {
-      "trend_id": "t002",
-      "trend_name": "Nonchalant Elevator Entrances",
-      "urls": ["https://fashiontrends.com/elevator-entrance"],
-      "searchTerm": "cool elevator entrances trend",
-      "sentiment": "positive",
-      "rating": 3,
-      "opportunity": "Fashion brands can showcase apparel through smooth, stylish elevator entrances, aligning with the trend's cool aesthetic.",
-      "risk": "Overuse may render the content monotonous, reducing audience engagement.",
-      "categories": ["Fashion & Lifestyle"],
-      "safety_categories": [],
-      "created_at": "2025-03-11",
-      "summary": "A trend where users showcase stylish, effortless exits from elevators, often in fashionable outfits."
-    },
-    {
-      "trend_id": "t003",
-      "trend_name": "Phone-Free February",
-      "urls": ["https://digitaldetox.com/phonefreefeb"],
-      "searchTerm": "digital detox February",
-      "sentiment": "positive",
-      "rating": 5,
-      "opportunity": "Wellness brands can promote digital detox products and experiences, aligning with the movement towards reduced screen time.",
-      "risk": "Brands heavily reliant on digital engagement may see decreased interaction during this period.",
-      "categories": ["Health & Wellness"],
-      "safety_categories": ["Digital Well-being", "Social Isolation"],
-      "created_at": "2025-02-28",
-      "summary": "A movement encouraging users to take a break from phones and social media for mental well-being."
-    },
-    {
-      "trend_id": "t004",
-      "trend_name": "AI-Powered Content Creation",
-      "urls": ["https://technews.com/ai-content"],
-      "searchTerm": "AI-generated content trend",
-      "sentiment": "neutral",
-      "rating": 5,
-      "opportunity": "Advertising firms can utilize AI to generate personalized content at scale, enhancing campaign efficiency and relevance.",
-      "risk": "Overreliance on AI may lead to a lack of human touch, potentially alienating audiences seeking authenticity.",
-      "categories": ["Technology & AI"],
-      "safety_categories": ["Misinformation", "Privacy Concerns", "Job Displacement"],
-      "created_at": "2025-03-08",
-      "summary": "AI is being increasingly used to automate and personalize content creation for marketing and social media."
-    },
-    {
-      "trend_id": "t005",
-      "trend_name": "Social Commerce Expansion",
-      "urls": ["https://ecommercetrends.com/social-shopping"],
-      "searchTerm": "social media shopping trend",
-      "sentiment": "positive",
-      "rating": 5,
-      "opportunity": "Brands can leverage in-app shopping features on platforms like TikTok and Instagram to streamline purchases and boost sales.",
-      "risk": "Consumer skepticism towards in-app purchases due to privacy concerns may hinder adoption.",
-      "categories": ["E-commerce & Retail"],
-      "safety_categories": ["Consumer Protection", "Fraud Risk", "Privacy Concerns"],
-      "created_at": "2025-03-07",
-      "summary": "Social media platforms are integrating more in-app shopping features, making purchases seamless."
-    },
-    {
-      "trend_id": "t006",
-      "trend_name": "Micro-Influencer Partnerships",
-      "urls": ["https://influencermarketing.com/micro-trend"],
-      "searchTerm": "micro-influencers brand collaboration",
-      "sentiment": "positive",
-      "rating": 4,
-      "opportunity": "Collaborating with micro-influencers allows brands to reach niche audiences with higher engagement rates at a lower cost.",
-      "risk": "Ensuring brand alignment and managing numerous partnerships can be resource-intensive.",
-      "categories": ["Influencer Marketing"],
-      "safety_categories": [],
-      "created_at": "2025-03-06",
-      "summary": "Companies are partnering with niche influencers who have smaller but highly engaged audiences."
-    },
-    {
-      "trend_id": "t007",
-      "trend_name": "Short-Form Video Dominance",
-      "urls": ["https://contenttrends.com/short-video"],
-      "searchTerm": "TikTok short video trend",
-      "sentiment": "positive",
-      "rating": 5,
-      "opportunity": "Brands can create engaging, bite-sized content for platforms like TikTok and Instagram Reels to capture audience attention quickly.",
-      "risk": "The fast-paced nature of short-form content may lead to rapid content fatigue among audiences.",
-      "categories": ["Social Media Trends"],
-      "safety_categories": [],
-      "created_at": "2025-03-05",
-      "summary": "Short-form videos continue to dominate online content, especially on platforms like TikTok and Instagram Reels."
-    },
-    {
-      "trend_id": "t008",
-      "trend_name": "Sustainability and Social Responsibility",
-      "urls": ["https://greenmarketing.com/sustainable-trends"],
-      "searchTerm": "sustainable brand initiatives",
-      "sentiment": "positive",
-      "rating": 4,
-      "opportunity": "Brands showcasing genuine eco-friendly practices can attract environmentally conscious consumers.",
-      "risk": "Superficial or misleading claims (greenwashing) can lead to public backlash and damage credibility.",
-      "categories": ["Sustainability & Ethics"],
-      "safety_categories": [],
-      "created_at": "2025-03-04",
-      "summary": "Brands emphasizing sustainability and corporate social responsibility are gaining consumer trust."
-    }
-  ];
-
-  let twitterTrends = overview;
-  let tiktokTrends = overview;
-  let youtubeTrends = [];
-  let instagramTrends = overview;
-  //
-  // let trends = twitterTrends;
-  // switch(socialMedia){
-  //   case "Twitter":
-  //     trends = twitterTrends;
-  //     break;
-  //   case "Youtube":
-  //     trends = youtubeTrends;
-  //     break;
-  //   case "Instagram":
-  //     trends = instagramTrends;
-  //     break;
-  //   case "Tiktok":
-  //     trends = tiktokTrends;
-  //     break;
-  //   default:
-  //     trends = overview;
-  //     break;
-  // }
-
-  // Fetches trending data from the backend and stores it in the trends state
-   const [trends, setTrends] = useState([]);
    useEffect(() => {
      const fetchTrends = async () => {
+       if (!socialMedia) {
+         setError("Please select a social media platform.");
+         setLoading(false);
+         return;
+       }
+
+       setLoading(true);
+       setError(null);
        try {
-         //console.log("fetching trends");
-         const response = await fetch('http://localhost:8000/get_trends/?platform=twitter');
+         let url = `http://localhost:8000/get_trends/?platform=${socialMedia}`;
+         if (timePeriod) url += `&time_period=${timePeriod}`;
+         if (queryLimit) url += `&query_limit=${queryLimit}`;
+         if (offset) url += `&offset=${offset}`;
+
+         const response = await fetch(url);
+
+         if (!response.ok) {
+           const errorText = await response.text(); // Get error details
+           throw new Error(`Failed to fetch trends: ${errorText}`);
+         }
+
          const data = await response.json();
-         //console.log("data", data);
-         //console.log("data twitter", data.twitter);
          setTrends(data || []);
-         console.log("trends", trends)
        } catch (error) {
          console.error('Error fetching trends:', error);
+         setError(error.message);
+       } finally {
+         setLoading(false);
        }
      };
+
      fetchTrends();
-   }, []);
+   }, [socialMedia, timePeriod, queryLimit, offset]);
 
   /* Filters the trends array to include only trends whose title contains the search term */
   const filteredTrends = trends.filter(trend =>
@@ -196,10 +77,11 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
 
         <div className="trending-posts">
           <h2>Trending Posts</h2>
-          <select>
-            <option>Daily</option>
-            <option>Monthly</option>
-            <option>Yearly</option>
+          <select value={timePeriod} onChange={(e) => setTimePeriod(e.target.value)}>
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Yearly</option>
           </select>
         </div>
         <div className="stats">
