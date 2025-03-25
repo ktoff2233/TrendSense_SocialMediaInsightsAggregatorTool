@@ -112,7 +112,7 @@ def create_db():
     init_safety_categories(next(get_db()))
     init_platforms(next(get_db()))
 
-def insert_trending_content_summary(db: Session, platform_id: int, trend_name: str, summary: str, opportunity: str,risk: str, sentiment: str, branding_strategy: str, content_link: str):
+def insert_trending_content_summary(db: Session, platform_id: int, trend_name: str, summary: str, opportunity: str,risk: str, sentiment: str, branding_strategy: str, general_impact: str):
     try:
         if not platform_id:
             return "Platform not provided"
@@ -123,7 +123,8 @@ def insert_trending_content_summary(db: Session, platform_id: int, trend_name: s
             opportunity=opportunity,
             risk=risk,
             sentiment=sentiment,
-            branding_strategy=branding_strategy
+            branding_strategy=branding_strategy,
+            general_impact = general_impact
         )
 
         db.add(new_trend)

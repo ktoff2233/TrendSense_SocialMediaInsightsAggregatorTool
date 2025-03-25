@@ -45,6 +45,7 @@ class AITrendResponse(Base):
     risk = Column(Text, nullable=False)
     sentiment = Column(Text, nullable=False)
     branding_strategy = Column(Text, nullable=False)
+    general_impact = Column(Text, nullable=False)
     #content_url = Column(Text)
     created_at = Column(Date, default=current_date())
 
