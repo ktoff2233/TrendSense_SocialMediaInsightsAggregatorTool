@@ -27,7 +27,7 @@ app = FastAPI()
 # Initialize AI Model and Twitter API
 ai_model = text_analysis.AIModel()
 # twitter_api = TwitterAPI()
-origins = ["http://localhost:3000"]
+origins = ["http://localhost:3000", "*"]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -300,11 +300,11 @@ def get_post_range(time_period: str = Query("daily", description="Retrieve trend
 # ---------------------------------------------------------------
 
 
-# start_date = datetime.now() - timedelta(days=10)
-# print(start_date)
-# end_date = datetime.now()
-# # trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 2)
-# # print(f"Raw database trends: {trends}")  # Debugging lin
+start_date = datetime.now() - timedelta(days=10)
+print(start_date)
+end_date = datetime.now()
+trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 2)
+print(f"Raw database trends: {trends}")  # Debugging lin
 # print(get_twitter_data(time_period="monthly"))
 # start_date = datetime.now() - timedelta(days=30)
 # end_date = datetime.now()
