@@ -7,6 +7,19 @@ body {
 .app {
   display: flex;
 }
+.graphs{
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+
+}
+.graph{
+  height: 370px;
+  width: 335px;
+  background-color: white;
+  margin: 5px;
+}
 
 main {
   flex-grow: 1;
