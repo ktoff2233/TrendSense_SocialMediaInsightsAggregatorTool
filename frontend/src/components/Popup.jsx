@@ -1,7 +1,7 @@
     import '../styles/TrendingCard.css';
     import '../styles/Modal.css';
 
-    function Popup({ trend_name, opportunity, risk, urls = [], created_at, summary, branding_strategy, sentiment }) {
+    function Popup({ trend_name, opportunity, risk, urls = [], created_at, summary, branding_strategy, sentiment,general_impact }) {
         return (
             <>
                 <h2>{trend_name}</h2>
@@ -31,6 +31,11 @@
                 <div className="branding-strategy">
                     <h4 style={{fontSize: "1.2em"}}>Branding Strategy:</h4>
                     <p style={{fontSize: "1.2em"}}>{branding_strategy}</p>
+                </div>
+                {/* Branding Strategy Section */}
+                <div className="general-impact">
+                    <h4 style={{fontSize: "1.2em"}}>General Impact:</h4>
+                    <p style={{fontSize: "1.2em"}}>{general_impact}</p>
                 </div>
                 {/* Display multiple URLs properly */}
                 <div className="links">

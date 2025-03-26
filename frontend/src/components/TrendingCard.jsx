@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import '../styles/TrendingCard.css';
 import '../styles/Modal.css';
 import Popup from './Popup';
-export const TrendingCard = ({ trend_id, trend_name, rating, opportunity, risk, searchTerm, sentiment, branding_strategy,categories, safety_categories = [], urls=[], created_at, summary }) => {
+import {generateLinearEasing} from "framer-motion";
+export const TrendingCard = ({ trend_id, trend_name, rating, opportunity, risk, searchTerm, sentiment, branding_strategy,categories, safety_categories = [], urls=[], created_at, summary,general_impact }) => {
 
   // Function to highlight the search term in the title
   const highlightSearchTerm = (text) => {
@@ -68,6 +69,7 @@ export const TrendingCard = ({ trend_id, trend_name, rating, opportunity, risk, 
                     summary={summary}
                     sentiment={sentiment}
                     branding_strategy={branding_strategy}
+                    general_impact={general_impact}
                 />
                 <button className="close-modal" onClick={toggleModal}>×</button>
               </div>

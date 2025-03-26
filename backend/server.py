@@ -17,7 +17,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "l
 #from large_language_models import text_analysis           # IntelliJ)
 import text_analysis                                        # VSCode
 # from scraping.twitter import TwitterAPI                   # IntelliJ
-# from twitter import TwitterAPI                              # VSCode
+from twitter import TwitterAPI                              # VSCode
 
 # ---------------------------------------------------------------
 # Server Configuration
@@ -26,7 +26,7 @@ app = FastAPI()
 
 # Initialize AI Model and Twitter API
 ai_model = text_analysis.AIModel()
-# twitter_api = TwitterAPI()
+twitter_api = TwitterAPI()
 origins = ["http://localhost:3000", "*"]
 app.add_middleware(
     CORSMiddleware,
@@ -56,16 +56,17 @@ def read_root():
 def get_trends(
     platform: str = Query("Twitter", description="Social media platform to filter trends"),
     query_limit: int = 10,
-    time_period: str = Query("weekly", description="Retrieve trends within the specified range")
+    time_period: str = Query("weekly", description="Retrieve trends within the specified range"),
+    offset: int = 0
 ):
     try:
         #print("Getting Trends...")
         #print("Queries are: ", platform +  str(query_limit) + time_period)
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
-        print(start_date, end_date)
+        #print(start_date, end_date)
         # Fetch trends using `get_trend_by_platform_date`
-        trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, platform.capitalize(), int(query_limit))
+        trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, platform.capitalize(), int(query_limit), offset)
 
         #print("Trends are", trends)
         # Process results into structured response
@@ -80,37 +81,12 @@ def get_trends(
                 "sentiment": trend[6],
                 "branding_strategy": trend[7],
                 "created_at": trend[8],
-                "categories": trend[9].split(",") if trend[9] else [],
-                "safety_categories": trend[10].split(",") if trend[10] else [],
-                "urls": trend[11].split(",") if trend[11] else []
+                "general_impact": trend[9],
+                "categories": trend[10].split(",") if trend[10] else [],
+                "safety_categories": trend[11].split(",") if trend[11] else [],
+                "urls": trend[12].split(",") if trend[12] else []
             }
             trend_list.append(trend_dict)
-        # for trend in trends:
-        #     platform_name = trend["platform_name"].lower()  # Use platform name as key
-        #     if platform_name not in structured_data:
-        #         structured_data[platform_name] = []  # Initialize list if not exists
-        #
-        #     trend_entry = {
-        #         "trend": trend["summary"],
-        #         "url": trend["content_link"],
-        #         "sentiment": trend["sentiment"],
-        #         "opportunity": trend["opportunity"],
-        #         "risk": trend["risk"],
-        #         "branding_strategy": trend["branding_strategy"],
-        #         # TODO: Add Statistics that gets from the posts with associated trendID
-        #         # "statistics": {
-        #         #     "tweet_volume": trend.get("tweet_volume"),
-        #         #     "favorite_count": trend.get("favourite_count", 0),
-        #         #     "reply_count": trend.get("reply_count", 0),
-        #         #     "retweet_count": trend.get("retweet_count", 0),
-        #         #     "lang": trend.get("lang", "en")
-        #         # },
-        #         "postDate": trend["created_at"].isoformat() if isinstance(trend["created_at"], datetime) else str(trend["created_at"])
-        #     }
-        #     structured_data[platform_name].append(trend_entry)
-        # Save the structured data to a file
-        with open("structured_data.json", "w") as json_file:
-            json.dump(trend_list, json_file, indent=4)
         return trend_list
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -203,11 +179,10 @@ def get_post_range(time_period: str = Query("daily", description="Retrieve trend
     posts_range = time_ranges[time_period.lower()] if time_period.lower() in time_ranges else 1
     return posts_range
 # TODO needs to be updated to new format
-# @app.get("update_database/")
-# def update_database():
+# def insert_twitter_data():
 #     try:
 #         # Return data from scraping side
-#         trends = twitter_api.get_trends(1)
+#         trends = twitter_api.get_trends(50)
 #         for trend in trends["trends"]:
 #             # Summarising Top Trending Posts in the Trend
 #             aiPrompt = ""
@@ -226,14 +201,14 @@ def get_post_range(time_period: str = Query("daily", description="Retrieve trend
 #
 #             # Insert trend into Database
 #             trend_id = insert_trending_content_summary(next(get_db()),
-#                                                        1,
-#                                                        trend["name"],
-#                                                        aiSummary,
-#                                                        opportunity,
-#                                                        risk,
-#                                                        sentiment,
-#                                                        brandingStrategy,
-#                                                        trend["url"])
+#                                                        platform_id=1,
+#                                                        trend_name=trend["name"],
+#                                                        summary=aiSummary,
+#                                                        opportunity=opportunity,
+#                                                        risk=risk,
+#                                                        sentiment=sentiment,
+#                                                        branding_strategy=brandingStrategy,
+#                                                        general_impact=generalImpact)
 #             if not trend_id:
 #                 print("Failed to insert the trend.")
 #                 return None
