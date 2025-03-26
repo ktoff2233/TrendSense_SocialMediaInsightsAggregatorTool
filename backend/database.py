@@ -250,7 +250,6 @@ def get_trend_by_platform_date(db: Session, start_date,end_date,platform_name:st
     try:
         start_date_format = start_date.strftime('%Y-%m-%d')
         end_date_format = end_date.strftime('%Y-%m-%d')
-        order_by_clause = ""
         if platform_name.lower() == "twitter":
             order_by_clause = "ORDER BY tpv.tweet_volume DESC"
         elif platform_name.lower() == "youtube":

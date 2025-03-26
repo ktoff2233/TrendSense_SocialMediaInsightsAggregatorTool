@@ -82,7 +82,7 @@ class AIModel:
             f.write(json.dumps(responses))
             f.close()
         
-        return response.text
+        return responses
     
 def uri_validator(uri):
     try:
@@ -116,11 +116,11 @@ to_analyse = ['Super Bowl LIX: The Eagles dominant win as well as Kendrick Lamar
 # model2 = AIModel()
 # print(model2.generate_content_analysis("Captain America Brave New World is not great"))
 #
-
-model = AIModel()
-tweet = [
-    "YOU MAGA MOTHERFUCKERS SAID TRUMP WAS A \"NO WARS\" PRESIDENT AND HE'S ALREADY BOMBING YEMEN IN LESS THAN 2 MONTHS, YOU FELL FOR IT AGAIN, MORONS",
-    "https://pbs.twimg.com/media/GmJM2fnacAA9tCp.jpg",
-]
-
-#print(model.generate_content_analysis(content_arr=tweet))
+#
+# model = AIModel()
+# tweet = [
+#     "YOU MAGA MOTHERFUCKERS SAID TRUMP WAS A \"NO WARS\" PRESIDENT AND HE'S ALREADY BOMBING YEMEN IN LESS THAN 2 MONTHS, YOU FELL FOR IT AGAIN, MORONS",
+#     "https://pbs.twimg.com/media/GmJM2fnacAA9tCp.jpg",
+# ]
+#
+# #print(model.generate_content_analysis(content_arr=tweet))
