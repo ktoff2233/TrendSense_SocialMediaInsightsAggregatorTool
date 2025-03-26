@@ -1,17 +1,22 @@
+import re
+
 from dotenv import load_dotenv
 import codecs
 import os, sys
 import requests
 import json
 from datetime import datetime, timezone
+ 
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'large_language_models')))
+#import text_analysis
 
 class TwitterAPI:
     """
     Class to interact with Twitter The Old Bird API v2.0
     Helper Methods:
-        - get_available_locations()                                 # Save available locations where trends exists 
+        - get_available_locations()                             # Save available locations where trends exists
         - is_woeid(woeid)                                       # Check if given WOEID is valid
-        - clear_folder(folder_path)                                 # Clear folder of all files
+        - clear_folder(folder_path)                             # Clear folder of all files
     Methods:
         - get_trending_topics_by_WOEID(woeid)
         - save_trending_topics(woeid)
@@ -43,6 +48,7 @@ class TwitterAPI:
         response = requests.get(self.url + "trends/available", headers=self.headers)
         if response.status_code == 200:
             locations = response.json()
+            print(locations)
             os.makedirs('data/', exist_ok=True)
             with open('data/available_locations.json', 'w', encoding='utf-8') as file:
                 json.dump(locations, file, indent=4)
@@ -71,12 +77,8 @@ class TwitterAPI:
         Get trending topics in a country by specifying a WOEID and return a JSON dictionary.
         :param woeid: WOEID
         :return: JSON dictionary
-
-        Endpoint: https://twitter-v24.p.rapidapi.com/trends/?woeid={woeid}
         """
-
         # TODO: Update to limit to limit number of trending topics to avoid getting too many results
-
         if self.is_woeid(woeid):
             querystring = {"woeid": woeid}
         else:
@@ -135,7 +137,7 @@ class TwitterAPI:
             print(f"{response.status_code}: {response.text}")
             return None
 
-    def tweet_legacy_field(self, tweet: dict, field: str) -> dict:
+    def tweet_legacy_field(self, tweet: dict, field: str) -> str | list:
         """ Get value of field from `legacy` array of a given tweet.
         Example options are:\n
         - `bookmark_count`
@@ -161,7 +163,7 @@ class TwitterAPI:
                 res = tweet['content']['itemContent']['tweet_results']['result']['tweet']['legacy'][field]
             except KeyError:
                 # At this point return an empty dictionary
-                return {}
+                return []
 
         # full_text includes a URL to the tweet as the last word which we want to remove
         if field == 'full_text':
@@ -177,7 +179,10 @@ class TwitterAPI:
                         media_urls.append(media['media_url_https'])
                     else:
                         # video ([-1] to get highest quality)
-                        media_urls.append(media['video_info']['variants'][-1]['url'])
+                        video = media['video_info']['variants'][-1]['url']
+                        if re.search(r'\?tag=\d+$', video):
+                            video = re.sub(r'\?tag=\d+$', '', video)
+                        media_urls.append(video)
             except KeyError:
                 # tweet has no media
                 pass
@@ -229,7 +234,7 @@ class TwitterAPI:
             print("No tweets found: "+tweets)
             return None
         
-    def get_relevant_trending_tweets_data(self, legacy_fields: list, sort_by: str, limit: int, rev: bool=True) -> None:
+    def get_relevant_trending_tweets_data(self, legacy_fields: list, limit: int, sort_by: str="favorite_count", rev: bool=True) -> None:
         """Get value for each field from `legacy` array listed in `legacy_fields` for `limit` number of tweets per trend.
         :param legacy_fields: field names found in `legacy` array
         :param sort_by: a field in `legacy_fields` to sort by
@@ -244,9 +249,6 @@ class TwitterAPI:
         for trend in trends:
             trend_name = trend['name']
             tweets = self.get_search_query_results(trend_name, limit)
-
-            sort_by = 'favorite_count'  # Define sort_by variable
-            rev = True  # Define rev variable
             self.get_relevant_tweet_data_specific_trend(tweets, trend_name, legacy_fields, sort_by, rev)
 
     def get_trends(self, limit: int = 1) -> list:
@@ -266,7 +268,7 @@ class TwitterAPI:
 
         for trend in trending_topics[0]['trends']:
             counter = counter - 1
-            if (counter == 0):
+            if counter == 0:
                 break
 
             search_results = ""
@@ -301,5 +303,7 @@ class TwitterAPI:
                 os.remove(file_path)
 
 
-# print("Get Trending Data")
-# print(TwitterAPI().get_trends(1))
+if __name__ == "__main__":
+    twtr = TwitterAPI()
+    twtr.save_trending_topics(twtr.location)
+    twtr.get_relevant_trending_tweets_data(twtr.l_fields, 10)
