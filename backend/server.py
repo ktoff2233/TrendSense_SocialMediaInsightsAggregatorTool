@@ -13,10 +13,11 @@ from fastapi.middleware.cors import CORSMiddleware
 #
 # # Add paths to necessary modules
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "large_language_models")))
-#sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "scraping")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "scraping")))
 #from large_language_models import text_analysis           # IntelliJ)
 import text_analysis                                        # VSCode
-# from scraping.twitter import TwitterAPI                   # IntelliJ
+#
+#from scraping.twitter import TwitterAPI                   # IntelliJ
 from twitter import TwitterAPI                              # VSCode
 
 # ---------------------------------------------------------------
@@ -26,7 +27,7 @@ app = FastAPI()
 
 # Initialize AI Model and Twitter API
 ai_model = text_analysis.AIModel()
-twitter_api = TwitterAPI()
+#twitter_api = TwitterAPI()
 origins = ["http://localhost:3000", "*"]
 app.add_middleware(
     CORSMiddleware,
@@ -81,10 +82,10 @@ def get_trends(
                 "sentiment": trend[6],
                 "branding_strategy": trend[7],
                 "created_at": trend[8],
-                "general_impact": trend[9],
-                "categories": trend[10].split(",") if trend[10] else [],
-                "safety_categories": trend[11].split(",") if trend[11] else [],
-                "urls": trend[12].split(",") if trend[12] else []
+                #"general_impact": trend[9],
+                "categories": trend[9].split(",") if trend[9] else [],
+                "safety_categories": trend[10].split(",") if trend[10] else [],
+                "urls": trend[11].split(",") if trend[11] else []
             }
             trend_list.append(trend_dict)
         return trend_list

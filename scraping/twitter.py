@@ -303,7 +303,7 @@ class TwitterAPI:
                 os.remove(file_path)
 
 
-if __name__ == "__main__":
-    twtr = TwitterAPI()
-    twtr.save_trending_topics(twtr.location)
-    twtr.get_relevant_trending_tweets_data(twtr.l_fields, 10)
+# if __name__ == "__main__":
+#     twtr = TwitterAPI()
+#     twtr.save_trending_topics(twtr.location)
+#     twtr.get_relevant_trending_tweets_data(twtr.l_fields, 10)
