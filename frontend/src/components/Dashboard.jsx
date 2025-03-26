@@ -1,11 +1,51 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import TrendingCard from './TrendingCard';
 import '../styles/Dashboard.css';
 import { useParams } from 'react-router-dom';
-
 import StatCard from './StatCard';
 
 const Dashboard = ({ searchTerm, socialMedia }) => {
+
+  const chatWrapperRef = useRef(null);
+  const handleMouseDown = (e, direction) => {
+  const wrapper = chatWrapperRef.current;
+  const startX = e.clientX;
+  const startY = e.clientY;
+  const startWidth = wrapper.offsetWidth;
+  const startHeight = wrapper.offsetHeight;
+  const startTop = wrapper.offsetTop;
+  const startLeft = wrapper.offsetLeft;
+
+  const onMouseMove = (e) => {
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+
+    if (direction === 'bottom-right') {
+      wrapper.style.width = `${startWidth + dx}px`;
+      wrapper.style.height = `${startHeight + dy}px`;
+    } else if (direction === 'bottom-left') {
+      wrapper.style.width = `${startWidth - dx}px`;
+      wrapper.style.height = `${startHeight + dy}px`;
+      wrapper.style.left = `${startLeft + dx}px`;
+    } else if (direction === 'top-right') {
+      wrapper.style.width = `${startWidth + dx}px`;
+      wrapper.style.height = `${startHeight - dy}px`;
+      wrapper.style.top = `${startTop + dy}px`;
+    } else if (direction === 'top-left') {
+      wrapper.style.width = `${startWidth - dx}px`;
+      wrapper.style.height = `${startHeight - dy}px`;
+      wrapper.style.top = `${startTop + dy}px`;
+      wrapper.style.left = `${startLeft + dx}px`;
+    }
+  };
+  const onMouseUp= () =>{
+    window.removeEventListener('mousemove', onMouseMove);
+    window.removeEventListener('mouseup', onMouseUp);
+  };
+  window.addEventListener('mousemove', onMouseMove);
+  window.addEventListener('mouseup', onMouseUp);
+};
+
 // state tracking for chatbox
   const [openChat,setOpenChat] = useState(false);
   const [chatInput, setChatInput] = useState('');
@@ -22,6 +62,7 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
       setChatMessages(prev => [...prev, { sender: 'ai', text: "Thanks for your message!" }]);
     }, 500);
   };
+
 // clear inputs
   const clearChat = () => {
     setChatMessages([]);
@@ -236,6 +277,12 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
         </div>
 
         {openChat && (
+          <div className='chat-wrapper' ref={chatWrapperRef}>
+            <div className='resize-handle top-left' onMouseDown={(e) => handleMouseDown(e, 'top-left')}/>
+            <div className="resize-handle top-right" onMouseDown={(e) => handleMouseDown(e, 'top-right')}/>
+            <div className="resize-handle bottom-left" onMouseDown={(e) => handleMouseDown(e, 'bottom-left')}/>
+            <div className="resize-handle bottom-right" onMouseDown={(e) => handleMouseDown(e, 'bottom-right')}/>
+            
             <div className="chat-box">
               <div className="chat-header">AI Assistant
                 <button className="clear-btn" onClick={clearChat}>Clear</button>
@@ -263,6 +310,7 @@ const Dashboard = ({ searchTerm, socialMedia }) => {
                 <button onClick={handleSendMessage}>Send</button>
               </div>
             </div>
+          </div>
         )}
       </div>
   );
