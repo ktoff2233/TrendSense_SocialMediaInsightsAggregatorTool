@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import '../styles/TrendingCard.css';
 import '../styles/Modal.css';
 import Popup from './Popup';
-import {generateLinearEasing} from "framer-motion";
+//import {generateLinearEasing} from "framer-motion";
 export const TrendingCard = ({ trend_id, trend_name, rating, opportunity, risk, searchTerm, sentiment, branding_strategy,categories, safety_categories = [], urls=[], created_at, summary}) => {
 
   // Function to highlight the search term in the title

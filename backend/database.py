@@ -406,7 +406,7 @@ def get_all_safety_categories(db: Session):
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
 
-def get_all_trend_categories(db: Session, start_date,end_date, query_limit: int = 10):
+def get_all_trend_categories(db: Session, start_date,end_date, query_limit: int = 50):
     try:
         start_date_format = start_date.strftime('%Y-%m-%d')
         end_date_format = end_date.strftime('%Y-%m-%d')

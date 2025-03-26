@@ -56,7 +56,7 @@ def read_root():
 @app.get("/get_trends/")
 def get_trends(
     platform: str = Query("Twitter", description="Social media platform to filter trends"),
-    query_limit: int = 10,
+    query_limit: int = 50,
     time_period: str = Query("weekly", description="Retrieve trends within the specified range"),
     offset: int = 0
 ):
@@ -92,7 +92,7 @@ def get_trends(
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 @app.get("get_twitter_trend_data")
-def get_twitter_data(    query_limit: int = 10,
+def get_twitter_data(    query_limit: int = 50,
                                time_period: str = Query("daily", description="Retrieve trends within the specified range")):
     try:
         print("Getting Trends...")
@@ -120,7 +120,7 @@ def get_twitter_data(    query_limit: int = 10,
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 @app.get("get_trend_categories")
-def get_trend_categories(    query_limit: int = 10,
+def get_trend_categories(    query_limit: int = 50,
                          time_period: str = Query("daily", description="Retrieve trends within the specified range")):
     try:
         print("Getting Trends...")
@@ -143,7 +143,7 @@ def get_trend_categories(    query_limit: int = 10,
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 @app.get("get_trend_safety_categories")
-def get_trend_safety_categories(    query_limit: int = 10,
+def get_trend_safety_categories(    query_limit: int = 50,
                              time_period: str = Query("daily", description="Retrieve trends within the specified range")):
     try:
         print("Getting Trends...")
