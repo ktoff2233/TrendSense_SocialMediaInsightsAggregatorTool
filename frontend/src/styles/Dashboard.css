@@ -86,20 +86,58 @@
   .assistant-text:hover{
     cursor: pointer;
   }
-  .chat-box {
-    min-height: 700px;
+
+  .chat-wrapper{
     position: fixed;
     bottom: 150px;
     right: 3%;
     width: 400px;
-    max-height: 700px;
+    height: 700px;
+    z-index: 1000;
+    min-width: 300px;
+    min-height: 400px;
+    max-width: 600px;
+    max-height: 800px;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+  .chat-box {
+    height: 100%;
+    width: 100%;
     background-color: #ffffff;
     border-radius: 15px;
     box-shadow: 0 0 10px rgba(0,0,0,0.2);
-    z-index: 1000;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
+    position: relative;
+    pointer-events: auto;
+  }
+  .resize-handle {
+    width: 12px;
+    height: 12px;
+    background: #4caf50;
+    position: absolute;
+    z-index: 1001;
+  }
+  .resize-handle.top-left {
+    top: -6px;
+    left: -6px;
+    cursor: nwse-resize;
+  }
+  .resize-handle.top-right {
+    top: -6px;
+    right: -6px;
+    cursor: nesw-resize;
+  }
+  .resize-handle.bottom-left {
+    bottom: -6px;
+    left: -6px;
+    cursor: nesw-resize;
+  }
+  .resize-handle.bottom-right {
+    bottom: -6px;
+    right: -6px;
+    cursor: nwse-resize;
   }
   
   .chat-header {
