@@ -1,9 +1,9 @@
 import os
 import requests
 import json
-from datetime import datetime
-import pytz
 from dotenv import load_dotenv
+
+import helpers
 
 
 class YouTubeAPI:
@@ -47,10 +47,7 @@ class YouTubeAPI:
             video["subscriber_text"] = video_response["subCountText"]
             video["like_count"] = video_response["likeCount"]
             video["view_count"] = video_response["viewCount"]
-            # Convert from epoch to UTC date and time in ISO format
-            epoch_time = video_response["published"]
-            utc_time = datetime.fromtimestamp(epoch_time, tz=pytz.UTC)
-            video["published_date"] = utc_time.isoformat()
+            video["published_date"] = helpers.epoch_to_UTC_datetime(video_response["published"])
             video["length_secs"] = video_response["lengthSeconds"]
             video["thumbnail_url"] = video_response["videoThumbnails"][0]["url"]
             video["genre"] = video_response["genre"]
@@ -80,10 +77,7 @@ class YouTubeAPI:
             video["like_count"] = video_response["stats"]["likes"]
             video["comment_count"] = video_response["stats"]["comments"]
             video["view_count"] = video_response["stats"]["views"]
-            # Convert from epoch to UTC date and time in ISO format
-            epoch_time = video_response["publishedTimestamp"]
-            utc_time = datetime.fromtimestamp(epoch_time, tz=pytz.UTC)
-            video["published_date"] = utc_time.isoformat()
+            video["published_date"] = helpers.epoch_to_UTC_datetime(video_response["publishedTimestamp"])
             video["length_secs"] = video_response["lengthSeconds"]
             video["thumbnail_url"] = video_response["thumbnails"][-1]["url"]
             video["description"] = video_response["description"]
@@ -100,16 +94,16 @@ class YouTubeAPI:
         for video_id in self.trending_video_ids:
             self.videos_data.append(self.get_video_data(video_id))
             print(f"{video_id} done")
-        timestamp = datetime.now(tz=pytz.UTC).strftime("%d-%m-%y_%H-%M-%S")
+        timestamp = helpers.get_timestamp_now()
         with open(f"response/youtube/trend-{timestamp}", "w", encoding="utf-8") as f:
             json.dump(self.videos_data, f, indent=4)
 
 
 # if __name__ == "__main__":
-#     # yt_api = YouTubeAPI()
+    # yt_api = YouTubeAPI()
     # yt_api.get_trend_video_ids()
     # yt_api.download_trending_videos_data()
-    #print(yt_api.trending_video_ids)
-    #print(yt_api.get_video_data('kJQP7kiw5Fk'))
-    #for videoId in yt_api.trending_video_ids:
-    #    yt_api.get_video_data(videoId)
+    # print(yt_api.trending_video_ids)
+    # print(yt_api.get_video_data('kJQP7kiw5Fk'))
+    # for videoId in yt_api.trending_video_ids:
+    #     yt_api.get_video_data(videoId)
