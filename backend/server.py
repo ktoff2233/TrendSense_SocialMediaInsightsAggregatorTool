@@ -209,19 +209,19 @@ def insert_twitter_data():
     global test_extraction, test_trends
     try:
         # Return data from scraping side
-        #trends = twitter_api.get_trends(50)
-        trends = test_trends
+        trends = twitter_api.get_trends(50)
         for trend in trends["trends"]:
             # Summarising Top Trending Posts in the Trend
+            print("before ai")
             aiPrompt = ""
             for post in trend["posts"]:
                 aiPrompt += post["full_text"] + " "
             analyse_content = []
             analyse_content.append(aiPrompt)
             for media in trend["posts"]:
-                analyse_content.append(media["entities"])
-            #aiSummary = ai_model.generate_content_analysis(aiPrompt)
-            aiSummary = test_extraction
+                for entity in media["entities"]:
+                    analyse_content.append(entity)
+            aiSummary = ai_model.generate_content_analysis(aiPrompt)
             dict_Data = extract_trend_data(aiSummary)
             # Extract opportunity, risk, sentimanet and branding strategy from AI summary
             safetyCategories = dict_Data.get("safety_categories", [])
@@ -246,7 +246,8 @@ def insert_twitter_data():
                 return None
             insert_trend_url(next(get_db()), trend_id, trend["url"])
             for media in trend["posts"]:
-                insert_trend_url(next(get_db()), trend_id, media["entities"])
+                for entity in media["entities"]:
+                    insert_trend_url(next(get_db()), trend_id, entity)
             for category in generalCategories:
                 id = get_category_id(next(get_db()),category)
                 insert_trend_category(next(get_db()), trend_id, id if id else 15)
@@ -267,7 +268,10 @@ def insert_twitter_data():
             insert_twitter_post_volume(next(get_db()), trend_id,tweet_volume if tweet_volume else 0)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-#
+
+def insert_youtube_data():
+    pass
+
 # @app.post("/analyse_user_prompt/")
 # async def analyse_prompt(request: PromptRequest):
 #     """API endpoint to analyse content (for direct user input prompt)"""
@@ -329,48 +333,3 @@ def insert_twitter_data():
 # start_date = datetime.now() - timedelta(days=30)
 # end_date = datetime.now()
 # print(get_trend_safety_categories(time_period="monthly"))
-
-test_extraction = [{'Summary': "Early reactions to 'Captain America: Brave New World' suggest the movie is not meeting expectations. Initial feedback indicates potential issues with the film's quality. Further reviews are needed to assess the overall reception."}, {'Opportunities': " *   **Counter-Narrative Engagement:** Brands can create content that playfully contrasts the negative sentiment, offering a refreshing or humorous take. This can attract attention and position the brand as aware and responsive.\n*   **Niche Audience Targeting:** Brands aligned with fan communities who are critical of the movie can offer them exclusive content, merchandise, or experiences. This demonstrates understanding and builds loyalty.\n*   **Creative Content Integration:** Brands can cleverly incorporate the negative reviews into their marketing campaigns, using self-deprecating humor or ironic messaging to stand out and generate buzz.\n*   **Partnerships with Influencers:** Collaborate with film critics or pop culture commentators who share similar views to create sponsored content that analyzes the movie's shortcomings and offers alternative recommendations.\n*   **Capitalize on Remedial Hype:** If the movie does badly, but the characters are still popular, focus on the characters, rather than the film.", 'Risks': " *   **Alienating the Fan Base:** Directly criticizing or mocking the movie could backfire and alienate fans who are still excited about it, regardless of reviews. This is especially true for brands heavily reliant on Marvel's broader appeal.\n*   **Brand Dilution:** Associating with negativity, even in a humorous way, can dilute a brand's image, especially if it's known for positivity or family-friendly content.\n*   **Misinterpretation:** Sarcastic or ironic marketing can be misinterpreted, leading to negative backlash if the audience doesn't understand the intent.\n*   **Short-Term Gain, Long-Term Pain:** Capitalizing on negative sentiment might provide a temporary boost but could damage long-term relationships with Marvel or its parent company, Disney.\n*   **Reputational Damage:** If the criticism is perceived as mean-spirited or insensitive, it can damage the brand's reputation and lead to boycotts or negative PR."}, {'GeneralCategories': ['Entertainment'], 'SafetyCategories': ['Other']}, {'Sentiment': "Based on the statement, the general public sentiment towards 'Captain America: Brave New World' is likely to be negative. The statement expresses a lack of enthusiasm or disappointment, suggesting that the movie may not be well-received by audiences."}, {'GeneralBrandingStrategy': 'Brands should avoid direct association due to negative sentiment. Market areas focused on superhero entertainment or family entertainment could see a negative impact. Instead, focus on unrelated positive themes.'}]
-test_trends = {
-    "trends": [
-        {
-            "name": "#LIVPSG",
-            "url": "http://twitter.com/search?q=%23LIVPSG",
-            "promoted_content": None,
-            "query": "%23LIVPSG",
-            "tweet_volume": 70769,
-            "posts": [
-                {
-                    "full_text": "Le Gif de l'année... #PSG #Paris #Mercato #transfert #football #Ligue1McDonalds #ChampionsLeague #PSGLIV #LIVPSG #Dembele #Liverpool",
-                    "favorite_count": 1664,
-                    "reply_count": 28,
-                    "retweet_count": 208,
-                    "lang": "fr",
-                    "entities": [
-                        "https://video.twimg.com/tweet_video/Gly_fDDWYAAi42i.mp4"
-                    ]
-                }
-            ]
-        },
-        {
-            "name": "Burkes",
-            "url": "http://twitter.com/search?q=Burkes",
-            "promoted_content": None,
-            "query": "Burkes",
-            "tweet_volume": 12345,
-            "posts": [
-                {
-                    "full_text": "The Burkes are in Washington lads 😂😂😂😂😂",
-                    "favorite_count": 150,
-                    "reply_count": 4,
-                    "retweet_count": 16,
-                    "lang": "en",
-                    "entities": [
-                        "https://video.twimg.com/tweet_video/GlyKhH6X0AAlmU3.mp4"
-                    ]
-                }
-            ]
-        }
-    ]
-}
-insert_twitter_data()

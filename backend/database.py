@@ -525,4 +525,3 @@ def get_trend_by_id(db: Session, trend_id: int):
 # start_date = datetime.now() - timedelta(days=30)
 # end_date = datetime.now()
 # print(get_all_trend_safety_categories(next(get_db()), start_date, end_date, 10))
-create_db()
