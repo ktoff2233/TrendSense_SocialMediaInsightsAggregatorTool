@@ -39,6 +39,19 @@ class TikTokAPI:
                 "comment_count": video["statistics"]["comment_count"],
                 "comments": []
             }
+
+            try:
+                video_url = video["video"]["play_addr_bytevc1"]["url_list"][0]
+            except KeyError:
+                video_url = video["video"]["play_addr"]["url_list"][0]
+            video["url"] = video_url
+
+            sticker_texts = []
+            if video["interaction_stickers"]:
+                for sticker in video["interaction_stickers"]:
+                    try: sticker_texts.append(sticker["text_info"])
+                    except KeyError: continue
+            video_data["sticker_texts"] = sticker_texts
             self.videos_data.append(video_data)
 
 
