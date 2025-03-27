@@ -344,11 +344,12 @@ def generate_insert_ai_summary(prompt,platform):
 # Scheduler Configuration
 # ---------------------------------------------------------------
 # Configure Scheduler for periodic database updates
-# scheduler = BackgroundScheduler()
-# update_times = [6, 12, 8, 23]
-# for hour in update_times:
-#     scheduler.add_job(update_database, 'cron', hour=hour)
-# scheduler.start()
+scheduler = BackgroundScheduler()
+update_times = [6, 12, 8, 23]
+for hour in update_times:
+    scheduler.add_job(insert_youtube_data(), 'cron', hour=hour)
+    scheduler.add_job(insert_twitter_data(), 'cron', hour=hour)
+scheduler.start()
 
 # ---------------------------------------------------------------
 # ---------------------------------------------------------------
