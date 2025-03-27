@@ -212,7 +212,6 @@ def insert_twitter_data():
         trends = twitter_api.get_trends(50)
         for trend in trends["trends"]:
             # Summarising Top Trending Posts in the Trend
-            print("before ai")
             aiPrompt = ""
             for post in trend["posts"]:
                 aiPrompt += post["full_text"] + " "
@@ -231,7 +230,6 @@ def insert_twitter_data():
             sentiment = dict_Data.get("sentiment", "")
             brandingStrategy = dict_Data.get("branding_strategy", "")
             summary = dict_Data.get("summary", "")
-
             # Insert trend into Database
             trend_id = insert_trending_content_summary(next(get_db()),
                                                        platform_id=1,
