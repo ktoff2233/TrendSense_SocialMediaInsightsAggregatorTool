@@ -1,3 +1,5 @@
+from venv import create
+
 from requests import session
 from sqlalchemy.orm import sessionmaker,declarative_base, relationship, Session, aliased
 from database_table_models import Base, Platform, Category, SafetyCategory, AITrendResponse, SafetyTrendCategory, \
@@ -33,7 +35,7 @@ def init_categories(db: Session):
     categories = [
         "Sports", "News", "Politics", "Games", "Entertainment",
         "Fashion", "Music", "Comedy", "Meme", "Video",
-        "Technology", "Business", "Other"
+        "Technology", "Business", "Environmental Awareness","Climate Change Concerns","Other"
     ]
     try:
         for category_name in categories:
@@ -67,7 +69,10 @@ def init_safety_categories(db: Session):
         'Illegal Drugs/Tobacco/E-Cigarettes/Vaping/Alcohol',
         'Spam or Harmful Content',
         'Terrorism',
-        'Sensitive Social Issues'
+        'Sensitive Social Issues',
+        'Environmental Misinformation',
+        'Eco-Terrorism',
+        'Other'
     ]
     try:
         for safety_category_name in safety_categories:
@@ -245,7 +250,7 @@ def insert_twitter_post_volume(db: Session, trend_id: int, tweet_volume: int):
         print(f"Unexpected error: {str(e)}")
 
 #Get content
-def get_trend_by_platform_date(db: Session, start_date,end_date,platform_name:str, query_limit: int = 50, offset: int = 0):
+def get_trends_by_platform_date(db: Session, start_date,end_date,platform_name:str, query_limit: int = 50, offset: int = 0):
     try:
         start_date_format = start_date.strftime('%Y-%m-%d')
         end_date_format = end_date.strftime('%Y-%m-%d')
@@ -333,7 +338,7 @@ def get_twitter_trend_data(db: Session, start_date, end_date, query_limit: int =
 
 def get_platform_id(db: Session, platform_name: str):
     try:
-        platform = db.query(Platform).filter(Platform.platform_name == platform_name).first()
+        platform = db.query(Platform).filter(Platform.platform_name == platform_name.capitalize()).first()
         if platform:
             return platform.platform_id
         else:
@@ -437,37 +442,66 @@ def get_all_trend_categories(db: Session, start_date,end_date, query_limit: int 
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
 
-# def get_all_trend_safety_categories(db: Session, start_date,end_date, query_limit: int = 10):
-#     try:
-#         start_date_format = start_date.strftime('%Y-%m-%d')
-#         end_date_format = end_date.strftime('%Y-%m-%d')
-#         get_trend_safety_categories_query = """
-#         SELECT
-#         stc.trend_id,
-#         GROUP_CONCAT(DISTINCT sc.safety_category_name) AS safety_categories
-#         FROM SafetyTrendCategories stc
-#         JOIN SafetyCategories sc ON stc.safety_category_id = sc.safety_category_id
-#         JOIN AITrendResponses ait ON stc.trend_id = ait.trend_id
-#         WHERE ait.created_at BETWEEN :start_date AND :end_date
-#         GROUP BY stc.trend_id
-#         """.strip()
-#         if query_limit > 0:
-#             get_trend_safety_categories_query += " LIMIT :query_limit"
-#         get_trend_safety_categories_query += ";"
-#         result = db.execute(text(get_trend_safety_categories_query), {
-#             'start_date': start_date_format,
-#             'end_date': end_date_format,
-#             'query_limit': query_limit  # Pass the limit as a parameter
-#         })
-#
-#         trends = result.fetchall()
-#
-#         return trends
-#     except SQLAlchemyError as e:
-#         print(f"Error during database operation: {str(e)}")
-#     except Exception as e:
-#         print(f"Unexpected error: {str(e)}")
-#
+def get_all_trend_safety_categories(db: Session, start_date,end_date, query_limit: int = 10):
+    try:
+        start_date_format = start_date.strftime('%Y-%m-%d')
+        end_date_format = end_date.strftime('%Y-%m-%d')
+        get_trend_safety_categories_query = """
+        SELECT
+        stc.trend_id,
+        GROUP_CONCAT(DISTINCT sc.safety_category_name) AS safety_categories
+        FROM SafetyTrendCategories stc
+        JOIN SafetyCategories sc ON stc.safety_category_id = sc.safety_category_id
+        JOIN AITrendResponses ait ON stc.trend_id = ait.trend_id
+        WHERE ait.created_at BETWEEN :start_date AND :end_date
+        GROUP BY stc.trend_id
+        """.strip()
+        if query_limit > 0:
+            get_trend_safety_categories_query += " LIMIT :query_limit"
+        get_trend_safety_categories_query += ";"
+        result = db.execute(text(get_trend_safety_categories_query), {
+            'start_date': start_date_format,
+            'end_date': end_date_format,
+            'query_limit': query_limit  # Pass the limit as a parameter
+        })
+
+        trends = result.fetchall()
+
+        return trends
+    except SQLAlchemyError as e:
+        print(f"Error during database operation: {str(e)}")
+    except Exception as e:
+        print(f"Unexpected error: {str(e)}")
+def get_trend_by_id(db: Session, trend_id: int):
+    try:
+        get_trend_query = """
+            SELECT 
+            t.*,
+            GROUP_CONCAT(DISTINCT c.category_name) AS categories, 
+            GROUP_CONCAT(DISTINCT sc.safety_category_name) AS safety_categories,
+            GROUP_CONCAT(DISTINCT tu.trend_url) AS trend_urls
+            FROM AITrendResponses t
+            LEFT JOIN TrendCategories tc ON t.trend_id = tc.trend_id
+            LEFT JOIN Categories c ON tc.category_id = c.category_id
+            LEFT JOIN SafetyTrendCategories tsc ON t.trend_id = tsc.trend_id
+            LEFT JOIN SafetyCategories sc ON tsc.safety_category_id = sc.safety_category_id
+            LEFT JOIN TrendUrls tu ON t.trend_id = tu.trend_id
+            LEFT JOIN YoutubeTrendsData y ON t.trend_id = y.trend_id
+            LEFT JOIN TwitterPostsVolume tw ON t.trend_id = tw.trend_id
+            WHERE t.trend_id = :trend_id
+            GROUP BY t.trend_id;
+        """
+
+        result = db.execute(text(get_trend_query), {"trend_id": trend_id})
+        trend = result.fetchone()
+
+        return trend
+    except SQLAlchemyError as e:
+        print(f"Error during database operation: {str(e)}")
+        return None
+    except Exception as e:
+        print(f"Unexpected error: {str(e)}")
+        return None
 # for i in range(12,16):
 #     insert_twitter_post_volume(next(get_db()), i,1200+i)
 # start_date = datetime.now() - timedelta(days=10)
@@ -491,4 +525,4 @@ def get_all_trend_categories(db: Session, start_date,end_date, query_limit: int 
 # start_date = datetime.now() - timedelta(days=30)
 # end_date = datetime.now()
 # print(get_all_trend_safety_categories(next(get_db()), start_date, end_date, 10))
-
+create_db()

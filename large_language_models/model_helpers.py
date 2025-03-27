@@ -23,6 +23,8 @@ class GeneralCategories(Enum):
     Video = "Video"
     Technology = "Technology"
     Business = "Business"
+    Environmental_Awareness = "Environmental Awareness"
+    Climate_Change_Concerns = "Climate Change Concerns"
     Other = "Other"
 
 class SafetyCategories(Enum):
@@ -37,6 +39,9 @@ class SafetyCategories(Enum):
     SpamOrHarmfulContent = "Spam or Harmful Content"
     Terrorism = "Terrorism"
     SensitiveSocialIssues = "Sensitive Social Issues"
+    Environmental_Misinformation = "Environmental Misinformation"
+    Eco_Terrorism = "Eco-Terrorism"
+    Other = "Other"
 
 class SummaryFormat(BaseModel):
     Summary: str

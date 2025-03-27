@@ -113,9 +113,9 @@ to_analyse = ['Super Bowl LIX: The Eagles dominant win as well as Kendrick Lamar
                'Zelenskyy demands Ukraine be involved in peace talks between Russia and US',
                'Army Helicopter mid-air crash with American Airlines regional jet, causing both to plunge into the Potomac River, 0 survivors']
 #
-model2 = AIModel()
-print(model2.generate_content_analysis("Captain America Brave New World is not great"))
-#
+# model2 = AIModel()
+# print(model2.generate_content_analysis("Captain America Brave New World is not great"))
+# #
 #
 # model = AIModel()
 # tweet = [
