@@ -5,7 +5,7 @@
         return (
             <>
                 <h2>{trend_name}</h2>
-                <p><strong>Creation Date:</strong> {created_at}</p>
+                <p><strong>Analysis Date:</strong> {created_at}</p>
                 <h4>Trend Summary: </h4>
                 <p>{summary}</p>
 

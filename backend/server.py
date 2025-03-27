@@ -206,7 +206,6 @@ def extract_trend_data(aiSummaryList):
 
 
 def insert_twitter_data():
-    global test_extraction, test_trends
     try:
         # Return data from scraping side
         trends = twitter_api.get_trends(50)
@@ -220,28 +219,11 @@ def insert_twitter_data():
             for media in trend["posts"]:
                 for entity in media["entities"]:
                     analyse_content.append(entity)
-            aiSummary = ai_model.generate_content_analysis(aiPrompt)
-            dict_Data = extract_trend_data(aiSummary)
-            # Extract opportunity, risk, sentimanet and branding strategy from AI summary
-            safetyCategories = dict_Data.get("safety_categories", [])
-            generalCategories = dict_Data.get("general_categories", [])
-            opportunity = dict_Data.get("opportunities", "")
-            risk = dict_Data.get("risks", "")
-            sentiment = dict_Data.get("sentiment", "")
-            brandingStrategy = dict_Data.get("branding_strategy", "")
-            summary = dict_Data.get("summary", "")
-            # Insert trend into Database
-            trend_id = insert_trending_content_summary(next(get_db()),
-                                                       platform_id=1,
-                                                       trend_name=trend["name"],
-                                                       summary=summary,
-                                                       opportunity=opportunity,
-                                                       risk=risk,
-                                                       sentiment=sentiment,
-                                                       branding_strategy=brandingStrategy)
+            trend_id, generalCategories,safetyCategories = generate_insert_ai_summary(analyse_content,1)
+
             if not trend_id:
                 print("Failed to insert the trend.")
-                return None
+                continue
             insert_trend_url(next(get_db()), trend_id, trend["url"])
             for media in trend["posts"]:
                 for entity in media["entities"]:
@@ -268,8 +250,59 @@ def insert_twitter_data():
         raise HTTPException(status_code=500, detail=str(e))
 
 def insert_youtube_data():
-    pass
+    try:
+        yt_api = YoutubeAPI()
+        yt_api.get_trend_video_ids()
+        yt_api.download_trending_videos_data()
+        for videoId in yt_api.trend_video_ids:
+            video =yt_api.get_video_data(videoId)
+            prompts = []
+            prompts.append(video["keywords"])
+            prompts.append(video["url"])
+            trendId, generalCategories,safetyCategories = generate_insert_ai_summary(prompt=prompts, platform=2)
+            if not trendId:
+                print("Failed to insert the trend.")
+                continue
+            insert_trend_url(next(get_db()), trendId,video["url"])
+            for category in generalCategories:
+                id = get_category_id(next(get_db()),category)
+                insert_trend_category(next(get_db()), trend_id, id if id else 15)
+            for safety_category in safetyCategories:
+                id = get_safety_category_id(next(get_db()),safety_category)
+                insert_trend_safety_category(next(get_db()), trend_id, id if id else 14)
+            insert_youtube_trend_data(next(get_db()),
+                                      trend_id=trendId,
+                                      title=video["title"],
+                                      author=video["author"],
+                                      like_count=video["like_count"],
+                                      comment_count=video["comment_count"],
+                                      view_count=video["view_count"],
+                                      published_date=video["published_date"],
+                                      length_secs=video["length_secs"],
+                                      thumbnail_url=video["thumbnail_url"],
+                                      description=video["description"])
 
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+def generate_insert_ai_summary(prompt,platform):
+    aiSummary = ai_model.generate_content_analysis(prompt)
+    dict_Data = extract_trend_data(aiSummary)
+    safetyCategories = dict_Data.get("safety_categories", [])
+    generalCategories = dict_Data.get("general_categories", [])
+    opportunity = dict_Data.get("opportunities", "")
+    risk = dict_Data.get("risks", "")
+    sentiment = dict_Data.get("sentiment", "")
+    brandingStrategy = dict_Data.get("branding_strategy", "")
+    summary = dict_Data.get("summary", "")
+    trend_id = insert_trending_content_summary(next(get_db()),
+                                               platform_id=platform,
+                                               trend_name=trend["name"],
+                                               summary=summary,
+                                               opportunity=opportunity,
+                                               risk=risk,
+                                               sentiment=sentiment,
+                                               branding_strategy=brandingStrategy)
+    return trend_id, safetyCategories, generalCategories
 # @app.post("/analyse_user_prompt/")
 # async def analyse_prompt(request: PromptRequest):
 #     """API endpoint to analyse content (for direct user input prompt)"""
