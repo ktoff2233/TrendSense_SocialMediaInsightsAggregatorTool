@@ -7,6 +7,21 @@ python -m venv .venv
 pip install -r requirements.txt
 
 
+## Running The Frontend
+### Installation
+In order to run the frontend for the first time you need 'Node.js' and 'npm' installed
+If you don't have these tools installed yet, you can download them from the official websites:
+- [Download Node.js](https://nodejs.org/)
+- [Install npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
+
+## Initialising
+1. Navigate to the frontend directory: cd frontend
+2. Install dependencies in package.json: npm install
+
+### Running The Code
+npm run dev
+
+
 ## Getting started
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.

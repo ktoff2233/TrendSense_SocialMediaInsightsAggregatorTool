@@ -1,6 +1,6 @@
 .sidebar {
   width: 250px;
-  height: 100vh;
+  min-height: 100%;
   background-color: #ffffff;
   border-right: 1px solid #e0e0e0;
   padding: 20px;
@@ -64,4 +64,48 @@
 .trending-section a {
   padding-left: 20px;
   display: block;
+}
+
+.social-media-link {
+  display: flex;
+  align-items: center;
+  margin: 10px;
+}
+
+.social-media-link img {
+  width: 21px;
+  height: 21px; 
+  margin-right: 10px;
+  transform: translateY(5px);
+}
+
+/* Medium collapse: Shrink sidebar */
+@media (max-width: 1250px) {
+  .sidebar {
+    width: 70px;
+    padding: 10px;
+  }
+
+  .logo img {
+    width: 100px;
+    height: 50px;
+  }
+
+  .sidebar nav a {
+    text-align: center;
+    font-size: 0;
+  }
+
+  .social-media-link img {
+    margin-right: 0;
+  }
+}
+
+/* Full collapse: Hide sidebar */
+@media (max-width: 800px) {
+  .sidebar {
+    width: 0; 
+    opacity: 0; 
+    pointer-events: none; 
+  }
 }
