@@ -94,8 +94,7 @@ class YoutubeTrendData(Base):
 class TikTokVideoData(Base):
     __tablename__ = 'TikTokVideoData'
 
-    trend_id = Column(Integer, ForeignKey('AITrendResponses.trend_id'), nullable=False)
-    tiktok_id = Column(String(100), primary_key=True, autoincrement=True)
+    trend_id = Column(Integer, ForeignKey('AITrendResponses.trend_id'), nullable=False, primary_key=True)
     author = Column(String(100))
     author_bio = Column(String(100))
     author_region = Column(String(100))
@@ -112,8 +111,8 @@ class TikTokVideoData(Base):
 class TikTokComment(Base):
     __tablename__ = 'TikTokCommentData'
 
-    tiktok_id = Column(String(100), ForeignKey('TikTokVideoData.tiktok_id'), primary_key=True)
-    comment = Column(String(100))
+    trend_id = Column(Integer, ForeignKey('TikTokVideoData.trend_id'), primary_key=True)
+    comment = Column(Text, primary_key=True)
     tiktok = relationship('TikTokVideoData', back_populates="comments")
 
 class TwitterTrendData(Base):
