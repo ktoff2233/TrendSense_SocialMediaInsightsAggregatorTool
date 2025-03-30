@@ -11,7 +11,6 @@ class Platform(Base):
     platform_id = Column(Integer, primary_key=True, autoincrement=True)
     platform_name = Column(String(255), unique=True, nullable=False)
 
-
     trends = relationship("AITrendResponse", back_populates="platform", cascade="all, delete-orphan")
 
 # Stores the ids for each category
@@ -21,7 +20,6 @@ class Category(Base):
     category_id = Column(Integer, primary_key=True, autoincrement=True)
     category_name = Column(String(255), unique=True, nullable=False)
 
-
     trend_categories = relationship("TrendCategory", back_populates="category")
 
 # Stores the ids for each safety category
@@ -30,7 +28,6 @@ class SafetyCategory(Base):
 
     safety_category_id = Column(Integer, primary_key=True, autoincrement=True)
     safety_category_name = Column(String(255), unique=True, nullable=False)
-
 
     safety_trend_categories = relationship("SafetyTrendCategory", back_populates="safety_category")
 
@@ -54,6 +51,7 @@ class AITrendResponse(Base):
     safety_trend_categories = relationship("SafetyTrendCategory", back_populates="trend")
     trend_categories = relationship("TrendCategory", back_populates="trend")
     youtube_trend_data = relationship("YoutubeTrendData", uselist=False, back_populates="trend")
+    tiktok_video_data = relationship("TikTokVideoData", uselist=False, back_populates="trend")
     twitter_trend_data = relationship("TwitterTrendData", uselist=False, back_populates="trend")
     twitter_post_volume = relationship("TwitterPostVolume", uselist=False, back_populates="trend")
     trend_urls = relationship("TrendUrl", back_populates="trend", cascade="all, delete-orphan")
@@ -73,7 +71,6 @@ class TrendCategory(Base):
     trend_id = Column(Integer, ForeignKey('AITrendResponses.trend_id'), primary_key=True)
     category_id = Column(Integer, ForeignKey('Categories.category_id'), primary_key=True)
 
-
     trend = relationship("AITrendResponse", back_populates="trend_categories")
     category = relationship("Category", back_populates="trend_categories")
 
@@ -91,20 +88,42 @@ class YoutubeTrendData(Base):
     thumbnail_url = Column(Text)
     description = Column(Text)
 
-
     trend = relationship("AITrendResponse", back_populates="youtube_trend_data")
+
+class TikTokVideoData(Base):
+    __tablename__ = 'TikTokVideoData'
+
+    trend_id = Column(Integer, ForeignKey('AITrendResponses.trend_id'), nullable=False, primary_key=True)
+    author = Column(String(100))
+    author_bio = Column(String(100))
+    author_region = Column(String(100))
+    date = Column(String(100))
+    desc = Column(String(100))
+    lang = Column(String(100))
+    play_count = Column(Integer, default=0)
+    like_count = Column(Integer, default=0)
+    comment_count = Column(Integer, default=0)
+    comments = relationship('TikTokComment', back_populates="tiktok", cascade="all, delete-orphan")
+
+    trend = relationship("AITrendResponse", back_populates="tiktok_video_data")
+
+class TikTokComment(Base):
+    __tablename__ = 'TikTokCommentData'
+
+    trend_id = Column(Integer, ForeignKey('TikTokVideoData.trend_id'), primary_key=True)
+    comment = Column(Text, primary_key=True)
+    tiktok = relationship('TikTokVideoData', back_populates="comments")
 
 class TwitterTrendData(Base):
     __tablename__ = 'TwitterTrendsData'
 
-    twitter_post_id = Column(Integer, primary_key=True, autoincrement=True)
     trend_id = Column(Integer, ForeignKey('AITrendResponses.trend_id'), nullable=False)
+    twitter_post_id = Column(Integer, primary_key=True, autoincrement=True)
     tweet_name = Column(String(100))
     favourite_count = Column(Integer, default=0)
     reply_count = Column(Integer, default=0)
     retweet_count = Column(Integer, default=0)
     tweet_language = Column(String(20))
-
 
     trend = relationship("AITrendResponse", back_populates="twitter_trend_data")
 

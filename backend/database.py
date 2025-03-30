@@ -3,7 +3,7 @@ from venv import create
 from requests import session
 from sqlalchemy.orm import sessionmaker,declarative_base, relationship, Session, aliased
 from database_table_models import Base, Platform, Category, SafetyCategory, AITrendResponse, SafetyTrendCategory, \
-    TrendCategory, YoutubeTrendData, TwitterTrendData, TwitterPostVolume, TrendUrl
+    TrendCategory, YoutubeTrendData, TikTokVideoData, TikTokComment, TwitterTrendData, TwitterPostVolume, TrendUrl
 from sqlalchemy import Column, Integer, String, Text, ForeignKey, TIMESTAMP, create_engine, func,text
 from sqlalchemy.ext.declarative import declarative_base
 from datetime import datetime, timedelta
@@ -191,6 +191,49 @@ def insert_youtube_trend_data(db: Session, trend_id: int, title: str, author: st
         )
         db.add(youtube_trend_data)
         db.commit()
+    except SQLAlchemyError as e:
+        db.rollback()
+        print(f"Error during database operation: {str(e)}")
+    except Exception as e:
+        db.rollback()
+        print(f"Unexpected error: {str(e)}")
+
+def insert_tiktok_data(db: Session, trend_id: int, author: str, author_bio: str,
+                             author_region: str, date: str, desc: str, lang: str, play_count: int, like_count: int, comment_count: int):
+    try:
+        if not trend_id:
+            return "Trend id not provided"
+
+        tiktok_trend_data = TikTokVideoData(
+            trend_id=trend_id,
+            author=author,
+            author_bio=author_bio,
+            author_region=author_region,
+            date=date,
+            desc=desc,
+            lang=lang,
+            play_count=play_count,
+            like_count=like_count,
+            comment_count=comment_count,
+        )
+        db.add(tiktok_trend_data)
+        db.commit()
+    except SQLAlchemyError as e:
+        db.rollback()
+        print(f"Error during database operation: {str(e)}")
+    except Exception as e:
+        db.rollback()
+        print(f"Unexpected error: {str(e)}")
+# have to fix comments table to composite key of comment and id
+def insert_tiktok_comments(db: Session, trend_id: int, comments: list[str]):
+    try:
+        if not tiktok_id:
+            return "Trend id not provided"
+        for comment in comments:
+            comment_data = TikTokComment(trend_id=trend_id, comment=comment)
+            db.add(comment_data)
+        db.commit()
+
     except SQLAlchemyError as e:
         db.rollback()
         print(f"Error during database operation: {str(e)}")
