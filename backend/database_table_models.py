@@ -103,8 +103,6 @@ class TikTokVideoData(Base):
     play_count = Column(Integer, default=0)
     like_count = Column(Integer, default=0)
     comment_count = Column(Integer, default=0)
-    comments = relationship('TikTokComment', back_populates="tiktok", cascade="all, delete-orphan")
-
     trend = relationship("AITrendResponse", back_populates="tiktok_video_data")
 
 class TikTokComment(Base):
@@ -112,7 +110,6 @@ class TikTokComment(Base):
 
     trend_id = Column(Integer, ForeignKey('TikTokVideoData.trend_id'), primary_key=True)
     comment = Column(Text, primary_key=True)
-    tiktok = relationship('TikTokVideoData', back_populates="comments")
 
 class TwitterTrendData(Base):
     __tablename__ = 'TwitterTrendsData'

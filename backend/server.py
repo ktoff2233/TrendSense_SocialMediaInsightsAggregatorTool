@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 from fastapi import FastAPI, HTTPException, Query, Depends
 from pydantic import BaseModel
 import mysql.connector
-from apscheduler.schedulers.background import BackgroundScheduler
+#from apscheduler.schedulers.background import BackgroundScheduler
 #from database import get_trend_by_platform_date, insert_twitter_trend_data, insert_trending_content_summary, get_db, get_twitter_trend_data
 from database import *
 import calendar
@@ -14,13 +14,11 @@ from fastapi.middleware.cors import CORSMiddleware
 # # Add paths to necessary modules
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "large_language_models")))
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "scraping")))
-#import large_language_models.text_analysis                 # IntelliJ
+#from large_language_models import text_analysis           # IntelliJ)
 import text_analysis                                        # VSCode
-
-#from scraping.twitter import TwitterAPI                    # IntelliJ
-from twitter import TwitterAPI
-from youtube import YouTubeAPI
-from tiktok import TikTokAPI
+#
+#from scraping.twitter import TwitterAPI                   # IntelliJ
+from twitter import TwitterAPI                              # VSCode
 
 # ---------------------------------------------------------------
 # Server Configuration
@@ -29,7 +27,7 @@ app = FastAPI()
 
 # Initialize AI Model and Twitter API
 ai_model = text_analysis.AIModel()
-twitter_api = TwitterAPI()
+#twitter_api = TwitterAPI()
 origins = ["http://localhost:3000", "*"]
 app.add_middleware(
     CORSMiddleware,
@@ -94,7 +92,7 @@ def get_trends(
         return trend_list
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-@app.get("get_twitter_trend_data")
+@app.get("/get_twitter_trend_data")
 def get_twitter_data(    query_limit: int = 50,
                                time_period: str = Query("daily", description="Retrieve trends within the specified range")):
     try:
@@ -122,7 +120,7 @@ def get_twitter_data(    query_limit: int = 50,
         return trend_list
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-@app.get("get_trend_categories")
+@app.get("/get_trend_categories")
 def get_trend_categories(    query_limit: int = 50,
                          time_period: str = Query("daily", description="Retrieve trends within the specified range")):
     try:
@@ -145,7 +143,7 @@ def get_trend_categories(    query_limit: int = 50,
         return trend_list
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-@app.get("get_trend_safety_categories")
+@app.get("/get_trend_safety_categories")
 def get_trend_safety_categories(    query_limit: int = 50,
                              time_period: str = Query("daily", description="Retrieve trends within the specified range")):
     try:
@@ -253,10 +251,10 @@ def insert_twitter_data():
 
 def insert_youtube_data():
     try:
-        yt_api = YouTubeAPI()
+        yt_api = YoutubeAPI()
         yt_api.get_trend_video_ids()
         yt_api.download_trending_videos_data()
-        for videoId in yt_api.trending_video_ids:
+        for videoId in yt_api.trend_video_ids:
             video =yt_api.get_video_data(videoId)
             prompts = []
             prompts.append(video["keywords"])
@@ -286,7 +284,6 @@ def insert_youtube_data():
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-
 def generate_insert_ai_summary(prompt,platform):
     aiSummary = ai_model.generate_content_analysis(prompt)
     dict_Data = extract_trend_data(aiSummary)
@@ -347,13 +344,12 @@ def generate_insert_ai_summary(prompt,platform):
 # Scheduler Configuration
 # ---------------------------------------------------------------
 # Configure Scheduler for periodic database updates
-
-scheduler = BackgroundScheduler()
-update_times = [6, 12, 8, 23]
-for hour in update_times:
-    scheduler.add_job(insert_youtube_data(), 'cron', hour=hour)
-    scheduler.add_job(insert_twitter_data(), 'cron', hour=hour)
-scheduler.start()
+# scheduler = BackgroundScheduler()
+# update_times = [6, 12, 8, 23]
+# for hour in update_times:
+#     scheduler.add_job(insert_youtube_data(), 'cron', hour=hour)
+#     scheduler.add_job(insert_twitter_data(), 'cron', hour=hour)
+# scheduler.start()
 
 # ---------------------------------------------------------------
 # ---------------------------------------------------------------
@@ -365,7 +361,7 @@ scheduler.start()
 # trends = get_trends("Twitter",10,"weekly")
 # print(trends)
 # print(f"Raw database trends: {trends}")  # Debugging lin
-# print(get_twitter_data(time_period="monthly"))
+# # print(get_twitter_data(time_period="monthly"))
 # start_date = datetime.now() - timedelta(days=30)
 # end_date = datetime.now()
 # print(get_trend_safety_categories(time_period="monthly"))
