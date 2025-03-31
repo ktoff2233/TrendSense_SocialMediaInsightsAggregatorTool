@@ -92,7 +92,7 @@ def get_trends(
         return trend_list
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-@app.get("get_twitter_trend_data")
+@app.get("/get_twitter_trend_data")
 def get_twitter_data(    query_limit: int = 50,
                                time_period: str = Query("daily", description="Retrieve trends within the specified range")):
     try:
@@ -120,7 +120,7 @@ def get_twitter_data(    query_limit: int = 50,
         return trend_list
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-@app.get("get_trend_categories")
+@app.get("/get_trend_categories")
 def get_trend_categories(    query_limit: int = 50,
                          time_period: str = Query("daily", description="Retrieve trends within the specified range")):
     try:
@@ -143,7 +143,7 @@ def get_trend_categories(    query_limit: int = 50,
         return trend_list
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-@app.get("get_trend_safety_categories")
+@app.get("/get_trend_safety_categories")
 def get_trend_safety_categories(    query_limit: int = 50,
                              time_period: str = Query("daily", description="Retrieve trends within the specified range")):
     try:
@@ -344,12 +344,12 @@ def generate_insert_ai_summary(prompt,platform):
 # Scheduler Configuration
 # ---------------------------------------------------------------
 # Configure Scheduler for periodic database updates
-scheduler = BackgroundScheduler()
-update_times = [6, 12, 8, 23]
-for hour in update_times:
-    scheduler.add_job(insert_youtube_data(), 'cron', hour=hour)
-    scheduler.add_job(insert_twitter_data(), 'cron', hour=hour)
-scheduler.start()
+# scheduler = BackgroundScheduler()
+# update_times = [6, 12, 8, 23]
+# for hour in update_times:
+#     scheduler.add_job(insert_youtube_data(), 'cron', hour=hour)
+#     scheduler.add_job(insert_twitter_data(), 'cron', hour=hour)
+# scheduler.start()
 
 # ---------------------------------------------------------------
 # ---------------------------------------------------------------
@@ -361,7 +361,7 @@ scheduler.start()
 # trends = get_trends("Twitter",10,"weekly")
 # print(trends)
 # print(f"Raw database trends: {trends}")  # Debugging lin
-# print(get_twitter_data(time_period="monthly"))
+# # print(get_twitter_data(time_period="monthly"))
 # start_date = datetime.now() - timedelta(days=30)
 # end_date = datetime.now()
 # print(get_trend_safety_categories(time_period="monthly"))

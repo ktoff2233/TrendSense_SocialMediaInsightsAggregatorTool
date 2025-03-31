@@ -1,5 +1,5 @@
-from venv import create
 
+from fastapi import Depends
 from requests import session
 from sqlalchemy.orm import sessionmaker,declarative_base, relationship, Session, aliased
 from database_table_models import Base, Platform, Category, SafetyCategory, AITrendResponse, SafetyTrendCategory, \
@@ -250,7 +250,7 @@ def insert_twitter_post_volume(db: Session, trend_id: int, tweet_volume: int):
         print(f"Unexpected error: {str(e)}")
 
 #Get content
-def get_trends_by_platform_date(db: Session, start_date,end_date,platform_name:str, query_limit: int = 50, offset: int = 0):
+def get_trends_by_platform_date(db:Session,start_date,end_date,platform_name:str, query_limit: int = 50, offset: int = 0):
     try:
         start_date_format = start_date.strftime('%Y-%m-%d')
         end_date_format = end_date.strftime('%Y-%m-%d')
@@ -506,9 +506,9 @@ def get_trend_by_id(db: Session, trend_id: int):
 #     insert_twitter_post_volume(next(get_db()), i,1200+i)
 # start_date = datetime.now() - timedelta(days=10)
 # end_date = datetime.now()
-# trends = get_trend_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 10,0)
+# trends = get_trends_by_platform_date(start_date, end_date, "Twitter", 10,0,next(get_db()))
 #
-# # trends2 = get_trend_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 1,4)
+# #trends2 = get_trends_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 1,4)
 # print(trends)
 # print(trends2)
 # print(type(trends))

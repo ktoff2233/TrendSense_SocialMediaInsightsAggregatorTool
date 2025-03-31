@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import TrendingCard from './TrendingCard';
 import '../styles/Dashboard.css';
-import { useParams } from 'react-router-dom';
+// do not import react router dom, it breaks everything
 import StatCard from './StatCard';
 
 const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLimit, offset }) => {
