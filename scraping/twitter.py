@@ -49,7 +49,7 @@ class TwitterAPI:
         response = requests.get(self.url + "trends/available", headers=self.headers)
         if response.status_code == 200:
             locations = response.json()
-            print(locations)
+            #print(locations)
             os.makedirs('data/', exist_ok=True)
             with open('data/available_locations.json', 'w', encoding='utf-8') as file:
                 json.dump(locations, file, indent=4)

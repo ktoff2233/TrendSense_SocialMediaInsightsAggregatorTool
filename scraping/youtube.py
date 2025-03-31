@@ -95,7 +95,8 @@ class YouTubeAPI:
             self.videos_data.append(self.get_video_data(video_id))
             print(f"{video_id} done")
         timestamp = helpers.get_timestamp_now()
-        with open(f"response/youtube/trend-{timestamp}", "w", encoding="utf-8") as f:
+        print(f"{os.getcwd()}")
+        with open(f"../scraping/data/response/youtube/trend-{timestamp}", "w", encoding="utf-8") as f:
             json.dump(self.videos_data, f, indent=4)
 
 

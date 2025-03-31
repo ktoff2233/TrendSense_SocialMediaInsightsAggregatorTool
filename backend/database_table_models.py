@@ -11,7 +11,7 @@ class Platform(Base):
     platform_id = Column(Integer, primary_key=True, autoincrement=True)
     platform_name = Column(String(255), unique=True, nullable=False)
 
-    trends = relationship("AITrendResponse", back_populates="platform", cascade="all, delete-orphan")
+    trends = relationship("AITrendResponses", back_populates="platform", cascade="all, delete-orphan")
 
 # Stores the ids for each category
 class Category(Base):

@@ -227,7 +227,7 @@ def insert_tiktok_data(db: Session, trend_id: int, author: str, author_bio: str,
 # have to fix comments table to composite key of comment and id
 def insert_tiktok_comments(db: Session, trend_id: int, comments: list[str]):
     try:
-        if not tiktok_id:
+        if not trend_id:
             return "Trend id not provided"
         for comment in comments:
             comment_data = TikTokComment(trend_id=trend_id, comment=comment)
