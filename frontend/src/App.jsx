@@ -27,8 +27,11 @@ function App() {
           <div className="dashboard">
             <h1>Welcome to TrendSense</h1>
             </div>
-            {/* pass label to create a graph with the heading */}
+            {/* pass label to create a graph space with the heading 
+                create another prop for passing graph*/}
             <Graphs labels={['Revenue', 'Users', 'Traffic', 'Sales', 'Growth', 'Conversions']} />
+
+
             {/* <iframe
               src="https://chart-generator.draxlr.com/embed/kJPgZlMSvfQTvtZQBeTABIXplgWp14Qc"
               loading="lazy"
