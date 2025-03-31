@@ -131,9 +131,7 @@ def insert_trending_content_summary(db: Session, platform_id: int, trend_name: s
         )
 
         db.add(new_trend)
-
         db.commit()
-
         db.refresh(new_trend)
 
         return new_trend.trend_id
@@ -223,6 +221,7 @@ def insert_tiktok_data(db: Session, trend_id: int, author: str, author_bio: str,
     except Exception as e:
         db.rollback()
         print(f"Unexpected error: {str(e)}")
+
 # have to fix comments table to composite key of comment and id
 def insert_tiktok_comments(db: Session, trend_id: int, comments: list[str]):
     try:
@@ -254,6 +253,7 @@ def insert_trend_url(db: Session, trend_id: int, url: str):
     except Exception as e:
         db.rollback()
         print(f"Unexpected error: {str(e)}")
+
 def insert_twitter_trend_data(db: Session, trend_id: int, tweet_name: str,favourite_count: int, reply_count: int, retweet_count: int, tweet_language: str):
     try:
         twitter_trend_data = TwitterTrendData(
@@ -404,6 +404,7 @@ def get_category_id(db: Session, category_name: str):
         print(f"Error during database operation: {str(e)}")
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
+
 def get_safety_category_id(db: Session, safety_category_name: str):
     try:
         safety_category = db.query(SafetyCategory).filter(SafetyCategory.safety_category_name == safety_category_name).first()
@@ -429,6 +430,7 @@ def get_twitter_post_volume(db: Session, trend_id: int):
         print(f"Error during database operation: {str(e)}")
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
+
 def get_all_platforms(db: Session):
     try:
         platforms = db.query(Platform).all()
@@ -517,6 +519,7 @@ def get_all_trend_safety_categories(db: Session, start_date,end_date, query_limi
         print(f"Error during database operation: {str(e)}")
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
+
 def get_trend_by_id(db: Session, trend_id: int):
     try:
         get_trend_query = """

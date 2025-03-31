@@ -11,11 +11,12 @@ from fastapi.middleware.cors import CORSMiddleware
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "backend")))
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "large_language_models")))
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "scraping")))
-from backend.database import *
-from large_language_models import text_analysis, chatbot
-from scraping.twitter import TwitterAPI
-from scraping.youtube import YouTubeAPI
-from scraping.tiktok import TikTokAPI
+
+from database import *
+import text_analysis, chatbot
+from twitter import TwitterAPI
+from youtube import YouTubeAPI
+from tiktok import TikTokAPI
 
 # ---------------------------------------------------------------
 # Server Configuration
@@ -210,8 +211,6 @@ def extract_trend_data(aiSummaryList):
 
     return extracted_data
 
-
-
 def insert_twitter_data():
     try:
         twitter_api = TwitterAPI()
@@ -222,8 +221,7 @@ def insert_twitter_data():
             aiPrompt = ""
             for post in trend["posts"]:
                 aiPrompt += post["full_text"] + " "
-            analyse_content = []
-            analyse_content.append(aiPrompt)
+            analyse_content = [aiPrompt]
             for media in trend["posts"]:
                 for entity in media["entities"]:
                     analyse_content.append(entity)
@@ -262,22 +260,29 @@ def insert_youtube_data():
         yt_api = YouTubeAPI()
         yt_api.get_trend_video_ids()
         yt_api.download_trending_videos_data()
-        for videoId in yt_api.trend_video_ids:
-            video =yt_api.get_video_data(videoId)
-            prompts = []
-            prompts.append(video["keywords"])
-            prompts.append(video["url"])
+        for videoId in yt_api.trending_video_ids:
+            video = yt_api.get_video_data(videoId)
+            prompts = [video["keywords"], video["url"]]
             trendId, generalCategories,safetyCategories = generate_insert_ai_summary(prompt=prompts, platform=2)
             if not trendId:
                 print("Failed to insert the trend.")
                 continue
-            insert_trend_url(next(get_db()), trendId,video["url"])
+            insert_trend_url(next(get_db()), trendId, video["url"])
+            print("************** GENERAL CATEGORIES **************")
             for category in generalCategories:
-                id = get_category_id(next(get_db()),category)
-                insert_trend_category(next(get_db()), trendId, id if id else 15)
+                gen_id = get_category_id(next(get_db()), category)
+                if not gen_id:
+                    print(f"No general category id found for {category}")
+                    continue
+                insert_trend_category(next(get_db()), trendId, gen_id)
+            print("************** SAFETY CATEGORIES **************")
             for safety_category in safetyCategories:
-                id = get_safety_category_id(next(get_db()),safety_category)
-                insert_trend_safety_category(next(get_db()), trendId, id if id else 14)
+                saf_id = get_safety_category_id(next(get_db()), safety_category)
+                if not saf_id:
+                    print(f"No safety category id found for {category}")
+                    continue
+                insert_trend_safety_category(next(get_db()), trendId, saf_id)
+            print("***********************************************")
             insert_youtube_trend_data(next(get_db()),
                                       trend_id=trendId,
                                       title=video["title"],
@@ -289,19 +294,16 @@ def insert_youtube_data():
                                       length_secs=video["length_secs"],
                                       thumbnail_url=video["thumbnail_url"],
                                       description=video["description"])
-
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
 def insert_tiktok_data():
     try:
         tiktok = TikTokAPI()
         tiktok.get_trending_videos(region="US")
         tiktok.add_comments(id="7466965990987975982", count=30)
         for video in tiktok.videos_data:
-            prompts = []
-            prompts.append(video["desc"])
-            prompts.append(video["url"])
-            prompts.append(video["comments"])
+            prompts = [video["desc"], video["url"], video["comments"]]
             trendId,generalCategories,safetyCategories = generate_insert_ai_summary(prompt=prompts, platform=3)
             if not trendId:
                 print("Failed to insert the trend.")
@@ -327,11 +329,13 @@ def insert_tiktok_data():
                                comment_count=video["comment_count"]
 
                                )
-
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-def generate_insert_ai_summary(prompt,platform):
+def generate_insert_ai_summary(prompt, platform):
+    print("***********************")
+    print(prompt)
+    print("***********************")
     aiSummary = ai_model.generate_content_analysis(prompt)
     dict_Data = extract_trend_data(aiSummary)
     safetyCategories = dict_Data.get("safety_categories", [])
@@ -351,7 +355,6 @@ def generate_insert_ai_summary(prompt,platform):
                                                branding_strategy=brandingStrategy)
     return trend_id, safetyCategories, generalCategories
 
-
 # ---------------------------------------------------------------
 # Scheduler Configuration
 # ---------------------------------------------------------------
@@ -359,9 +362,9 @@ def generate_insert_ai_summary(prompt,platform):
 scheduler = BackgroundScheduler()
 update_times = [6, 12, 8, 23]
 for hour in update_times:
-    scheduler.add_job(insert_youtube_data(), 'cron', hour=hour)
-    scheduler.add_job(insert_twitter_data(), 'cron', hour=hour)
-    scheduler.add_job(insert_tiktok_data(), 'cron', hour=hour)
+    scheduler.add_job(insert_youtube_data, 'cron', hour=hour)
+    scheduler.add_job(insert_twitter_data, 'cron', hour=hour)
+    scheduler.add_job(insert_tiktok_data, 'cron', hour=hour)
 scheduler.start()
 
 # ---------------------------------------------------------------

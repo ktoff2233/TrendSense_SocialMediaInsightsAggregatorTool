@@ -71,7 +71,7 @@ class YouTubeAPI:
             video = {}
             video_response = response.json()
             video["title"] = video_response["title"]
-            video.setdefault("author", {})["name"] = video_response["author"]["title"]
+            video["name"] = video_response["author"]["title"]
             # video.setdefault("author", {})["verified"] = video_response["author"]["isVerified"]
             # video["subscriber_text"] = video_response["author"]["stats"]["subscribersText"]
             video["like_count"] = video_response["stats"]["likes"]
@@ -81,10 +81,8 @@ class YouTubeAPI:
             video["length_secs"] = video_response["lengthSeconds"]
             video["thumbnail_url"] = video_response["thumbnails"][-1]["url"]
             video["description"] = video_response["description"]
-            video["keywords"] = []
             video["url"] = "https://www.youtube.com/watch?v="+video_id
-            for keyword in video_response["keywords"]:
-                video["keywords"].append(keyword)
+            video["keywords"]= ", ".join(video_response["keywords"])
             return video
         else:
             print(f"{response.status_code}: {response.text}")

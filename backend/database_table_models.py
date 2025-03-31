@@ -3,7 +3,10 @@ from sqlalchemy.orm import relationship
 from sqlalchemy.orm import declarative_base
 from datetime import datetime, timezone
 from sqlalchemy.sql.functions import current_date
+
+
 Base = declarative_base()
+
 # Stores the id for each platform
 class Platform(Base):
     __tablename__ = 'Platforms'
@@ -11,7 +14,7 @@ class Platform(Base):
     platform_id = Column(Integer, primary_key=True, autoincrement=True)
     platform_name = Column(String(255), unique=True, nullable=False)
 
-    trends = relationship("AITrendResponses", back_populates="platform", cascade="all, delete-orphan")
+    trends = relationship("AITrendResponse", back_populates="platform", cascade="all, delete-orphan")
 
 # Stores the ids for each category
 class Category(Base):
