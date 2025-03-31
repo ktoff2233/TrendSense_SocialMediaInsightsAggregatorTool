@@ -1,6 +1,7 @@
 import os
 import time
 import json
+import urllib
 
 from dotenv import load_dotenv
 from google import genai
