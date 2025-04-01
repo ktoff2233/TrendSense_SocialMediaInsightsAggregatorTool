@@ -177,6 +177,21 @@
     font-size: 1em;
   }
   
+  .attach-button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+    cursor: pointer;
+    color: #4caf50;
+    padding: 0 8px;
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+  .attach-button:hover{
+    background: rgba(76, 175, 80, 0.1);
+  }
+
   .chat-input-area {
     display: flex;
     padding: 20px;
@@ -211,4 +226,14 @@
     text-align: left;
     color: #4caf50;
     margin: 4px 0;
+  }
+  .trend-input{
+    display: flex;
+    padding: 10px;
+  }
+  .trend-input input{
+    flex-grow: 1;
+    padding: 5px 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
   }

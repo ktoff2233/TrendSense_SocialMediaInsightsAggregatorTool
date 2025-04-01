@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { FiPaperclip } from 'react-icons/fi';
 import TrendingCard from './TrendingCard';
 import '../styles/Dashboard.css';
 // do not import react router dom, it breaks everything
@@ -168,6 +169,13 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
             
             <div className="chat-box">
               <div className="chat-header">AI Assistant
+                {/* trend Id input */}
+              <div className='trend-input'>
+                <input type="text"
+                      placeholder='Paste trend-id here...' 
+                />
+              </div>
+
                 <button className="clear-btn" onClick={clearChat}>Clear</button>
               </div>
               <div className="chat-body">
@@ -176,8 +184,14 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
                       {msg.text}
                     </p>
                 ))}
+
               </div>
               <div className="chat-input-area">
+                <label className='attach-button'>
+                  <FiPaperclip size={20}/>
+                  <input type="file" style={{display:'none'}} />
+                </label>
+
                 <input
                     type="text"
                     value={chatInput}
@@ -188,7 +202,7 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
                         handleSendMessage();
                       }
                     }}
-                    placeholder="Type a message..."
+                    placeholder="Ask me anything..."
                 />
                 <button onClick={handleSendMessage}>Send</button>
               </div>
