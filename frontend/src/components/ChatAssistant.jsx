@@ -1,0 +1,139 @@
+import React, { useState, useRef } from 'react';
+import { FiPaperclip } from 'react-icons/fi';
+import '../styles/ChatAssistant.css';
+
+const ChatAssistant = () => {
+  const chatWrapperRef = useRef(null);
+  const [chatInput, setChatInput] = useState('');
+  const [chatMessages, setChatMessages] = useState([]);
+  const [attachedFile, setAttachedFile] = useState(null);
+
+  const handleMouseDown = (e, direction) => {
+    const wrapper = chatWrapperRef.current;
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const startWidth = wrapper.offsetWidth;
+    const startHeight = wrapper.offsetHeight;
+    const startTop = wrapper.offsetTop;
+    const startLeft = wrapper.offsetLeft;
+
+    const onMouseMove = (e) => {
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+
+      if (direction === 'bottom-right') {
+        wrapper.style.width = `${startWidth + dx}px`;
+        wrapper.style.height = `${startHeight + dy}px`;
+      } else if (direction === 'bottom-left') {
+        wrapper.style.width = `${startWidth - dx}px`;
+        wrapper.style.height = `${startHeight + dy}px`;
+        wrapper.style.left = `${startLeft + dx}px`;
+      } else if (direction === 'top-right') {
+        wrapper.style.width = `${startWidth + dx}px`;
+        wrapper.style.height = `${startHeight - dy}px`;
+        wrapper.style.top = `${startTop + dy}px`;
+      } else if (direction === 'top-left') {
+        wrapper.style.width = `${startWidth - dx}px`;
+        wrapper.style.height = `${startHeight - dy}px`;
+        wrapper.style.top = `${startTop + dy}px`;
+        wrapper.style.left = `${startLeft + dx}px`;
+      }
+    };
+
+    const onMouseUp = () => {
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mouseup', onMouseUp);
+    };
+
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('mouseup', onMouseUp);
+  };
+
+  const handleSendMessage = () => {
+    if (chatInput.trim() === '' && !attachedFile) return;
+
+    if (chatInput.trim()) {
+      setChatMessages(prev => [...prev, { sender: 'user', text: chatInput }]);
+    }
+
+    if (attachedFile) {
+      setChatMessages(prev => [...prev, { sender: 'user', text: `📎 Attached: ${attachedFile.name}` }]);
+      setAttachedFile(null);
+    }
+
+    setChatInput('');
+
+    // Simulate AI reply
+    setTimeout(() => {
+      setChatMessages(prev => [...prev, { sender: 'ai', text: 'Thanks for your message!' }]);
+    }, 500);
+  };
+
+  const clearChat = () => {
+    setChatMessages([]);
+    setAttachedFile(null);
+  };
+
+  return (
+    <div className="chat-wrapper" ref={chatWrapperRef}>
+      <div className='resize-handle top-left' onMouseDown={(e) => handleMouseDown(e, 'top-left')} />
+      <div className="resize-handle top-right" onMouseDown={(e) => handleMouseDown(e, 'top-right')} />
+      <div className="resize-handle bottom-left" onMouseDown={(e) => handleMouseDown(e, 'bottom-left')} />
+      <div className="resize-handle bottom-right" onMouseDown={(e) => handleMouseDown(e, 'bottom-right')} />
+
+      <div className="chat-box">
+        <div className="chat-header">
+          AI Assistant
+          <div className='trend-input'>
+            <input type="text" placeholder='Paste trend-id here...' />
+          </div>
+          <button className="clear-btn" onClick={clearChat}>Clear</button>
+        </div>
+
+        <div className="chat-body">
+          {chatMessages.map((msg, index) => (
+            <p key={index} className={msg.sender === 'user' ? 'user-msg' : 'ai-msg'}>
+              {msg.text}
+            </p>
+          ))}
+        </div>
+
+        <div className="chat-input-area">
+          {attachedFile && (
+            <div className="file-preview">
+              <span className="file-name">{attachedFile.name}</span>
+              <button className="remove-file" onClick={() => setAttachedFile(null)}>×</button>
+            </div>
+          )}
+          <label className="attach-button">
+            <FiPaperclip size={20} />
+            <input
+              type="file"
+              style={{ display: 'none' }}
+              onChange={(e) => {
+                if (e.target.files.length > 0) {
+                  setAttachedFile(e.target.files[0]);
+                }
+              }}
+            />
+          </label>
+          <input
+            type="text"
+            value={chatInput}
+            onChange={(e) => setChatInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                handleSendMessage();
+              }
+            }}
+            placeholder="Ask me anything..."
+          />
+          <button onClick={handleSendMessage}>Send</button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ChatAssistant;

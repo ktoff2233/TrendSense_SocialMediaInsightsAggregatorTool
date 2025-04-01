@@ -4,74 +4,17 @@ import TrendingCard from './TrendingCard';
 import '../styles/Dashboard.css';
 // do not import react router dom, it breaks everything
 import StatCard from './StatCard';
+import ChatAssistant from './ChatAssistant';
 
 const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLimit, offset }) => {
 
-  const chatWrapperRef = useRef(null);
-  const handleMouseDown = (e, direction) => {
-  const wrapper = chatWrapperRef.current;
-  const startX = e.clientX;
-  const startY = e.clientY;
-  const startWidth = wrapper.offsetWidth;
-  const startHeight = wrapper.offsetHeight;
-  const startTop = wrapper.offsetTop;
-  const startLeft = wrapper.offsetLeft;
-
-  const onMouseMove = (e) => {
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
-
-    if (direction === 'bottom-right') {
-      wrapper.style.width = `${startWidth + dx}px`;
-      wrapper.style.height = `${startHeight + dy}px`;
-    } else if (direction === 'bottom-left') {
-      wrapper.style.width = `${startWidth - dx}px`;
-      wrapper.style.height = `${startHeight + dy}px`;
-      wrapper.style.left = `${startLeft + dx}px`;
-    } else if (direction === 'top-right') {
-      wrapper.style.width = `${startWidth + dx}px`;
-      wrapper.style.height = `${startHeight - dy}px`;
-      wrapper.style.top = `${startTop + dy}px`;
-    } else if (direction === 'top-left') {
-      wrapper.style.width = `${startWidth - dx}px`;
-      wrapper.style.height = `${startHeight - dy}px`;
-      wrapper.style.top = `${startTop + dy}px`;
-      wrapper.style.left = `${startLeft + dx}px`;
-    }
-  };
-  const onMouseUp= () =>{
-    window.removeEventListener('mousemove', onMouseMove);
-    window.removeEventListener('mouseup', onMouseUp);
-  };
-  window.addEventListener('mousemove', onMouseMove);
-  window.addEventListener('mouseup', onMouseUp);
-};
-
 // state tracking for chatbox
   const [openChat,setOpenChat] = useState(false);
-  const [chatInput, setChatInput] = useState('');
-  const [chatMessages, setChatMessages] = useState([]);
   const [trends, setTrends] = useState([]); // State for trends
   const [loading, setLoading] = useState(true); // State for loading
   const [error, setError] = useState(null); // State for errors
 
-  const handleSendMessage = () => {
-    if (chatInput.trim() === '') return;
-
-    setChatMessages(prev => [...prev, { sender: 'user', text: chatInput }]);
-    setChatInput(''); // clear input
-
-    // Simulate AI response (Replace with an API call)
-    setTimeout(() => {
-      setChatMessages(prev => [...prev, { sender: 'ai', text: "Thanks for your message!" }]);
-    }, 500);
-  };
-
-// clear inputs
-  const clearChat = () => {
-    setChatMessages([]);
-  };
-
+  
    useEffect(() => {
      const fetchTrends = async () => {
        if (!socialMedia) {
@@ -160,55 +103,7 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
           </p>
         </div>
 
-        {openChat && (
-          <div className='chat-wrapper' ref={chatWrapperRef}>
-            <div className='resize-handle top-left' onMouseDown={(e) => handleMouseDown(e, 'top-left')}/>
-            <div className="resize-handle top-right" onMouseDown={(e) => handleMouseDown(e, 'top-right')}/>
-            <div className="resize-handle bottom-left" onMouseDown={(e) => handleMouseDown(e, 'bottom-left')}/>
-            <div className="resize-handle bottom-right" onMouseDown={(e) => handleMouseDown(e, 'bottom-right')}/>
-            
-            <div className="chat-box">
-              <div className="chat-header">AI Assistant
-                {/* trend Id input */}
-              <div className='trend-input'>
-                <input type="text"
-                      placeholder='Paste trend-id here...' 
-                />
-              </div>
-
-                <button className="clear-btn" onClick={clearChat}>Clear</button>
-              </div>
-              <div className="chat-body">
-                {chatMessages.map((msg, index) => (
-                    <p key={index} className={msg.sender === 'user' ? 'user-msg' : 'ai-msg'}>
-                      {msg.text}
-                    </p>
-                ))}
-
-              </div>
-              <div className="chat-input-area">
-                <label className='attach-button'>
-                  <FiPaperclip size={20}/>
-                  <input type="file" style={{display:'none'}} />
-                </label>
-
-                <input
-                    type="text"
-                    value={chatInput}
-                    onChange={(e) => setChatInput(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault(); // prevents line breaks or form submission
-                        handleSendMessage();
-                      }
-                    }}
-                    placeholder="Ask me anything..."
-                />
-                <button onClick={handleSendMessage}>Send</button>
-              </div>
-            </div>
-          </div>
-        )}
+        {openChat && <ChatAssistant />}
       </div>
   );
 };
