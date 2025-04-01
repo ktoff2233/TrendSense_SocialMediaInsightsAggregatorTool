@@ -103,10 +103,6 @@
     width: 400px;
     height: 700px;
     z-index: 1000;
-    min-width: 300px;
-    min-height: 400px;
-    max-width: 600px;
-    max-height: 800px;
     overflow: hidden;
     border-radius: 10px;
   }
