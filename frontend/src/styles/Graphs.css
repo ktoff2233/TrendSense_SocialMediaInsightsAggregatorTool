@@ -9,8 +9,8 @@
   
   /* Wrapper for title + graph */
   .graph-wrapper {
-    margin: 5px;
-    width: 365px;
+    margin: 50px;
+    width: 165px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -26,11 +26,16 @@
   
   /* The actual graph card */
   .graph {
-    height: 370px;
+    height: 165px;
     width: 100%;
     background-color: white;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     transition: box-shadow 0.3s ease;
+  }
+  .graph:hover{
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out;
+    transform: scale(1.05);
   }
   

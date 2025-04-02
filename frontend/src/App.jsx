@@ -29,7 +29,7 @@ function App() {
             </div>
             {/* pass label to create a graph space with the heading 
                 create another prop for passing graph*/}
-            <Graphs labels={['Revenue', 'Users', 'Traffic', 'Sales', 'Growth', 'Conversions']} />
+            <Graphs labels={['Categories', 'Safety Categories', 'Traffic', 'Media', 'Trending topics', 'new stuff','new things',]} />
 
 
             {/* <iframe
