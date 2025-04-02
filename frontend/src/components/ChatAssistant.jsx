@@ -106,7 +106,8 @@ const ChatAssistant = () => {
             </div>
           )}
           <label className="attach-button">
-            <FiPaperclip size={20} />
+            <span className='tooltip'>Attach a file</span>
+            <FiPaperclip className='paperclip' size={20} />
             <input
               type="file"
               style={{ display: 'none' }}
