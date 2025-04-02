@@ -9,11 +9,20 @@ const Header = ({ setSearchTerm, setFilterTopic }) => {
   const dropdownRef = useRef(null);
   const filterBtnRef = useRef(null); 
 
+  const [isNotificationVisible, setIsNotificationVisible] = useState(false); // State for notification dropdown
+  const notificationRef = useRef(null);
+
   // Close dropdown if clicked outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target) && !filterBtnRef.current.contains(event.target)) {
         setIsDropdownVisible(false);
+      }
+      if (
+        notificationRef.current &&
+        !notificationRef.current.contains(event.target)
+      ) {
+        setIsNotificationVisible(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -24,6 +33,10 @@ const Header = ({ setSearchTerm, setFilterTopic }) => {
 
   const handleFilterToggle = () => {
     setIsDropdownVisible(!isDropdownVisible);
+  };
+  
+  const handleNotificationToggle = () => {
+    setIsNotificationVisible(!isNotificationVisible);
   };
 
   const handleTopicChange = (e) => {
@@ -65,9 +78,18 @@ const Header = ({ setSearchTerm, setFilterTopic }) => {
       </div>
 
       <div className="user-info">
-        <button className="notification-btn">
+        <button
+          className={`notification-btn ${isNotificationVisible ? 'active' : ''}`}
+          onClick={handleNotificationToggle}
+          ref={notificationRef}
+        >
           <Bell />
         </button>
+        {isNotificationVisible && (
+          <div className="notification-dropdown">
+            <p>No new notifications for now</p>
+          </div>
+        )}
 
         <div className="avatar">{/* Avatar/User section  */}
           <img src={userIcon} alt="User Avatar" />
