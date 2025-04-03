@@ -15,7 +15,7 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
   const [error, setError] = useState(null); // State for errors
 
   const [currentPage, setCurrentPage] = useState(1); // Current page
-  const trendsPerPage = 50; // Number of trends per page
+  const trendsPerPage = 30; // Number of trends per page
   const [offset, setOffset] = useState(0);
 
   

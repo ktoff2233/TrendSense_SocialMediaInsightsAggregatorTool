@@ -80,6 +80,11 @@
     font-size: 14px;
   }
   
+  .pagination-controls button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+  
   .pagination-controls span {
     font-size: 16px;
     font-weight: bold;
