@@ -31,8 +31,10 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
        setError(null);
        try {
          let url = `http://localhost:8000/get_trends/?platform=${socialMedia}`;
-         if (timePeriod) url += `&time_period=${timePeriod}`;
-        url += `&query_limit=${trendsPerPage}&offset=${offset}`; // Adjusted for pagination
+         if (timePeriod) 
+          url += `&time_period=${timePeriod}`;
+          url += `&query_limit=${trendsPerPage}`;
+          url += `&offset=${offset}`; // Adjusted for pagination
 
          const response = await fetch(url);
 
