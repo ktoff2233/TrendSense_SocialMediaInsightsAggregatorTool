@@ -16,8 +16,8 @@ from fastapi.middleware.cors import CORSMiddleware
 # # Add paths to necessary modules
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "large_language_models")))
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "scraping")))
-#from large_language_models import text_analysis           # IntelliJ)
-import text_analysis                                        # VSCode
+#from large_language_models import text_analysis, chatbot           # IntelliJ)
+import text_analysis, chatbot                                        # VSCode
 #
 #from scraping.twitter import TwitterAPI                   # IntelliJ
 from twitter import TwitterAPI                              # VSCode
@@ -61,6 +61,14 @@ def init_chatbot():
     local_storage.clear()
     local_storage.setItem("chat_history", "[]")
     return {"message": "Chat session created!"}
+
+@app.get("/chat")
+def chat(msg: List[str] = Query(...)):
+    ai_chat = chatbot.Chatbot()
+    ai_chat.model._curated_history = json.loads(local_storage.getItem("chat_history"))
+    ai_response = ai_chat.chat(msg)
+    local_storage.setItem("chat_history", json.dumps(ai_chat.model._curated_history, default=lambda x: x.__dict__))
+    return ai_response
 
 @app.get("/get_trends/")
 def get_trends(
