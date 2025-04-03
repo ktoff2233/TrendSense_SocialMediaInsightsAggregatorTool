@@ -56,7 +56,7 @@ def read_root():
 @app.get("/get_trends/")
 def get_trends(
     platform: str = Query("Twitter", description="Social media platform to filter trends"),
-    query_limit: int = 50,
+    query_limit: int = 30,
     time_period: str = Query("weekly", description="Retrieve trends within the specified range"),
     offset: int = 0
 ):
