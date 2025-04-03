@@ -6,13 +6,17 @@ import '../styles/Dashboard.css';
 import StatCard from './StatCard';
 import ChatAssistant from './ChatAssistant';
 
-const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLimit, offset }) => {
+const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLimit}) => {
 
 // state tracking for chatbox
   const [openChat,setOpenChat] = useState(false);
   const [trends, setTrends] = useState([]); // State for trends
   const [loading, setLoading] = useState(true); // State for loading
   const [error, setError] = useState(null); // State for errors
+
+  const [currentPage, setCurrentPage] = useState(1); // Current page
+  const trendsPerPage = 50; // Number of trends per page
+  const [offset, setOffset] = useState(0);
 
   
    useEffect(() => {
@@ -28,8 +32,7 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
        try {
          let url = `http://localhost:8000/get_trends/?platform=${socialMedia}`;
          if (timePeriod) url += `&time_period=${timePeriod}`;
-         if (queryLimit) url += `&query_limit=${queryLimit}`;
-         if (offset) url += `&offset=${offset}`;
+        url += `&query_limit=${trendsPerPage}&offset=${offset}`; // Adjusted for pagination
 
          const response = await fetch(url);
 
@@ -55,6 +58,21 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
   const filteredTrends = trends.filter(trend =>
       trend.trend_name.toLowerCase().includes(searchTerm.toLowerCase())  // Use trend_name instead of title
   );
+
+  // Pagination handlers
+  const handleNextPage = () => {
+    if (filteredTrends.length >= trendsPerPage) {
+      setCurrentPage((prev) => prev + 1);
+      setOffset((prev) => prev + trendsPerPage);
+    }
+  };
+
+  const handlePreviousPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage((prev) => prev - 1);
+      setOffset((prev) => prev - trendsPerPage);
+    }
+  };
 
   return (
       <div className="dashboard">
@@ -94,6 +112,17 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
                   searchTerm={searchTerm}  // Pass searchTerm for highlighting
               />
           ))}
+        </div>
+
+        {/* Pagination Controls */}
+        <div className="pagination-controls">
+          <button onClick={handlePreviousPage} disabled={currentPage === 1}>
+            Previous
+          </button>
+          <span>Page {currentPage}</span>
+          <button onClick={handleNextPage} disabled={filteredTrends.length < trendsPerPage}>
+            Next
+          </button>
         </div>
 
         {/* Assistant Button */}
