@@ -1,6 +1,8 @@
 import sys, os, json
 from datetime import datetime, timedelta
+from typing import List
 from fastapi import FastAPI, HTTPException, Query, Depends
+from localStoragePy import localStoragePy
 from pydantic import BaseModel
 import mysql.connector
 #from apscheduler.schedulers.background import BackgroundScheduler
@@ -24,6 +26,7 @@ from twitter import TwitterAPI                              # VSCode
 # Server Configuration
 # ---------------------------------------------------------------
 app = FastAPI()
+local_storage = localStoragePy("TrendSense", "json")
 
 # Initialize AI Model and Twitter API
 ai_model = text_analysis.AIModel()
