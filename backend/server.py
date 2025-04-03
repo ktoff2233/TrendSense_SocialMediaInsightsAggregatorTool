@@ -1,6 +1,8 @@
 import sys, os, json
 from datetime import datetime, timedelta
+from typing import List
 from fastapi import FastAPI, HTTPException, Query, Depends
+from localStoragePy import localStoragePy
 from pydantic import BaseModel
 import mysql.connector
 #from apscheduler.schedulers.background import BackgroundScheduler
@@ -14,8 +16,8 @@ from fastapi.middleware.cors import CORSMiddleware
 # # Add paths to necessary modules
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "large_language_models")))
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "scraping")))
-#from large_language_models import text_analysis           # IntelliJ)
-import text_analysis                                        # VSCode
+#from large_language_models import text_analysis, chatbot           # IntelliJ)
+import text_analysis, chatbot                                        # VSCode
 #
 #from scraping.twitter import TwitterAPI                   # IntelliJ
 from twitter import TwitterAPI                              # VSCode
@@ -24,6 +26,7 @@ from twitter import TwitterAPI                              # VSCode
 # Server Configuration
 # ---------------------------------------------------------------
 app = FastAPI()
+local_storage = localStoragePy("TrendSense", "json")
 
 # Initialize AI Model and Twitter API
 ai_model = text_analysis.AIModel()
@@ -52,6 +55,21 @@ class ContentRequest(BaseModel):
 def read_root():
     """Root endpoint for the API"""
     return {"message": "Welcome to the AI Analysis API!"}
+
+@app.get("/init_chat")
+def init_chatbot():
+    """Create and clear an entry for the chat history"""
+    local_storage.setItem("chat_history", "[]")
+    return {"message": "Chat session created!"}
+
+@app.get("/chat")
+def chat(msg: List[str] = Query(...)):
+    """Send a message to the chatbot and recieve a response, storing history in local storage"""
+    ai_chat = chatbot.Chatbot()
+    ai_chat.model._curated_history = json.loads(local_storage.getItem("chat_history"))
+    ai_response = ai_chat.chat(msg)
+    local_storage.setItem("chat_history", json.dumps(ai_chat.model._curated_history, default=lambda x: x.__dict__))
+    return ai_response
 
 @app.get("/get_trends/")
 def get_trends(
