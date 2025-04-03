@@ -1,12 +1,14 @@
 import re
-
-from dotenv import load_dotenv
-import codecs
 import os, sys
 import requests
 import json
+from typing import Any
+from dotenv import load_dotenv
 from datetime import datetime, timezone
- 
+
+import helpers
+
+
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'large_language_models')))
 #import text_analysis
 
@@ -16,7 +18,6 @@ class TwitterAPI:
     Helper Methods:
         - get_available_locations()                             # Save available locations where trends exists
         - is_woeid(woeid)                                       # Check if given WOEID is valid
-        - clear_folder(folder_path)                             # Clear folder of all files
     Methods:
         - get_trending_topics_by_WOEID(woeid)
         - save_trending_topics(woeid)
@@ -251,7 +252,7 @@ class TwitterAPI:
             tweets = self.get_search_query_results(trend_name, limit)
             self.get_relevant_tweet_data_specific_trend(tweets, trend_name, legacy_fields, sort_by, rev)
 
-    def get_trends(self, limit: int = 1) -> list:
+    def get_trends(self, limit: int = 1) -> dict[str, str | list[Any]]:
         """
         Reads from `trending_topics.json` and for each trend, writes `limit` number of tweets of that trend to data JSON.
         :param limit: int <= 50
@@ -281,7 +282,7 @@ class TwitterAPI:
             # If there are search results for this trend add posts to trend dictionary
             if search_results:
                 for result in search_results:
-                    # Filter out irrelevant data to only include fileds listed in l_fields
+                    # Filter out irrelevant data to only include fields listed in l_fields
                     filtered_result = self.filter_relevant_tweet_data_specific_tweet(result, self.l_fields)
                     filtered_results.append(filtered_result)
                     trend["posts"] = filtered_results
@@ -295,12 +296,6 @@ class TwitterAPI:
         with open('data/scraped_data.json', 'w', encoding='utf-8') as file:
             json.dump(data, file, indent=4)
         return data
-
-    def clear_folder(self, folder_path):
-        for filename in os.listdir(folder_path):
-            file_path = os.path.join(folder_path, filename)
-            if os.path.isfile(file_path):
-                os.remove(file_path)
 
 
 # if __name__ == "__main__":
