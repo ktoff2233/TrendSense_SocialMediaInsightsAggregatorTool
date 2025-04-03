@@ -58,12 +58,13 @@ def read_root():
 
 @app.get("/init_chat")
 def init_chatbot():
-    local_storage.clear()
+    """Create and clear an entry for the chat history"""
     local_storage.setItem("chat_history", "[]")
     return {"message": "Chat session created!"}
 
 @app.get("/chat")
 def chat(msg: List[str] = Query(...)):
+    """Send a message to the chatbot and recieve a response, storing history in local storage"""
     ai_chat = chatbot.Chatbot()
     ai_chat.model._curated_history = json.loads(local_storage.getItem("chat_history"))
     ai_response = ai_chat.chat(msg)
