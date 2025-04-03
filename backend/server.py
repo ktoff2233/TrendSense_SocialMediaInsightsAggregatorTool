@@ -56,6 +56,12 @@ def read_root():
     """Root endpoint for the API"""
     return {"message": "Welcome to the AI Analysis API!"}
 
+@app.get("/init_chat")
+def init_chatbot():
+    local_storage.clear()
+    local_storage.setItem("chat_history", "[]")
+    return {"message": "Chat session created!"}
+
 @app.get("/get_trends/")
 def get_trends(
     platform: str = Query("Twitter", description="Social media platform to filter trends"),
