@@ -6,15 +6,14 @@ import './styles/Sidebar.css';
 import './styles/Header.css';
 import './styles/Dashboard.css';
 import './styles/index.css';
+import GraphPopup from './components/GraphPopup';
 import Graph from "./images/Graph.png";
 import Dashboard from './components/Dashboard';
-import StatCard from './components/StatCard';
 import Header from './components/Header';
 import Graphs from './components/Graphs';
 
 function App() {
   const location = useLocation();
-
   return (
     <div className='app'>
       <Sidebar/>
@@ -30,7 +29,7 @@ function App() {
             {/* pass label to create a graph space with the heading 
                 create another prop for passing graph*/}
             <Graphs labels={['Categories', 'Safety Categories', 'Traffic', 'Media', 'Trending topics', 'new stuff','new things',]} />
-
+              {/* <GraphPopup></GraphPopup> */}
 
             {/* <iframe
               src="https://chart-generator.draxlr.com/embed/kJPgZlMSvfQTvtZQBeTABIXplgWp14Qc"
