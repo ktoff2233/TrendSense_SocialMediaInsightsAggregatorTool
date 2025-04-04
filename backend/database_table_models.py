@@ -90,26 +90,7 @@ class YoutubeTrendData(Base):
 
     trend = relationship("AITrendResponse", back_populates="youtube_trend_data")
 
-class TikTokVideoData(Base):
-    __tablename__ = 'TikTokVideoData'
 
-    trend_id = Column(Integer, ForeignKey('AITrendResponses.trend_id'), nullable=False, primary_key=True)
-    author = Column(String(100))
-    author_bio = Column(String(100))
-    author_region = Column(String(100))
-    date = Column(String(100))
-    desc = Column(String(100))
-    lang = Column(String(100))
-    play_count = Column(Integer, default=0)
-    like_count = Column(Integer, default=0)
-    comment_count = Column(Integer, default=0)
-    trend = relationship("AITrendResponse", back_populates="tiktok_video_data")
-
-class TikTokComment(Base):
-    __tablename__ = 'TikTokCommentData'
-
-    trend_id = Column(Integer, ForeignKey('TikTokVideoData.trend_id'), primary_key=True)
-    comment = Column(Text, primary_key=True)
 
 class TwitterTrendData(Base):
     __tablename__ = 'TwitterTrendsData'
@@ -138,3 +119,25 @@ class TrendUrl(Base):
     trend_url = Column(Text,primary_key=True)
 
     trend = relationship("AITrendResponse", back_populates="trend_urls")
+
+
+class TikTokVideoData(Base):
+    __tablename__ = 'TikTokVideoData'
+
+    trend_id = Column(Integer, ForeignKey('AITrendResponses.trend_id'), primary_key=True)
+    author = Column(String(100))
+    author_bio = Column(String(100))
+    author_region = Column(String(100))
+    date = Column(String(100))
+    desc = Column(String(100))
+    lang = Column(String(100))
+    play_count = Column(Integer, default=0)
+    like_count = Column(Integer, default=0)
+    comment_count = Column(Integer, default=0)
+    trend = relationship("AITrendResponse", back_populates="tiktok_video_data")
+
+class TikTokComment(Base):
+    __tablename__ = 'TikTokCommentData'
+
+    trend_id = Column(Integer, ForeignKey('TikTokVideoData.trend_id'), primary_key=True)
+    comment = Column(Text, primary_key=True)

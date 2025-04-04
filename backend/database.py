@@ -1,5 +1,3 @@
-from turtledemo.penrose import start
-
 from fastapi import Depends
 from requests import session
 from sqlalchemy.orm import sessionmaker,declarative_base, relationship, Session, aliased
