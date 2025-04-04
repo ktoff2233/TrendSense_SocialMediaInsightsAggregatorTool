@@ -1,31 +1,22 @@
-import sys, os, json
-
+import sys, os, json, uvicorn, calendar
 from typing import List
 from fastapi import FastAPI, HTTPException, Query, Depends
 from localStoragePy import localStoragePy
 from pydantic import BaseModel
-
-from apscheduler.schedulers.background import BackgroundScheduler
 from pydantic.dataclasses import dataclass
-
-from database import *
-import calendar
-import uvicorn
+from apscheduler.schedulers.background import BackgroundScheduler
 from fastapi.middleware.cors import CORSMiddleware
 
-from scraping.tiktok import TikTokAPI
-
-#
-#
-# # Add paths to necessary modules
+# Add paths to necessary modules
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "backend")))
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "large_language_models")))
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "scraping")))
-#from large_language_models import text_analysis, chatbot           # IntelliJ)
-from large_language_models import text_analysis, chatbot                                        # VSCode
-#
-from scraping.twitter import TwitterAPI                   # IntelliJ
-#from scraping import twitter.TwitterAPI                              # VSCode
+from backend.database import *
+from large_language_models import text_analysis, chatbot
+from scraping.twitter import TwitterAPI
 from scraping.youtube import YouTubeAPI
+from scraping.tiktok import TikTokAPI
+
 # ---------------------------------------------------------------
 # Server Configuration
 # ---------------------------------------------------------------
@@ -268,7 +259,7 @@ def insert_twitter_data():
 
 def insert_youtube_data():
     try:
-        yt_api = YoutubeAPI()
+        yt_api = YouTubeAPI()
         yt_api.get_trend_video_ids()
         yt_api.download_trending_videos_data()
         for videoId in yt_api.trend_video_ids:
