@@ -1,33 +1,32 @@
-import sys, os, json
-from datetime import datetime, timedelta
+import sys, os, json, uvicorn, calendar
+from typing import List
 from fastapi import FastAPI, HTTPException, Query, Depends
+from localStoragePy import localStoragePy
 from pydantic import BaseModel
-import mysql.connector
-#from apscheduler.schedulers.background import BackgroundScheduler
-#from database import get_trend_by_platform_date, insert_twitter_trend_data, insert_trending_content_summary, get_db, get_twitter_trend_data
-from database import *
-import calendar
-import uvicorn
+from pydantic.dataclasses import dataclass
+from apscheduler.schedulers.background import BackgroundScheduler
 from fastapi.middleware.cors import CORSMiddleware
-#
-#
-# # Add paths to necessary modules
+
+# Add paths to necessary modules
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "backend")))
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "large_language_models")))
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "scraping")))
-#from large_language_models import text_analysis           # IntelliJ)
-import text_analysis                                        # VSCode
-#
-#from scraping.twitter import TwitterAPI                   # IntelliJ
-from twitter import TwitterAPI                              # VSCode
+from backend.database import *
+from large_language_models import text_analysis, chatbot
+from scraping.twitter import TwitterAPI
+from scraping.youtube import YouTubeAPI
+from scraping.tiktok import TikTokAPI
 
 # ---------------------------------------------------------------
 # Server Configuration
 # ---------------------------------------------------------------
 app = FastAPI()
+local_storage = localStoragePy("TrendSense", "json")
 
 # Initialize AI Model and Twitter API
 ai_model = text_analysis.AIModel()
-#twitter_api = TwitterAPI()
+
+
 origins = ["http://localhost:3000", "*"]
 app.add_middleware(
     CORSMiddleware,
@@ -53,25 +52,33 @@ def read_root():
     """Root endpoint for the API"""
     return {"message": "Welcome to the AI Analysis API!"}
 
+@app.get("/init_chat")
+def init_chatbot():
+    """Create and clear an entry for the chat history"""
+    local_storage.setItem("chat_history", "[]")
+    return {"message": "Chat session created!"}
+
+@app.get("/chat")
+def chat(msg: List[str] = Query(...)):
+    """Send a message to the chatbot and recieve a response, storing history in local storage"""
+    ai_chat = chatbot.Chatbot()
+    ai_chat.model._curated_history = json.loads(local_storage.getItem("chat_history"))
+    ai_response = ai_chat.chat(msg)
+    local_storage.setItem("chat_history", json.dumps(ai_chat.model._curated_history, default=lambda x: x.__dict__))
+    return ai_response
+
 @app.get("/get_trends/")
 def get_trends(
     platform: str = Query("Twitter", description="Social media platform to filter trends"),
-    query_limit: int = 50,
+    query_limit: int = 30,
     time_period: str = Query("weekly", description="Retrieve trends within the specified range"),
     offset: int = 0
 ):
     try:
-        #print("Getting Trends...")
-        #print("Queries are: ", platform +  str(query_limit) + time_period)
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
-        #print(start_date, end_date)
-        # Fetch trends using `get_trend_by_platform_date`
         trends = get_trends_by_platform_date(next(get_db()), start_date, end_date, platform.capitalize(),
                                              int(query_limit), offset)
-
-        #print("Trends are", trends)
-        # Process results into structured response
         trend_list = []
         for trend in trends:
             trend_dict = {
@@ -207,6 +214,7 @@ def extract_trend_data(aiSummaryList):
 
 def insert_twitter_data():
     try:
+        twitter_api = TwitterAPI()
         # Return data from scraping side
         trends = twitter_api.get_trends(50)
         for trend in trends["trends"]:
@@ -251,7 +259,7 @@ def insert_twitter_data():
 
 def insert_youtube_data():
     try:
-        yt_api = YoutubeAPI()
+        yt_api = YouTubeAPI()
         yt_api.get_trend_video_ids()
         yt_api.download_trending_videos_data()
         for videoId in yt_api.trend_video_ids:
@@ -266,10 +274,10 @@ def insert_youtube_data():
             insert_trend_url(next(get_db()), trendId,video["url"])
             for category in generalCategories:
                 id = get_category_id(next(get_db()),category)
-                insert_trend_category(next(get_db()), trend_id, id if id else 15)
+                insert_trend_category(next(get_db()), trendId, id if id else 15)
             for safety_category in safetyCategories:
                 id = get_safety_category_id(next(get_db()),safety_category)
-                insert_trend_safety_category(next(get_db()), trend_id, id if id else 14)
+                insert_trend_safety_category(next(get_db()), trendId, id if id else 14)
             insert_youtube_trend_data(next(get_db()),
                                       trend_id=trendId,
                                       title=video["title"],
@@ -284,6 +292,45 @@ def insert_youtube_data():
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+def insert_tiktok_data():
+    try:
+        tiktok = TikTokAPI()
+        tiktok.get_trending_videos(region="US")
+        tiktok.add_comments(id="7466965990987975982", count=30)
+        for video in tiktok.videos_data:
+            prompts = []
+            prompts.append(video["desc"])
+            prompts.append(video["url"])
+            prompts.append(video["comments"])
+            trendId,generalCategories,safetyCategories = generate_insert_ai_summary(prompt=prompts, platform=3)
+            if not trendId:
+                print("Failed to insert the trend.")
+                continue
+            for category in generalCategories:
+                id = get_category_id(next(get_db()),category)
+                insert_trend_category(next(get_db()), trendId, id if id else 15)
+            for safety_category in safetyCategories:
+                id = get_safety_category_id(next(get_db()),safety_category)
+                insert_trend_safety_category(next(get_db()), trendId, id if id else 14)
+            insert_trend_url(next(get_db()), trendId, video["url"])
+            insert_tiktok_comments(next(get_db()), trendId, video["comments"])
+            insert_tiktok_data(next(get_db()),
+                               trend_id=trendId,
+                               author=video["author"],
+                               author_bio=video["author_bio"],
+                               author_region=video["author_region"],
+                               date=video["date"],
+                               desc=video["desc"],
+                               lang=video["lang"],
+                               play_count=video["play_count"],
+                               like_count=video["like_count"],
+                               comment_count=video["comment_count"]
+
+                               )
+
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 def generate_insert_ai_summary(prompt,platform):
     aiSummary = ai_model.generate_content_analysis(prompt)
     dict_Data = extract_trend_data(aiSummary)
@@ -296,60 +343,26 @@ def generate_insert_ai_summary(prompt,platform):
     summary = dict_Data.get("summary", "")
     trend_id = insert_trending_content_summary(next(get_db()),
                                                platform_id=platform,
-                                               trend_name=trend["name"],
+                                               trend_name=dict_Data.get("name",""),
                                                summary=summary,
                                                opportunity=opportunity,
                                                risk=risk,
                                                sentiment=sentiment,
                                                branding_strategy=brandingStrategy)
     return trend_id, safetyCategories, generalCategories
-# @app.post("/analyse_user_prompt/")
-# async def analyse_prompt(request: PromptRequest):
-#     """API endpoint to analyse content (for direct user input prompt)"""
-#     try:
-#         # Call the AI model to generate content analysis based on the user prompt
-#         result = ai_model.generate_content_analysis(request.prompt)
-#         return {"analysis": result}
-#     except Exception as e:
-#         raise HTTPException(status_code=500, detail=str(e))
-#
-# @app.post("/analyse_content/")
-# async def analyse_content(request: ContentRequest):
-#     """API endpoint to analyse content (for scraped or backend data)"""
-#     try:
-#         # Call the AI model to generate content analysis based on the scraped data
-#         result = ai_model.generate_content_analysis(request.content)
-#         return {"analysis": result}
-#     except Exception as e:
-#         raise HTTPException(status_code=500, detail=str(e))
-#
-# @app.post("/analyse/")
-# async def analyse(request: ContentRequest = None, prompt_request: PromptRequest = None):
-#     """Combine both endpoints into one"""
-#     try:
-#         # If content is passed (from scraping)
-#         if request and request.content:
-#             result = ai_model.generate_content_analysis(request.content)
-#         # If prompt is passed (from user input)
-#         elif prompt_request and prompt_request.prompt:
-#             result = ai_model.generate_content_analysis(prompt_request.prompt)
-#         else:
-#             raise HTTPException(status_code=400, detail="Either content or prompt is required")
-#
-#         return {"analysis": result}
-#     except Exception as e:
-#         raise HTTPException(status_code=500, detail=str(e))
+
 
 # ---------------------------------------------------------------
 # Scheduler Configuration
 # ---------------------------------------------------------------
 # Configure Scheduler for periodic database updates
-# scheduler = BackgroundScheduler()
-# update_times = [6, 12, 8, 23]
-# for hour in update_times:
-#     scheduler.add_job(insert_youtube_data(), 'cron', hour=hour)
-#     scheduler.add_job(insert_twitter_data(), 'cron', hour=hour)
-# scheduler.start()
+scheduler = BackgroundScheduler()
+update_times = [6, 12, 8, 23]
+for hour in update_times:
+    scheduler.add_job(insert_youtube_data(), 'cron', hour=hour)
+    scheduler.add_job(insert_twitter_data(), 'cron', hour=hour)
+    scheduler.add_job(insert_tiktok_data(), 'cron', hour=hour)
+scheduler.start()
 
 # ---------------------------------------------------------------
 # ---------------------------------------------------------------

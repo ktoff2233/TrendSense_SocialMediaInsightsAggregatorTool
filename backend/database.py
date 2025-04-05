@@ -1,4 +1,3 @@
-
 from fastapi import Depends
 from requests import session
 from sqlalchemy.orm import sessionmaker,declarative_base, relationship, Session, aliased
@@ -301,6 +300,8 @@ def get_trends_by_platform_date(db:Session,start_date,end_date,platform_name:str
             order_by_clause = "ORDER BY tpv.tweet_volume DESC"
         elif platform_name.lower() == "youtube":
             order_by_clause = "ORDER BY ytd.view_count DESC"
+        elif platform_name.lower() == "tiktok":
+            order_by_clause = "ORDER BY tv.view_count DESC"
         else:
             order_by_clause = "ORDER BY t.created_at DESC"
         get_trend_query = f"""
@@ -318,6 +319,7 @@ def get_trends_by_platform_date(db:Session,start_date,end_date,platform_name:str
             LEFT JOIN TrendUrls tu ON t.trend_id = tu.trend_id
             LEFT JOIN TwitterPostsVolume tpv ON t.trend_id = tpv.trend_id
             LEFT JOIN YoutubeTrendsData ytd ON t.trend_id = ytd.trend_id
+            LEFT JOIN TikTokVideoData tv ON t.trend_id = tv.trend_id
             WHERE p.platform_name = :platform_name AND t.created_at BETWEEN :start_date AND :end_date
             GROUP BY t.trend_id
             {order_by_clause}
@@ -529,8 +531,6 @@ def get_trend_by_id(db: Session, trend_id: int):
             LEFT JOIN SafetyTrendCategories tsc ON t.trend_id = tsc.trend_id
             LEFT JOIN SafetyCategories sc ON tsc.safety_category_id = sc.safety_category_id
             LEFT JOIN TrendUrls tu ON t.trend_id = tu.trend_id
-            LEFT JOIN YoutubeTrendsData y ON t.trend_id = y.trend_id
-            LEFT JOIN TwitterPostsVolume tw ON t.trend_id = tw.trend_id
             WHERE t.trend_id = :trend_id
             GROUP BY t.trend_id;
         """
@@ -549,12 +549,12 @@ def get_trend_by_id(db: Session, trend_id: int):
 #     insert_twitter_post_volume(next(get_db()), i,1200+i)
 # start_date = datetime.now() - timedelta(days=10)
 # end_date = datetime.now()
-# trends = get_trends_by_platform_date(start_date, end_date, "Twitter", 10,0,next(get_db()))
-#
-# #trends2 = get_trends_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 1,4)
-# print(trends)
+# # trends = get_trends_by_platform_date(start_date, end_date, "Twitter", 10,0,next(get_db()))
+# #
+# trends2 = get_trends_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 1,4)
+# # print(trends)
 # print(trends2)
-# print(type(trends))
+# # print(type(trends))
 #
 # print(get_platform_id(next(get_db()), "Twitter"))
 # print(get_safety_category_id(next(get_db()), "Adult & Explicit Sexual Content"))
@@ -568,3 +568,18 @@ def get_trend_by_id(db: Session, trend_id: int):
 # start_date = datetime.now() - timedelta(days=30)
 # end_date = datetime.now()
 # print(get_all_trend_safety_categories(next(get_db()), start_date, end_date, 10))
+
+#insert_trending_content_summary(next(get_db()), 1, "Roger", "blah blah", "suck it", "everything", "nothing", "dont")
+
+#insert_youtube_trend_data(next(get_db()), 46, "Roger", "dave", 12,124,12,"345678",232,"2354","23556")
+
+#insert_tiktok_data(next(get_db()), 45, "aagvoe","guyijo","tgyh", "56789", "xdhj","yu",45678,9876,34567)
+# comments= ["a","b","c","d","e","f","g"]
+# insert_tiktok_comments(next(get_db()), 23, comments)
+
+# start_date = datetime.now() - timedelta(days=10)
+# end_date = datetime.now()
+#
+# #print(get_twitter_trend_data(next(get_db()), start_date,end_date))
+# # print(get_all_trend_safety_categories(next(get_db()), start_date, end_date))
+# print(get_trend_by_id(next(get_db()), 46))

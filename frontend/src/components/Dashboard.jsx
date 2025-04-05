@@ -1,76 +1,24 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { FiPaperclip } from 'react-icons/fi';
 import TrendingCard from './TrendingCard';
 import '../styles/Dashboard.css';
 // do not import react router dom, it breaks everything
 import StatCard from './StatCard';
+import ChatAssistant from './ChatAssistant';
 
-const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLimit, offset }) => {
-
-  const chatWrapperRef = useRef(null);
-  const handleMouseDown = (e, direction) => {
-  const wrapper = chatWrapperRef.current;
-  const startX = e.clientX;
-  const startY = e.clientY;
-  const startWidth = wrapper.offsetWidth;
-  const startHeight = wrapper.offsetHeight;
-  const startTop = wrapper.offsetTop;
-  const startLeft = wrapper.offsetLeft;
-
-  const onMouseMove = (e) => {
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
-
-    if (direction === 'bottom-right') {
-      wrapper.style.width = `${startWidth + dx}px`;
-      wrapper.style.height = `${startHeight + dy}px`;
-    } else if (direction === 'bottom-left') {
-      wrapper.style.width = `${startWidth - dx}px`;
-      wrapper.style.height = `${startHeight + dy}px`;
-      wrapper.style.left = `${startLeft + dx}px`;
-    } else if (direction === 'top-right') {
-      wrapper.style.width = `${startWidth + dx}px`;
-      wrapper.style.height = `${startHeight - dy}px`;
-      wrapper.style.top = `${startTop + dy}px`;
-    } else if (direction === 'top-left') {
-      wrapper.style.width = `${startWidth - dx}px`;
-      wrapper.style.height = `${startHeight - dy}px`;
-      wrapper.style.top = `${startTop + dy}px`;
-      wrapper.style.left = `${startLeft + dx}px`;
-    }
-  };
-  const onMouseUp= () =>{
-    window.removeEventListener('mousemove', onMouseMove);
-    window.removeEventListener('mouseup', onMouseUp);
-  };
-  window.addEventListener('mousemove', onMouseMove);
-  window.addEventListener('mouseup', onMouseUp);
-};
+const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLimit}) => {
 
 // state tracking for chatbox
   const [openChat,setOpenChat] = useState(false);
-  const [chatInput, setChatInput] = useState('');
-  const [chatMessages, setChatMessages] = useState([]);
   const [trends, setTrends] = useState([]); // State for trends
   const [loading, setLoading] = useState(true); // State for loading
   const [error, setError] = useState(null); // State for errors
 
-  const handleSendMessage = () => {
-    if (chatInput.trim() === '') return;
+  const [currentPage, setCurrentPage] = useState(1); // Current page
+  const trendsPerPage = 30; // Number of trends per page
+  const [offset, setOffset] = useState(0);
 
-    setChatMessages(prev => [...prev, { sender: 'user', text: chatInput }]);
-    setChatInput(''); // clear input
-
-    // Simulate AI response (Replace with an API call)
-    setTimeout(() => {
-      setChatMessages(prev => [...prev, { sender: 'ai', text: "Thanks for your message!" }]);
-    }, 500);
-  };
-
-// clear inputs
-  const clearChat = () => {
-    setChatMessages([]);
-  };
-
+  
    useEffect(() => {
      const fetchTrends = async () => {
        if (!socialMedia) {
@@ -83,9 +31,10 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
        setError(null);
        try {
          let url = `http://localhost:8000/get_trends/?platform=${socialMedia}`;
-         if (timePeriod) url += `&time_period=${timePeriod}`;
-         if (queryLimit) url += `&query_limit=${queryLimit}`;
-         if (offset) url += `&offset=${offset}`;
+         if (timePeriod) 
+          url += `&time_period=${timePeriod}`;
+          url += `&query_limit=${trendsPerPage}`;
+          url += `&offset=${offset}`; // Adjusted for pagination
 
          const response = await fetch(url);
 
@@ -111,6 +60,21 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
   const filteredTrends = trends.filter(trend =>
       trend.trend_name.toLowerCase().includes(searchTerm.toLowerCase())  // Use trend_name instead of title
   );
+
+  // Pagination handlers
+  const handleNextPage = () => {
+    if (filteredTrends.length >= trendsPerPage) {
+      setCurrentPage((prev) => prev + 1);
+      setOffset((prev) => prev + trendsPerPage);
+    }
+  };
+
+  const handlePreviousPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage((prev) => prev - 1);
+      setOffset((prev) => prev - trendsPerPage);
+    }
+  };
 
   return (
       <div className="dashboard">
@@ -152,6 +116,17 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
           ))}
         </div>
 
+        {/* Pagination Controls */}
+        <div className="pagination-controls">
+          <button onClick={handlePreviousPage} disabled={currentPage === 1}>
+            Previous
+          </button>
+          <span>Page {currentPage}</span>
+          <button onClick={handleNextPage} disabled={filteredTrends.length < trendsPerPage}>
+            Next
+          </button>
+        </div>
+
         {/* Assistant Button */}
         <div className='assistant-box' onClick={() => setOpenChat(prev => !prev)}>
           <p className="assistant-text">
@@ -159,42 +134,7 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
           </p>
         </div>
 
-        {openChat && (
-          <div className='chat-wrapper' ref={chatWrapperRef}>
-            <div className='resize-handle top-left' onMouseDown={(e) => handleMouseDown(e, 'top-left')}/>
-            <div className="resize-handle top-right" onMouseDown={(e) => handleMouseDown(e, 'top-right')}/>
-            <div className="resize-handle bottom-left" onMouseDown={(e) => handleMouseDown(e, 'bottom-left')}/>
-            <div className="resize-handle bottom-right" onMouseDown={(e) => handleMouseDown(e, 'bottom-right')}/>
-            
-            <div className="chat-box">
-              <div className="chat-header">AI Assistant
-                <button className="clear-btn" onClick={clearChat}>Clear</button>
-              </div>
-              <div className="chat-body">
-                {chatMessages.map((msg, index) => (
-                    <p key={index} className={msg.sender === 'user' ? 'user-msg' : 'ai-msg'}>
-                      {msg.text}
-                    </p>
-                ))}
-              </div>
-              <div className="chat-input-area">
-                <input
-                    type="text"
-                    value={chatInput}
-                    onChange={(e) => setChatInput(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault(); // prevents line breaks or form submission
-                        handleSendMessage();
-                      }
-                    }}
-                    placeholder="Type a message..."
-                />
-                <button onClick={handleSendMessage}>Send</button>
-              </div>
-            </div>
-          </div>
-        )}
+        {openChat && <ChatAssistant />}
       </div>
   );
 };

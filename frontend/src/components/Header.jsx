@@ -9,11 +9,56 @@ const Header = ({ setSearchTerm, setFilterTopic }) => {
   const dropdownRef = useRef(null);
   const filterBtnRef = useRef(null); 
 
+  const [isNotificationVisible, setIsNotificationVisible] = useState(false); // State for notification dropdown
+  const notificationRef = useRef(null);
+
+  const [categories, setCategories] = useState([]); // Define categories state
+  const [loading, setLoading] = useState(true); // State for loading
+  const [error, setError] = useState(null); // State for errors
+  
+  
+  useEffect(() => {
+    const fetchCategories = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const response = await fetch('http://localhost:8000/get_trend_categories?query_limit=10&time_period=daily'); // Replace with your API endpoint
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`Failed to fetch categories: ${errorText}`);
+        }
+        const data = await response.json();
+
+        // Extract unique categories
+        const uniqueCategories = Array.from(
+          new Set(
+            data.flatMap((item) => item.categories.split(',')) // Split categories by comma and flatten the array
+          )
+        );
+
+        setCategories(uniqueCategories); // Set unique categories
+      } catch (error) {
+        console.error('Error fetching categories:', error);
+        setError(error.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCategories();
+  }, []);
+  
   // Close dropdown if clicked outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target) && !filterBtnRef.current.contains(event.target)) {
         setIsDropdownVisible(false);
+      }
+      if (
+        notificationRef.current &&
+        !notificationRef.current.contains(event.target)
+      ) {
+        setIsNotificationVisible(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -24,6 +69,10 @@ const Header = ({ setSearchTerm, setFilterTopic }) => {
 
   const handleFilterToggle = () => {
     setIsDropdownVisible(!isDropdownVisible);
+  };
+  
+  const handleNotificationToggle = () => {
+    setIsNotificationVisible(!isNotificationVisible);
   };
 
   const handleTopicChange = (e) => {
@@ -53,21 +102,37 @@ const Header = ({ setSearchTerm, setFilterTopic }) => {
         {/* Dropdown for filter options */}
         {isDropdownVisible && (
           <div ref={dropdownRef} className="filter-dropdown">
-            <select value={selectedTopic} onChange={handleTopicChange}>
-              <option value="">All Topics</option>
-              <option value="Technology">Technology</option>
-              <option value="Business">Business</option>
-              <option value="Health">Health</option>
-              <option value="Education">Education</option>
-            </select>
+            {loading ? (
+              <p>Loading...</p>
+            ) : error ? (
+              <p>Error: {error}</p>
+            ) : (
+              <select value={selectedTopic} onChange={handleTopicChange}>
+                <option value="">All Topics</option>
+                {categories.map((category, index) => (
+                  <option key={index} value={category}>
+                    {category}
+                  </option>
+                ))}
+              </select>
+            )}
           </div>
         )}
       </div>
 
       <div className="user-info">
-        <button className="notification-btn">
+        <button
+          className={`notification-btn ${isNotificationVisible ? 'active' : ''}`}
+          onClick={handleNotificationToggle}
+          ref={notificationRef}
+        >
           <Bell />
         </button>
+        {isNotificationVisible && (
+          <div className="notification-dropdown">
+            <p>No new notifications for now</p>
+          </div>
+        )}
 
         <div className="avatar">{/* Avatar/User section  */}
           <img src={userIcon} alt="User Avatar" />
