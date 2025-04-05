@@ -32,9 +32,21 @@ def init_categories(db: Session):
     db (Session): The database session used for querying and inserting data.
     """
     categories = [
-        "Sports", "News", "Politics", "Games", "Entertainment",
-        "Fashion", "Music", "Comedy", "Meme", "Video",
-        "Technology", "Business", "Environmental Awareness","Climate Change Concerns","Other"
+        "Sports",
+        "News",
+        "Politics",
+        "Games",
+        "Entertainment",
+        "Fashion",
+        "Music",
+        "Comedy",
+        "Meme",
+        "Video",
+        "Technology",
+        "Business",
+        "Environmental Awareness",
+        "Climate Change Concerns",
+        "Other"
     ]
     try:
         for category_name in categories:
@@ -58,20 +70,20 @@ def init_safety_categories(db: Session):
     db (Session): The database session used for querying and inserting data.
     """
     safety_categories = [
-        'Adult & Explicit Sexual Content',
-        'Arms & Ammunition',
-        'Crime & Harmful Acts to Individuals and Society and Human Right Violations',
-        'Death Injury, or Military Conflict',
-        'Online Piracy',
-        'Hate Speech & Acts of Aggression',
-        'Obscenity and Profanity',
-        'Illegal Drugs/Tobacco/E-Cigarettes/Vaping/Alcohol',
-        'Spam or Harmful Content',
-        'Terrorism',
-        'Sensitive Social Issues',
-        'Environmental Misinformation',
-        'Eco-Terrorism',
-        'Other'
+        "Adult & Explicit Sexual Content",
+        "Arms & Ammunition",
+        "Crime & Harmful Acts to Individuals and Society and Human Right Violations",
+        "Death Injury, or Military Conflict",
+        "Online Piracy",
+        "Hate Speech & Acts of Aggression",
+        "Obscenity and Profanity",
+        "Illegal Drugs/Tobacco/E-Cigarettes/Vaping/Alcohol",
+        "Spam or Harmful Content",
+        "Terrorism",
+        "Sensitive Social Issues",
+        "Environmental Misinformation",
+        "Eco-Terrorism",
+        "Other"
     ]
     try:
         for safety_category_name in safety_categories:
