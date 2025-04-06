@@ -115,14 +115,14 @@ def get_trends(
 def get_twitter_data(query_limit: int = 50,
                      time_period: str = Query("daily", description="Retrieve trends within the specified range")):
     try:
-        print("Getting Trends...")
+        #print("Getting Trends...")
 
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
         trends = get_twitter_trend_data(next(get_db()), start_date, end_date, int(query_limit))
         if not trends:
             return []
-        print("Trends are", trends)
+        #print("Trends are", trends)
         # Process results into structured response
         trend_list = []
         for trend in trends:
@@ -145,14 +145,14 @@ def get_twitter_data(query_limit: int = 50,
 def get_trend_categories(query_limit: int = 50,
                          time_period: str = Query("daily", description="Retrieve trends within the specified range")):
     try:
-        print("Getting Trends...")
+        #print("Getting Trends...")
 
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
         trends = get_all_trend_categories(next(get_db()), start_date, end_date, int(query_limit))
         if not trends:
             return []
-        print("Trends are", trends)
+        #print("Trends are", trends)
         # Process results into structured response
         trend_list = []
         for trend in trends:
@@ -171,13 +171,13 @@ def get_trend_safety_categories(query_limit: int = 50,
                                 time_period: str = Query("daily",
                                                          description="Retrieve trends within the specified range")):
     try:
-        print("Getting Trends...")
+        #print("Getting Trends...")
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
         trends = get_all_trend_safety_categories(next(get_db()), start_date, end_date, int(query_limit))
         if not trends:
             return []
-        print("Trends are", trends)
+        #print("Trends are", trends)
         # Process results into structured response
         trend_list = []
         for trend in trends:
@@ -373,13 +373,13 @@ def generate_insert_ai_summary(prompt, platform):
 # Scheduler Configuration
 # ---------------------------------------------------------------
 # Configure Scheduler for periodic database updates
-scheduler = BackgroundScheduler()
-update_times = [6, 8, 12, 23]
-for hour in update_times:
-    scheduler.add_job(insert_youtube_data, 'cron', hour=hour)
-    scheduler.add_job(insert_twitter_data, 'cron', hour=hour)
-    scheduler.add_job(insert_tiktok_data, 'cron', hour=hour)
-scheduler.start()
+# scheduler = BackgroundScheduler()
+# update_times = [6, 8, 12, 23]
+# for hour in update_times:
+#     scheduler.add_job(insert_youtube_data, 'cron', hour=hour)
+#     scheduler.add_job(insert_twitter_data, 'cron', hour=hour)
+#     scheduler.add_job(insert_tiktok_data, 'cron', hour=hour)
+# scheduler.start()
 
 # ---------------------------------------------------------------
 # ---------------------------------------------------------------

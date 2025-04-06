@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { FiPaperclip } from 'react-icons/fi';
+
 import TrendingCard from './TrendingCard';
 import '../styles/Dashboard.css';
 // do not import react router dom, it breaks everything
 import StatCard from './StatCard';
 import ChatAssistant from './ChatAssistant';
+import Graphs from "./Graphs.jsx";
 
 const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLimit}) => {
 
@@ -13,7 +14,6 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
   const [trends, setTrends] = useState([]); // State for trends
   const [loading, setLoading] = useState(true); // State for loading
   const [error, setError] = useState(null); // State for errors
-
   const [currentPage, setCurrentPage] = useState(1); // Current page
   const trendsPerPage = 30; // Number of trends per page
   const [offset, setOffset] = useState(0);
@@ -88,12 +88,19 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
             <option value="monthly">Monthly</option>
             <option value="yearly">Yearly</option>
           </select>
+
         </div>
-        <div className="stats">
-          <StatCard title="Views" value={150000} change={28000}></StatCard>
-          <StatCard title="Likes" value={12445} change={1020}></StatCard>
-          <StatCard title="Clicks" value={1800} change={100}></StatCard>
-        </div>
+        {/*<div className="stats">*/}
+        {/*  <StatCard title="Views" value={150000} change={28000}></StatCard>*/}
+        {/*  <StatCard title="Likes" value={12445} change={1020}></StatCard>*/}
+        {/*  <StatCard title="Clicks" value={1800} change={100}></StatCard>*/}
+        {/*</div>*/}
+        <Graphs labels={['Trending Posts','Trending Categories', 'Trending Safety Categories']}
+        socialMedia={socialMedia}
+                dataType="Trending Posts"
+                queryLimit={queryLimit}
+
+        />
         <div className="trending-cards">
           {filteredTrends.map((trend, index) => (
               <TrendingCard
