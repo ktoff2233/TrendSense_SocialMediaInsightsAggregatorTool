@@ -636,3 +636,13 @@ def get_trend_by_id(db: Session, trend_id: int):
 # #print(get_twitter_trend_data(next(get_db()), start_date,end_date))
 # # print(get_all_trend_safety_categories(next(get_db()), start_date, end_date))
 # print(get_trend_by_id(next(get_db()), 46))
+def get_tweet_volume_by_trend_id(db: Session, trend_id: int) -> int:
+    try:
+        volume_record = db.query(TwitterPostVolume).filter(TwitterPostVolume.trend_id == trend_id).first()
+        return volume_record.tweet_volume if volume_record else 0
+    except SQLAlchemyError as e:
+        print(f"Database error: {e}")
+        return 0
+    except Exception as e:
+        print(f"Unexpected error: {e}")
+        return 0

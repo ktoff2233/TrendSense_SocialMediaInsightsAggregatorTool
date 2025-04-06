@@ -43,7 +43,7 @@ function Graphs({ labels = [], socialMedia = "Twitter", timePeriod = "weekly", d
       const data = await response.json();
 
       const summedData = data.map((trend) => {
-        const totalEngagement = trend.favourite_count + (trend.reply_count * 1.5) + (trend.retweet_count * 1.2);
+        const totalEngagement = trend.favourite_count + (trend.reply_count * 1.5) + (trend.retweet_count * 1.2)+(trend.tweet_post_volume * 1.3);
         return {
           trend_name: trend.tweet_name,
           totalEngagement

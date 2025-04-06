@@ -126,6 +126,7 @@ def get_twitter_data(query_limit: int = 50,
         # Process results into structured response
         trend_list = []
         for trend in trends:
+            trend_post_volume = get_tweet_volume_by_trend_id(next(get_db()), trend[0])
             trend_dict = {
                 "trend_id": trend[0],
                 "tweet_name": trend[1],
@@ -133,7 +134,8 @@ def get_twitter_data(query_limit: int = 50,
                 "reply_count": trend[3],
                 "retweet_count": trend[4],
                 "tweet_language": trend[5],
-                "tweet_creation_date": trend[6]
+                "tweet_creation_date": trend[6],
+                "tweet_post_volume": trend_post_volume,
             }
             trend_list.append(trend_dict)
         return trend_list
