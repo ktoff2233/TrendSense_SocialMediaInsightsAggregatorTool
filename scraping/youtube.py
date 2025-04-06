@@ -30,13 +30,12 @@ class YouTubeAPI:
         else:
             print(f"{response.status_code}: {response.text}")
 
-
     def get_video_datav2(self, video_id: str) -> dict:
         """Gets relevant video data of video with given `video_id`. Uses "Video details(v2)" endpoint.
         :param video_id: String
         :return: Dictionary
         """
-        query = {"video_id":video_id, "hl":"en"}
+        query = {"video_id": video_id, "hl": "en"}
         response = requests.get(self.url + '/v2/video-details', headers=self.headers, params=query)
         if response.status_code == 200:
             video = {}
@@ -59,21 +58,18 @@ class YouTubeAPI:
         else:
             print(f"{response.status_code}: {response.text}")
 
-
     def get_video_data(self, video_id: str) -> dict:
         """Gets relevant video data of video with given `video_id`. Uses "Video details" endpoint.
         :param video_id: String
         :return: Dictionary
         """
-        query = {"id":video_id, "hl":"en", "gl":"US"}
+        query = {"id": video_id, "hl": "en", "gl": "US"}
         response = requests.get(self.url + '/video/details/', headers=self.headers, params=query)
         if response.status_code == 200:
-            video = {}
             video_response = response.json()
+            video = {}
             video["title"] = video_response["title"]
-            video["name"] = video_response["author"]["title"]
-            # video.setdefault("author", {})["verified"] = video_response["author"]["isVerified"]
-            # video["subscriber_text"] = video_response["author"]["stats"]["subscribersText"]
+            video["author"] = video_response["author"]["title"]
             video["like_count"] = video_response["stats"]["likes"]
             video["comment_count"] = video_response["stats"]["comments"]
             video["view_count"] = video_response["stats"]["views"]
@@ -81,12 +77,11 @@ class YouTubeAPI:
             video["length_secs"] = video_response["lengthSeconds"]
             video["thumbnail_url"] = video_response["thumbnails"][-1]["url"]
             video["description"] = video_response["description"]
-            video["url"] = "https://www.youtube.com/watch?v="+video_id
-            video["keywords"]= ", ".join(video_response["keywords"])
+            video["url"] = "https://www.youtube.com/watch?v=" + video_id
+            video["keywords"] = ", ".join(video_response["keywords"])
             return video
         else:
             print(f"{response.status_code}: {response.text}")
-
 
     def download_trending_videos_data(self):
         for video_id in self.trending_video_ids:
@@ -97,12 +92,11 @@ class YouTubeAPI:
         with open(f"../scraping/data/response/youtube/trend-{timestamp}", "w", encoding="utf-8") as f:
             json.dump(self.videos_data, f, indent=4)
 
-
 # if __name__ == "__main__":
-    # yt_api = YouTubeAPI()
-    # yt_api.get_trend_video_ids()
-    # yt_api.download_trending_videos_data()
-    # print(yt_api.trending_video_ids)
-    # print(yt_api.get_video_data('kJQP7kiw5Fk'))
-    # for videoId in yt_api.trending_video_ids:
-    #     yt_api.get_video_data(videoId)
+# yt_api = YouTubeAPI()
+# yt_api.get_trend_video_ids()
+# yt_api.download_trending_videos_data()
+# print(yt_api.trending_video_ids)
+# print(yt_api.get_video_data('kJQP7kiw5Fk'))
+# for videoId in yt_api.trending_video_ids:
+#     yt_api.get_video_data(videoId)

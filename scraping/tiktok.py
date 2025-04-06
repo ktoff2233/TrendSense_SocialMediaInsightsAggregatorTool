@@ -16,10 +16,9 @@ class TikTokAPI:
         }
         self.videos_data = []
 
-
-    def add_comments(self, id: str, count: int=30):
+    def add_comments(self, vid_id: str, count: int = 30):
         params = {
-            "aweme_id": id,
+            "aweme_id": vid_id,
             "count": count,
             "cursor": "0"
         }
@@ -35,11 +34,10 @@ class TikTokAPI:
 
         # print(comments)
         for video in self.videos_data:
-            if video["id"] == id:
+            if video["id"] == vid_id:
                 video["comments"] = comments
 
-
-    def get_trending_videos(self, region: str="US") -> None:
+    def get_trending_videos(self, region: str = "US") -> None:
         response = requests.get(self.url + "creator/recommend", headers=self.headers, params={"region": region})
         if response.status_code != 200:
             print(f"{response.status_code}: {response.text}")
@@ -47,7 +45,7 @@ class TikTokAPI:
 
         video_list = response.json()["aweme_list"]
         for video in video_list:
-            print("Extracting data from video "+video["aweme_id"])
+            print("Extracting data from video " + video["aweme_id"])
             video_data = {
                 "id": video["aweme_id"],
                 "author": video["author"]["nickname"],
@@ -71,8 +69,10 @@ class TikTokAPI:
             sticker_texts = []
             if video["interaction_stickers"]:
                 for sticker in video["interaction_stickers"]:
-                    try: sticker_texts.append(sticker["text_info"])
-                    except KeyError: continue
+                    try:
+                        sticker_texts.append(sticker["text_info"])
+                    except KeyError:
+                        continue
             video_data["sticker_texts"] = sticker_texts
             self.videos_data.append(video_data)
 

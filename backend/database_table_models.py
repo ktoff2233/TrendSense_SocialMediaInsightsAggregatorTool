@@ -4,8 +4,8 @@ from sqlalchemy.orm import declarative_base
 from datetime import datetime, timezone
 from sqlalchemy.sql.functions import current_date
 
-
 Base = declarative_base()
+
 
 # Stores the id for each platform
 class Platform(Base):
@@ -16,6 +16,7 @@ class Platform(Base):
 
     trends = relationship("AITrendResponse", back_populates="platform", cascade="all, delete-orphan")
 
+
 # Stores the ids for each category
 class Category(Base):
     __tablename__ = 'Categories'
@@ -25,6 +26,7 @@ class Category(Base):
 
     trend_categories = relationship("TrendCategory", back_populates="category")
 
+
 # Stores the ids for each safety category
 class SafetyCategory(Base):
     __tablename__ = 'SafetyCategories'
@@ -33,6 +35,7 @@ class SafetyCategory(Base):
     safety_category_name = Column(String(255), unique=True, nullable=False)
 
     safety_trend_categories = relationship("SafetyTrendCategory", back_populates="safety_category")
+
 
 class AITrendResponse(Base):
     __tablename__ = 'AITrendResponses'
@@ -49,7 +52,6 @@ class AITrendResponse(Base):
     #content_url = Column(Text)
     created_at = Column(Date, default=current_date())
 
-
     platform = relationship("Platform", back_populates="trends")
     safety_trend_categories = relationship("SafetyTrendCategory", back_populates="trend")
     trend_categories = relationship("TrendCategory", back_populates="trend")
@@ -58,15 +60,17 @@ class AITrendResponse(Base):
     twitter_trend_data = relationship("TwitterTrendData", uselist=False, back_populates="trend")
     twitter_post_volume = relationship("TwitterPostVolume", uselist=False, back_populates="trend")
     trend_urls = relationship("TrendUrl", back_populates="trend", cascade="all, delete-orphan")
+
+
 class SafetyTrendCategory(Base):
     __tablename__ = 'SafetyTrendCategories'
 
     trend_id = Column(Integer, ForeignKey('AITrendResponses.trend_id'), primary_key=True)
     safety_category_id = Column(Integer, ForeignKey('SafetyCategories.safety_category_id'), primary_key=True)
 
-
     trend = relationship("AITrendResponse", back_populates="safety_trend_categories")
     safety_category = relationship("SafetyCategory", back_populates="safety_trend_categories")
+
 
 class TrendCategory(Base):
     __tablename__ = 'TrendCategories'
@@ -76,6 +80,7 @@ class TrendCategory(Base):
 
     trend = relationship("AITrendResponse", back_populates="trend_categories")
     category = relationship("Category", back_populates="trend_categories")
+
 
 class YoutubeTrendData(Base):
     __tablename__ = 'YoutubeTrendsData'
@@ -94,7 +99,6 @@ class YoutubeTrendData(Base):
     trend = relationship("AITrendResponse", back_populates="youtube_trend_data")
 
 
-
 class TwitterTrendData(Base):
     __tablename__ = 'TwitterTrendsData'
 
@@ -108,6 +112,7 @@ class TwitterTrendData(Base):
 
     trend = relationship("AITrendResponse", back_populates="twitter_trend_data")
 
+
 class TwitterPostVolume(Base):
     __tablename__ = 'TwitterPostsVolume'
 
@@ -116,10 +121,11 @@ class TwitterPostVolume(Base):
 
     trend = relationship("AITrendResponse", back_populates="twitter_post_volume")
 
+
 class TrendUrl(Base):
     __tablename__ = 'TrendUrls'
     trend_id = Column(Integer, ForeignKey('AITrendResponses.trend_id'), primary_key=True)
-    trend_url = Column(Text,primary_key=True)
+    trend_url = Column(Text, primary_key=True)
 
     trend = relationship("AITrendResponse", back_populates="trend_urls")
 
@@ -138,6 +144,7 @@ class TikTokVideoData(Base):
     like_count = Column(Integer, default=0)
     comment_count = Column(Integer, default=0)
     trend = relationship("AITrendResponse", back_populates="tiktok_video_data")
+
 
 class TikTokComment(Base):
     __tablename__ = 'TikTokCommentData'

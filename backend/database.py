@@ -1,20 +1,24 @@
 from fastapi import Depends
 from requests import session
-from sqlalchemy.orm import sessionmaker,declarative_base, relationship, Session, aliased
+from sqlalchemy.orm import sessionmaker, declarative_base, relationship, Session, aliased
 from database_table_models import Base, Platform, Category, SafetyCategory, AITrendResponse, SafetyTrendCategory, \
     TrendCategory, YoutubeTrendData, TikTokVideoData, TikTokComment, TwitterTrendData, TwitterPostVolume, TrendUrl
-from sqlalchemy import Column, Integer, String, Text, ForeignKey, TIMESTAMP, create_engine, func,text
+from sqlalchemy import Column, Integer, String, Text, ForeignKey, TIMESTAMP, create_engine, func, text
 from sqlalchemy.ext.declarative import declarative_base
 from datetime import datetime, timedelta
 from sqlalchemy.exc import SQLAlchemyError
 import os
 from dotenv import load_dotenv
+
 load_dotenv()
 DATABASE_URL = os.environ.get("DATABASE_URL")
 engine = create_engine(DATABASE_URL, echo=False)
-SessionLocal = sessionmaker(bind = engine,autoflush = False,autocommit = False)
+SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
+
+
 def init_db():
     Base.metadata.create_all(bind=engine)
+
 
 # If getting a new session call with next(get_db())
 def get_db():
@@ -23,6 +27,7 @@ def get_db():
         yield db
     finally:
         db.close()
+
 
 def init_categories(db: Session):
     """
@@ -62,6 +67,7 @@ def init_categories(db: Session):
         db.rollback()
         print(f"Unexpected error: {str(e)}")
 
+
 def init_safety_categories(db: Session):
     """
     Initializes predefined safety categories in the database if they do not already exist.
@@ -85,6 +91,7 @@ def init_safety_categories(db: Session):
         "Eco-Terrorism",
         "Other"
     ]
+
     try:
         for safety_category_name in safety_categories:
             exists = db.query(SafetyCategory).filter_by(safety_category_name=safety_category_name).first()
@@ -99,6 +106,7 @@ def init_safety_categories(db: Session):
         db.rollback()
         print(f"Unexpected error: {str(e)}")
 
+
 def init_platforms(db: Session):
     """
     Initializes predefined safety categories in the database if they do not already exist.
@@ -106,7 +114,7 @@ def init_platforms(db: Session):
     Parameters:
     db (Session): The database session used for querying and inserting data.
     """
-    platforms = ["Twitter", "Youtube","TikTok"]
+    platforms = ["Twitter", "Youtube", "TikTok"]
     try:
         for platform in platforms:
             exists = db.query(Platform).filter_by(platform_name=platform).first()
@@ -121,6 +129,7 @@ def init_platforms(db: Session):
         db.rollback()
         print(f"Unexpected error: {str(e)}")
 
+
 def create_db():
     Base.metadata.drop_all(bind=engine)
     init_db()
@@ -128,7 +137,9 @@ def create_db():
     init_safety_categories(next(get_db()))
     init_platforms(next(get_db()))
 
-def insert_trending_content_summary(db: Session, platform_id: int, trend_name: str, summary: str, opportunity: str,risk: str, sentiment: str, branding_strategy: str):
+
+def insert_trending_content_summary(db: Session, platform_id: int, trend_name: str, summary: str, opportunity: str,
+                                    risk: str, sentiment: str, branding_strategy: str):
     try:
         if not platform_id:
             return "Platform not provided"
@@ -154,6 +165,7 @@ def insert_trending_content_summary(db: Session, platform_id: int, trend_name: s
         db.rollback()
         print(f"Unexpected error: {str(e)}")
 
+
 def insert_trend_category(db: Session, trend_id, category_id):
     try:
         if not trend_id or not db:
@@ -167,6 +179,7 @@ def insert_trend_category(db: Session, trend_id, category_id):
     except Exception as e:
         db.rollback()
         print(f"Unexpected error: {str(e)}")
+
 
 def insert_trend_safety_category(db: Session, trend_id, safety_category_id):
     try:
@@ -182,7 +195,10 @@ def insert_trend_safety_category(db: Session, trend_id, safety_category_id):
         db.rollback()
         print(f"Unexpected error: {str(e)}")
 
-def insert_youtube_trend_data(db: Session, trend_id: int, title: str, author: str, like_count: int, comment_count: int, view_count: int, published_date: str, length_secs: int, thumbnail_url: str, description: str):
+
+def insert_youtube_trend_data(db: Session, trend_id: int, title: str, author: str, like_count: int, comment_count: int,
+                              view_count: int, published_date: str, length_secs: int, thumbnail_url: str,
+                              description: str):
     try:
         if not trend_id:
             return "Trend id not provided"
@@ -207,8 +223,10 @@ def insert_youtube_trend_data(db: Session, trend_id: int, title: str, author: st
         db.rollback()
         print(f"Unexpected error: {str(e)}")
 
+
 def insert_tiktok_data(db: Session, trend_id: int, author: str, author_bio: str,
-                             author_region: str, date: str, desc: str, lang: str, play_count: int, like_count: int, comment_count: int):
+                       author_region: str, date: str, desc: str, lang: str, play_count: int, like_count: int,
+                       comment_count: int):
     try:
         if not trend_id:
             return "Trend id not provided"
@@ -234,6 +252,7 @@ def insert_tiktok_data(db: Session, trend_id: int, author: str, author_bio: str,
         db.rollback()
         print(f"Unexpected error: {str(e)}")
 
+
 # have to fix comments table to composite key of comment and id
 def insert_tiktok_comments(db: Session, trend_id: int, comments: list[str]):
     try:
@@ -251,6 +270,7 @@ def insert_tiktok_comments(db: Session, trend_id: int, comments: list[str]):
         db.rollback()
         print(f"Unexpected error: {str(e)}")
 
+
 def insert_trend_url(db: Session, trend_id: int, url: str):
     try:
         if not trend_id or not url:
@@ -266,7 +286,9 @@ def insert_trend_url(db: Session, trend_id: int, url: str):
         db.rollback()
         print(f"Unexpected error: {str(e)}")
 
-def insert_twitter_trend_data(db: Session, trend_id: int, tweet_name: str,favourite_count: int, reply_count: int, retweet_count: int, tweet_language: str):
+
+def insert_twitter_trend_data(db: Session, trend_id: int, tweet_name: str, favourite_count: int, reply_count: int,
+                              retweet_count: int, tweet_language: str):
     try:
         twitter_trend_data = TwitterTrendData(
             trend_id=trend_id,
@@ -286,6 +308,7 @@ def insert_twitter_trend_data(db: Session, trend_id: int, tweet_name: str,favour
         db.rollback()
         print(f"Unexpected error: {str(e)}")
 
+
 def insert_twitter_post_volume(db: Session, trend_id: int, tweet_volume: int):
     try:
         twitter_post_volume = TwitterPostVolume(
@@ -303,8 +326,10 @@ def insert_twitter_post_volume(db: Session, trend_id: int, tweet_volume: int):
         db.rollback()
         print(f"Unexpected error: {str(e)}")
 
+
 #Get content
-def get_trends_by_platform_date(db:Session,start_date,end_date,platform_name:str, query_limit: int = 50, offset: int = 0):
+def get_trends_by_platform_date(db: Session, start_date, end_date, platform_name: str, query_limit: int = 50,
+                                offset: int = 0):
     try:
         start_date_format = start_date.strftime('%Y-%m-%d')
         end_date_format = end_date.strftime('%Y-%m-%d')
@@ -358,6 +383,8 @@ def get_trends_by_platform_date(db:Session,start_date,end_date,platform_name:str
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
         return None
+
+
 def get_twitter_trend_data(db: Session, start_date, end_date, query_limit: int = 0):
     try:
         start_date_format = start_date.strftime('%Y-%m-%d')
@@ -393,6 +420,7 @@ def get_twitter_trend_data(db: Session, start_date, end_date, query_limit: int =
         print(f"Unexpected error: {str(e)}")
         return None
 
+
 def get_platform_id(db: Session, platform_name: str):
     try:
         platform = db.query(Platform).filter(Platform.platform_name == platform_name.capitalize()).first()
@@ -404,6 +432,7 @@ def get_platform_id(db: Session, platform_name: str):
         print(f"Error during database operation: {str(e)}")
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
+
 
 def get_category_id(db: Session, category_name: str):
     try:
@@ -417,9 +446,11 @@ def get_category_id(db: Session, category_name: str):
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
 
+
 def get_safety_category_id(db: Session, safety_category_name: str):
     try:
-        safety_category = db.query(SafetyCategory).filter(SafetyCategory.safety_category_name == safety_category_name).first()
+        safety_category = db.query(SafetyCategory).filter(
+            SafetyCategory.safety_category_name == safety_category_name).first()
         if safety_category:
             return safety_category.safety_category_id
         else:
@@ -429,6 +460,7 @@ def get_safety_category_id(db: Session, safety_category_name: str):
         print(f"Error during database operation: {str(e)}")
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
+
 
 def get_twitter_post_volume(db: Session, trend_id: int):
     try:
@@ -443,6 +475,7 @@ def get_twitter_post_volume(db: Session, trend_id: int):
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
 
+
 def get_all_platforms(db: Session):
     try:
         platforms = db.query(Platform).all()
@@ -451,6 +484,7 @@ def get_all_platforms(db: Session):
         print(f"Error during database operation: {str(e)}")
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
+
 
 def get_all_categories(db: Session):
     try:
@@ -461,6 +495,7 @@ def get_all_categories(db: Session):
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
 
+
 def get_all_safety_categories(db: Session):
     try:
         safety_categories = db.query(SafetyCategory).all()
@@ -470,7 +505,8 @@ def get_all_safety_categories(db: Session):
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
 
-def get_all_trend_categories(db: Session, start_date,end_date, query_limit: int = 50):
+
+def get_all_trend_categories(db: Session, start_date, end_date, query_limit: int = 50):
     try:
         start_date_format = start_date.strftime('%Y-%m-%d')
         end_date_format = end_date.strftime('%Y-%m-%d')
@@ -501,7 +537,8 @@ def get_all_trend_categories(db: Session, start_date,end_date, query_limit: int 
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
 
-def get_all_trend_safety_categories(db: Session, start_date,end_date, query_limit: int = 10):
+
+def get_all_trend_safety_categories(db: Session, start_date, end_date, query_limit: int = 10):
     try:
         start_date_format = start_date.strftime('%Y-%m-%d')
         end_date_format = end_date.strftime('%Y-%m-%d')
@@ -531,6 +568,7 @@ def get_all_trend_safety_categories(db: Session, start_date,end_date, query_limi
         print(f"Error during database operation: {str(e)}")
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
+
 
 def get_trend_by_id(db: Session, trend_id: int):
     try:
