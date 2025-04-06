@@ -1,6 +1,6 @@
     import '../styles/TrendingCard.css';
     import '../styles/Modal.css';
-
+    import ReactMarkdown from 'react-markdown'
     function Popup({ trend_name, opportunity, risk, urls = [], created_at, summary, branding_strategy, sentiment }) {
         return (
             <>
@@ -12,25 +12,25 @@
                 {/* Opportunity Section */}
                 <div className="opportunity">
                     <h4 style={{color: 'green', fontSize: "1.2em"}}>Opportunity:</h4>
-                    <p style={{fontSize: "1.2em"}}>{opportunity}</p>
+                    <ReactMarkdown style={{fontSize: "1.2em"}}>{opportunity}</ReactMarkdown>
                 </div>
 
                 {/* Risk Section */}
                 <div className="risk">
                     <h4 style={{color: 'red', fontSize: "1.2em"}}>Risk:</h4>
-                    <p style={{fontSize: "1.2em"}}>{risk}</p>
+                    <ReactMarkdown style={{fontSize: "1.2em"}}>{risk}</ReactMarkdown>
                 </div>
 
                 {/* Sentiment Section */}
                 <div className="sentiment">
                     <h4 style={{fontSize: "1.2em"}}>Sentiment:</h4>
-                    <p style={{fontSize: "1.2em"}}>{sentiment}</p>
+                    <ReactMarkdown style={{fontSize: "1.2em"}}>{sentiment}</ReactMarkdown>
                 </div>
 
                 {/* Branding Strategy Section */}
                 <div className="branding-strategy">
                     <h4 style={{fontSize: "1.2em"}}>Branding Strategy:</h4>
-                    <p style={{fontSize: "1.2em"}}>{branding_strategy}</p>
+                    <ReactMarkdown style={{fontSize: "1.2em"}}>{branding_strategy}</ReactMarkdown>
                 </div>
                 {/* Branding Strategy Section */}
                 {/*<div className="general-impact">*/}

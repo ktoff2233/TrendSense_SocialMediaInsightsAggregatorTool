@@ -32,7 +32,7 @@ class SafetyCategories(Enum):
     ArmsAndAmmunition = "Arms & Ammunition"
     CrimeAndHarmfulActsToIndividualsAndSocietyAndHumanRightViolations = "Crime & Harmful Acts to Individuals and Society and Human Right Violations"
     DeathInjuryOrMilitaryConflict = "Death Injury, or Military Conflict"
-    OnlinePiracy = "Online Piracy "
+    OnlinePiracy = "Online Piracy"
     HateSpeechAndActsOfAggression = "Hate Speech & Acts of Aggression"
     ObscenityAndProfanity = "Obscenity and Profanity"
     IllegalDrugsOrTobaccoOrEcigarettesOrVapingOrAlcohol = "Illegal Drugs/Tobacco/E-Cigarettes/Vaping/Alcohol"
