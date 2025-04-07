@@ -487,6 +487,40 @@ def get_youtube_trend_data(db: Session, start_date, end_date, query_limit: int =
         return None
 
 
+def get_tiktok_video_data(db: Session, start_date, end_date, query_limit: int = 0):
+    try:
+        start_date_format = start_date.strftime('%Y-%m-%d')
+        end_date_format = end_date.strftime('%Y-%m-%d')
+        get_trend_data_query = """
+            SELECT 
+                tt.author,
+                tt.author_region,
+                tt.lang,
+                tt.play_count,
+                tt.like_count,
+                tt.comment_count
+            FROM TikTokVideoData tt
+            JOIN AITrendResponses ait ON tt.trend_id = ait.trend_id
+            WHERE ait.created_at BETWEEN :start_date AND :end_date
+            ORDER BY tt.trend_id
+        """.strip()
+        if query_limit > 0:
+            get_trend_data_query += " LIMIT :query_limit"
+        get_trend_data_query += ";"
+        result = db.execute(text(get_trend_data_query), {
+            'start_date': start_date_format,
+            'end_date': end_date_format,
+            'query_limit': query_limit  # Pass the limit as a parameter
+        })
+        return result.fetchall()
+    except SQLAlchemyError as e:
+        print(f"Error during database operation: {str(e)}")
+        return None
+    except Exception as e:
+        print(f"Unexpected error: {str(e)}")
+        return None
+
+
 def get_platform_id(db: Session, platform_name: str):
     try:
         platform = db.query(Platform).filter(Platform.platform_name == platform_name.capitalize()).first()
@@ -694,7 +728,8 @@ def get_tweet_volume_by_trend_id(db: Session, trend_id: int) -> int:
 
 # start_date = datetime.now() - timedelta(days=30)
 # end_date = datetime.now()
-# print(get_youtube_trend_data(next(get_db()), start_date, end_date))
+# # print(get_youtube_trend_data(next(get_db()), start_date, end_date))
+# print(get_tiktok_video_data(next(get_db()), start_date,end_date))
 # trend_data = get_twitter_trend_data(next(get_db()), start_date, end_date)
 # # print(trend_data)
 # start_date = datetime.now() - timedelta(days=30)
