@@ -606,19 +606,21 @@ def get_all_safety_categories(db: Session):
         print(f"Unexpected error: {str(e)}")
 
 
-def get_all_trend_categories(db: Session, start_date, end_date, query_limit: int = 50):
+def get_all_trend_categories(db: Session, start_date, end_date,platform_name: str,query_limit: int = 50):
     try:
         start_date_format = start_date.strftime('%Y-%m-%d')
         end_date_format = end_date.strftime('%Y-%m-%d')
         get_trend_categories_query = """
-        SELECT 
-        tc.trend_id,
-        GROUP_CONCAT(DISTINCT c.category_name) AS categories
-        FROM TrendCategories tc
-        JOIN Categories c ON tc.category_id = c.category_id
-        JOIN AITrendResponses ait ON tc.trend_id = ait.trend_id
-        WHERE ait.created_at BETWEEN :start_date AND :end_date
-        GROUP BY tc.trend_id
+            SELECT 
+                tc.trend_id,
+                GROUP_CONCAT(DISTINCT c.category_name) AS categories
+            FROM TrendCategories tc
+            JOIN Categories c ON tc.category_id = c.category_id
+            JOIN AITrendResponses ait ON tc.trend_id = ait.trend_id
+            JOIN Platforms p ON ait.platform_id = p.platform_id
+            WHERE ait.created_at BETWEEN :start_date AND :end_date
+              AND p.platform_name = :platform_name
+            GROUP BY tc.trend_id
         """.strip()
         if query_limit > 0:
             get_trend_categories_query += " LIMIT :query_limit"
@@ -626,6 +628,7 @@ def get_all_trend_categories(db: Session, start_date, end_date, query_limit: int
         result = db.execute(text(get_trend_categories_query), {
             'start_date': start_date_format,
             'end_date': end_date_format,
+            'platform_name':platform_name,
             'query_limit': query_limit  # Pass the limit as a parameter
         })
 
@@ -638,7 +641,7 @@ def get_all_trend_categories(db: Session, start_date, end_date, query_limit: int
         print(f"Unexpected error: {str(e)}")
 
 
-def get_all_trend_safety_categories(db: Session, start_date, end_date, query_limit: int = 10):
+def get_all_trend_safety_categories(db: Session, start_date, end_date,platform_name: str,query_limit: int = 50):
     try:
         start_date_format = start_date.strftime('%Y-%m-%d')
         end_date_format = end_date.strftime('%Y-%m-%d')
@@ -649,7 +652,9 @@ def get_all_trend_safety_categories(db: Session, start_date, end_date, query_lim
         FROM SafetyTrendCategories stc
         JOIN SafetyCategories sc ON stc.safety_category_id = sc.safety_category_id
         JOIN AITrendResponses ait ON stc.trend_id = ait.trend_id
+        JOIN Platforms p ON ait.platform_id = p.platform_id
         WHERE ait.created_at BETWEEN :start_date AND :end_date
+          AND p.platform_name = :platform_name
         GROUP BY stc.trend_id
         """.strip()
         if query_limit > 0:
@@ -658,6 +663,7 @@ def get_all_trend_safety_categories(db: Session, start_date, end_date, query_lim
         result = db.execute(text(get_trend_safety_categories_query), {
             'start_date': start_date_format,
             'end_date': end_date_format,
+            'platform_name':platform_name,
             'query_limit': query_limit  # Pass the limit as a parameter
         })
 
@@ -726,8 +732,9 @@ def get_tweet_volume_by_trend_id(db: Session, trend_id: int) -> int:
 # print(get_category_id(next(get_db()), "Entertainment"))
 # print(get_twitter_post_volume(next(get_db()), 1))
 
-# start_date = datetime.now() - timedelta(days=30)
-# end_date = datetime.now()
+start_date = datetime.now() - timedelta(days=30)
+end_date = datetime.now()
+print(get_all_trend_safety_categories(next(get_db()), start_date,end_date,"Youtube",50 ))
 # # print(get_youtube_trend_data(next(get_db()), start_date, end_date))
 # print(get_tiktok_video_data(next(get_db()), start_date,end_date))
 # trend_data = get_twitter_trend_data(next(get_db()), start_date, end_date)
