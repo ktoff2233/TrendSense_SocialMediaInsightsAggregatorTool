@@ -49,13 +49,26 @@ const ChatAssistant = () => {
     window.addEventListener('mouseup', onMouseUp);
   };
 
-  const handleSendMessage = () => {
+  const handleSendMessage = async () => {
     if (chatInput.trim() === '' && !attachedFile) return;
 
+    // Show user message
     if (chatInput.trim()) {
       setChatMessages(prev => [...prev, { sender: 'user', text: chatInput }]);
+
+      try {
+        const res = await fetch(`http://localhost:8000/chat?msg=${encodeURIComponent(chatInput)}`);
+        const data = await res.json();
+        console.log("Backend returned:", data);
+
+        setChatMessages(prev => [...prev, {sender: 'ai', text: data.response || "No response."}]);
+      } catch (error) {
+        setChatMessages(prev => [...prev, {sender: 'ai', text: 'Failed to reach backend'}]);
+        console.error("Chat fetch error:",error);
+      }
     }
 
+    // Show attached file name
     if (attachedFile) {
       setChatMessages(prev => [...prev, { sender: 'user', text: `📎 Attached: ${attachedFile.name}` }]);
       setAttachedFile(null);
@@ -64,9 +77,10 @@ const ChatAssistant = () => {
     setChatInput('');
 
     // Simulate AI reply
-    setTimeout(() => {
-      setChatMessages(prev => [...prev, { sender: 'ai', text: 'Thanks for your message!' }]);
-    }, 500);
+
+    // setTimeout(() => {
+    //   setChatMessages(prev => [...prev, { sender: 'ai', text: 'Thanks for your message!' }]);
+    // }, 500);
   };
 
   const clearChat = () => {
