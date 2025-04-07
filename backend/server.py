@@ -179,6 +179,32 @@ def get_youtube_data(query_limit: int = 50,
         return trend_list
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+    
+@app.get("/get_tiktok_trend_data")
+def get_tiktok_data(query_limit: int = 50,
+                     time_period: str = Query("daily", description="Retrieve trends within the specified range")):
+    try:
+        #print("Getting Trends...")
+
+        end_date = datetime.now()
+        start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
+        trends = get_tiktok_video_data(next(get_db()), start_date, end_date, int(query_limit))
+        if not trends:
+            return []
+        #print("Trends are", trends)
+        # Process results into structured response
+        trend_list = []
+        for trend in trends:
+            trend_dict = {
+                "author": trend[0],
+                "play_count": trend[3],
+                "like_count": trend[4],
+                "comment_count": trend[5],
+            }
+            trend_list.append(trend_dict)
+        return trend_list
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/get_trend_categories")
 def get_trend_categories(query_limit: int = 50,
