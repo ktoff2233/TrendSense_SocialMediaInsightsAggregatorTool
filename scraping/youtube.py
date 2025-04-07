@@ -81,7 +81,7 @@ class YouTubeAPI:
             video["thumbnail_url"] = video_response["thumbnails"][-1]["url"]
             video["description"] = video_response["description"]
             video["url"] = "https://www.youtube.com/watch?v=" + video_id
-            video["keywords"] = ", ".join(video_response["keywords"])
+            video["keywords"] = video_response["keywords"]
             return video
         else:
             print(f"{response.status_code}: {response.text}")

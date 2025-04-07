@@ -26,7 +26,7 @@ default_prompts = {
     "Summarize the provided trending content. Answer in 2-5 lines.": SummaryFormat,
     "Identify key opportunities and risks for brands associating with this trending content. Answer in bullet points.": OppRiskFormat,
     "Categorize the trending content using the available categories.": CategoryFormat,
-    "What would be the general public's sentiment towards this trend? Answer in 2-5 lines.": SentimentFormat,
+    "What is the general public's sentiment towards this trend? Answer in 2-5 lines.": SentimentFormat,
     "Should brands associate with this trend and what kind of market areas could benefit most? Answer in 2-5 lines.": BrandingStrategyFormat
 }
 

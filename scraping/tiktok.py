@@ -64,7 +64,7 @@ class TikTokAPI:
                 video_url = video["video"]["play_addr_bytevc1"]["url_list"][0]
             except KeyError:
                 video_url = video["video"]["play_addr"]["url_list"][0]
-            video["url"] = video_url
+            video_data["url"] = video_url
 
             sticker_texts = []
             if video["interaction_stickers"]:
@@ -77,9 +77,9 @@ class TikTokAPI:
             self.videos_data.append(video_data)
 
 
-if __name__ == "__main__":
-    tiktok = TikTokAPI()
+#if __name__ == "__main__":
+    #tiktok = TikTokAPI()
     #tiktok.get_trending_videos(region="US")
-    tiktok.add_comments(id="7466965990987975982", count=30)
+    #tiktok.add_comments(id="7466965990987975982", count=30)
     #for vid in tiktok.videos_data:
     #pprint.pprint(vid)

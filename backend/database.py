@@ -15,7 +15,11 @@ from urllib.parse import quote_plus
 load_dotenv()
 DATABASE_URL = os.environ.get("DATABASE_URL")
 
-engine = create_engine(DATABASE_URL, echo=False)
+engine = create_engine(DATABASE_URL,
+                       pool_size=10,
+                       max_overflow=20,
+                       pool_timeout=30,
+                       echo=False)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
 
@@ -227,7 +231,7 @@ def insert_youtube_trend_data(db: Session, trend_id: int, title: str, author: st
         print(f"Unexpected error: {str(e)}")
 
 
-def insert_tiktok_data(db: Session, trend_id: int, author: str, author_bio: str,
+def insert_tiktok_trend_data(db: Session, trend_id: int, author: str, author_bio: str,
                        author_region: str, date: str, desc: str, lang: str, play_count: int, like_count: int,
                        comment_count: int):
     try:

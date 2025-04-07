@@ -330,8 +330,9 @@ def insert_tiktok_data():
     try:
         tiktok = TikTokAPI()
         tiktok.get_trending_videos(region="US")
-        tiktok.add_comments(id="7466965990987975982", count=30)
         for video in tiktok.videos_data:
+            tiktok.add_comments(vid_id=video["id"], count=30)
+            pprint(video)
             prompts = [video["desc"], video["url"], video["comments"]]
             trendId, safetyCategories, generalCategories = generate_insert_ai_summary(prompt=prompts, platform=3)
             if not trendId:
@@ -345,7 +346,7 @@ def insert_tiktok_data():
                 insert_trend_safety_category(next(get_db()), trendId, id if id else 14)
             insert_trend_url(next(get_db()), trendId, video["url"])
             insert_tiktok_comments(next(get_db()), trendId, video["comments"])
-            insert_tiktok_data(next(get_db()),
+            insert_tiktok_trend_data(next(get_db()),
                                trend_id=trendId,
                                author=video["author"],
                                author_bio=video["author_bio"],
@@ -395,7 +396,6 @@ for hour in update_times:
     scheduler.add_job(insert_tiktok_data, 'cron', hour=hour)
 scheduler.start()
 
-#create_db()
 # ---------------------------------------------------------------
 # ---------------------------------------------------------------
 # start_date = datetime.now() - timedelta(days=10)

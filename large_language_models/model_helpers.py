@@ -10,6 +10,9 @@ from urllib.parse import urlparse
 from typing import List
 from enum import Enum
 
+from helpers import get_timestamp_now
+
+
 class GeneralCategories(Enum):
     Sports = "Sports"
     News = "News"
@@ -89,8 +92,10 @@ def convert_contents(client: genai.Client, content_arr: list):
     yt_video_uploaded = False # Only 1 yt video per request
 
     for content in content_arr:
-        # Is text
+        # Is text (if list then flatten to text)
         if not validators.url(content):
+            if isinstance(content, list):
+                content = ", ".join(content)
             contents.parts.append(types.Part(text=content))
         
         # Is YouTube video
@@ -104,21 +109,24 @@ def convert_contents(client: genai.Client, content_arr: list):
         # Is video or image
         else:
             user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
+            content_path = "https://"+urlparse(content).netloc+urlparse(content).path
             download = subprocess.run([
                 "wget",
                 "--user-agent=" + user_agent,
                 "--no-clobber",
                 "-P", "temp_downloads/",
-                content
+                content_path
             ], capture_output=True, text=True)
 
             if download.returncode != 0:
                 print(f"Download failed\n{download.stderr}")
                 continue
 
-            basename = os.path.basename(urlparse(content).path)
-            print("Uploading file...")
-            file = client.files.upload(file="temp_downloads/"+basename)
+            basename = "temp_downloads/"+os.path.basename(urlparse(content).path.rstrip("/"))
+            if os.path.isfile("temp_downloads/index.html"):
+                basename = f"temp_downloads/tiktok-{get_timestamp_now()}.mp4"
+                os.rename("temp_downloads/index.html", basename)
+            file = client.files.upload(file=basename)
             
             if not check_mime(file.mime_type):
                 print(f"{file.mime_type}: Unsupported file type")
