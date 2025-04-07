@@ -8,6 +8,7 @@ const ChatAssistant = () => {
   const [chatInput, setChatInput] = useState('');
   const [chatMessages, setChatMessages] = useState([]);
   const [attachedFile, setAttachedFile] = useState(null);
+  const [trendId, setTrendId] = useState('');
 
   const handleMouseDown = (e, direction) => {
     const wrapper = chatWrapperRef.current;
@@ -96,6 +97,19 @@ const ChatAssistant = () => {
       console.error("Failed to reset chat:", error);
     }
   };
+    const handleTrendIdSubmit = () =>{
+      if (!trendId.trim()) return;
+
+      const newMessage = {
+        sender : 'user',
+        text : `Trend Id Submitted ${trendId}`
+      };
+      setChatMessages(prev => [...prev, newMessage]);
+      setTrendId('');
+    }
+
+
+
 
   return (
     <div className="chat-wrapper" ref={chatWrapperRef}>
@@ -108,7 +122,12 @@ const ChatAssistant = () => {
         <div className="chat-header">
           AI Assistant
           <div className='trend-input'>
-            <input type="text" placeholder='Paste trend-id here...' />
+            <input type="text" 
+            placeholder='Paste trend-id here...' 
+            value={trendId}
+            onChange={(e) => setTrendId(e.target.value)}
+            />
+            <button className='trend-submit' onClick={handleTrendIdSubmit}>Send</button>
           </div>
           <button className="clear-btn" onClick={clearChat}>Clear</button>
         </div>

@@ -1,7 +1,7 @@
     import '../styles/TrendingCard.css';
     import '../styles/Modal.css';
     import ReactMarkdown from 'react-markdown'
-    function Popup({ trend_name, opportunity, risk, urls = [], created_at, summary, branding_strategy, sentiment }) {
+    function Popup({ trend_name, opportunity, risk, urls = [], created_at, summary, branding_strategy, sentiment, trendId }) {
         return (
             <>
                 <h2>{trend_name}</h2>
