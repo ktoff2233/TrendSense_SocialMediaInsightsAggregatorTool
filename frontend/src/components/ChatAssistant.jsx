@@ -59,7 +59,7 @@ const ChatAssistant = () => {
       try {
         const res = await fetch(`http://localhost:8000/chat?msg=${encodeURIComponent(chatInput)}`);
         const data = await res.json();
-        console.log("Backend returned:", data);
+        // console.log("Backend returned:", data);
 
         setChatMessages(prev => [...prev, {sender: 'ai', text: data.response || "No response."}]);
       } catch (error) {
@@ -83,9 +83,17 @@ const ChatAssistant = () => {
     // }, 500);
   };
 
-  const clearChat = () => {
+  const clearChat = async () => {
     setChatMessages([]);
     setAttachedFile(null);
+
+    try{
+      await fetch("http://localhost:8000/init_chat")
+      console.log("Chat history reset");
+    }
+    catch (error){
+      console.error("Failed to reset chat:", error);
+    }
   };
 
   return (

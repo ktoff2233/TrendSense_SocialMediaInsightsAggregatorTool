@@ -77,7 +77,7 @@ def chat(msg: List[str] = Query(...)):
         history = "[]"
     ai_chat.model._curated_history = json.loads(history)
     ai_response = ai_chat.chat(msg)
-    print("AI response:", ai_response)
+    # print("AI response:", ai_response)
 
     local_storage.setItem("chat_history", json.dumps(ai_chat.model._curated_history, default=lambda x: x.__dict__))
     return {"response": ai_response}
