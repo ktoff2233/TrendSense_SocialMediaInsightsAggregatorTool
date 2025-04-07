@@ -28,7 +28,7 @@ local_storage = localStoragePy("TrendSense", "json")
 # Initialize AI Model and Twitter API
 ai_model = text_analysis.AIModel()
 
-origins = ["http://localhost:5173"]
+origins = ["http://localhost:5175"]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -96,8 +96,7 @@ def get_trends(
     try:
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
-
-        trends = get_trends_by_platform_date(db, start_date, end_date, platform.capitalize(),
+        trends = get_trends_by_platform_date(db, start_date, end_date, platform,
                                              int(query_limit), offset,category_filter,safety_category_filter)
         trend_list = []
         for trend in trends:

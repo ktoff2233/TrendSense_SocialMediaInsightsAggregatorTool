@@ -129,7 +129,7 @@ def init_platforms(db: Session):
     Parameters:
     db (Session): The database session used for querying and inserting data.
     """
-    platforms = ["Twitter", "Youtube", "TikTok"]
+    platforms = ["Twitter", "YouTube", "TikTok"]
     try:
         for platform in platforms:
             exists = db.query(Platform).filter_by(platform_name=platform).first()
