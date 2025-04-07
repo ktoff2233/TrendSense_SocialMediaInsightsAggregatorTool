@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { FiPaperclip } from 'react-icons/fi';
 import '../styles/ChatAssistant.css';
+import ReactMarkdown from 'react-markdown'
 
 const ChatAssistant = () => {
   const chatWrapperRef = useRef(null);
@@ -114,9 +115,9 @@ const ChatAssistant = () => {
 
         <div className="chat-body">
           {chatMessages.map((msg, index) => (
-            <p key={index} className={msg.sender === 'user' ? 'user-msg' : 'ai-msg'}>
-              {msg.text}
-            </p>
+            <div key={index} className={msg.sender === 'user' ? 'user-msg' : 'ai-msg'}>
+              <ReactMarkdown>{msg.text}</ReactMarkdown>
+            </div>
           ))}
         </div>
 

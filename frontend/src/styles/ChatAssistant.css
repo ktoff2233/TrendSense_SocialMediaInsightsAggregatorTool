@@ -167,6 +167,11 @@
     word-wrap: break-word;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   }
+  .user-msg p,
+.ai-msg p {
+  margin: 0;
+  padding: 0;
+}
   
   .user-msg {
     background-color: #dcf8c6;
