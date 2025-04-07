@@ -18,6 +18,7 @@ logs/
 
 #folder
 tests/
+backend/mydatabase.db
 
 # Virtual environment (if created in the project directory)
 venv/

@@ -1,3 +1,5 @@
+from contextlib import contextmanager
+
 from fastapi import Depends
 from requests import session
 from sqlalchemy.orm import sessionmaker, declarative_base, relationship, Session, aliased
@@ -16,7 +18,7 @@ load_dotenv()
 DATABASE_URL = os.environ.get("DATABASE_URL")
 
 engine = create_engine(DATABASE_URL,
-                       pool_size=10,
+                       pool_size=15,
                        max_overflow=20,
                        pool_timeout=30,
                        echo=False)
@@ -34,7 +36,13 @@ def get_db():
         yield db
     finally:
         db.close()
-
+@contextmanager
+def get_db_session():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
 
 def init_categories(db: Session):
     """
@@ -736,9 +744,9 @@ def get_tweet_volume_by_trend_id(db: Session, trend_id: int) -> int:
 # print(get_category_id(next(get_db()), "Entertainment"))
 # print(get_twitter_post_volume(next(get_db()), 1))
 
-start_date = datetime.now() - timedelta(days=30)
-end_date = datetime.now()
-print(get_all_trend_safety_categories(next(get_db()), start_date,end_date,"Youtube",50 ))
+# start_date = datetime.now() - timedelta(days=30)
+# end_date = datetime.now()
+# print(get_all_trend_safety_categories(next(get_db()), start_date,end_date,"Youtube",50 ))
 # # print(get_youtube_trend_data(next(get_db()), start_date, end_date))
 # print(get_tiktok_video_data(next(get_db()), start_date,end_date))
 # trend_data = get_twitter_trend_data(next(get_db()), start_date, end_date)

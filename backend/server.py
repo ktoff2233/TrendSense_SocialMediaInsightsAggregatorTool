@@ -90,12 +90,14 @@ def get_trends(
         time_period: str = Query("weekly", description="Retrieve trends within the specified range"),
         offset: int = 0,
         category_filter: str = None,
-        safety_category_filter:str = None
+        safety_category_filter:str = None,
+        db: Session = Depends(get_db)
 ):
     try:
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
-        trends = get_trends_by_platform_date(next(get_db()), start_date, end_date, platform.capitalize(),
+
+        trends = get_trends_by_platform_date(db, start_date, end_date, platform.capitalize(),
                                              int(query_limit), offset,category_filter,safety_category_filter)
         trend_list = []
         for trend in trends:
@@ -124,20 +126,21 @@ def get_trends(
 
 @app.get("/get_twitter_trend_data")
 def get_twitter_data(query_limit: int = 50,
-                     time_period: str = Query("daily", description="Retrieve trends within the specified range")):
+                     time_period: str = Query("daily", description="Retrieve trends within the specified range")
+                     ,db: Session = Depends(get_db)):
     try:
         #print("Getting Trends...")
 
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
-        trends = get_twitter_trend_data(next(get_db()), start_date, end_date, int(query_limit))
+        trends = get_twitter_trend_data(db, start_date, end_date, int(query_limit))
         if not trends:
             return []
         #print("Trends are", trends)
         # Process results into structured response
         trend_list = []
         for trend in trends:
-            trend_post_volume = get_tweet_volume_by_trend_id(next(get_db()), trend[0])
+            trend_post_volume = get_tweet_volume_by_trend_id(db, trend[0])
             trend_dict = {
                 "trend_id": trend[0],
                 "tweet_name": trend[1],
@@ -156,13 +159,15 @@ def get_twitter_data(query_limit: int = 50,
 
 @app.get("/get_trend_categories")
 def get_trend_categories(query_limit: int = 50,
-                         time_period: str = Query("daily", description="Retrieve trends within the specified range")):
+                         time_period: str = Query("daily", description="Retrieve trends within the specified range"),
+                         platform_name: str = "Twitter",
+                         db: Session = Depends(get_db)):
     try:
         #print("Getting Trends...")
 
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
-        trends = get_all_trend_categories(next(get_db()), start_date, end_date, int(query_limit))
+        trends = get_all_trend_categories(db, start_date, end_date, platform_name,int(query_limit))
         if not trends:
             return []
         #print("Trends are", trends)
@@ -182,12 +187,14 @@ def get_trend_categories(query_limit: int = 50,
 @app.get("/get_trend_safety_categories")
 def get_trend_safety_categories(query_limit: int = 50,
                                 time_period: str = Query("daily",
-                                                         description="Retrieve trends within the specified range")):
+                                                         description="Retrieve trends within the specified range"),
+                                platform_name: str = "Twitter",
+                                db: Session = Depends(get_db)):
     try:
         #print("Getting Trends...")
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
-        trends = get_all_trend_safety_categories(next(get_db()), start_date, end_date, int(query_limit))
+        trends = get_all_trend_safety_categories(db, start_date, end_date, platform_name,int(query_limit))
         if not trends:
             return []
         #print("Trends are", trends)
@@ -388,13 +395,13 @@ def generate_insert_ai_summary(prompt, platform):
 # Scheduler Configuration
 # ---------------------------------------------------------------
 # Configure Scheduler for periodic database updates
-scheduler = BackgroundScheduler()
-update_times = [6, 8, 12, 23]
-for hour in update_times:
-    scheduler.add_job(insert_youtube_data, 'cron', hour=hour)
-    scheduler.add_job(insert_twitter_data, 'cron', hour=hour)
-    scheduler.add_job(insert_tiktok_data, 'cron', hour=hour)
-scheduler.start()
+# scheduler = BackgroundScheduler()
+# update_times = [6, 8, 12, 23]
+# for hour in update_times:
+#     scheduler.add_job(insert_youtube_data, 'cron', hour=hour)
+#     scheduler.add_job(insert_twitter_data, 'cron', hour=hour)
+#     scheduler.add_job(insert_tiktok_data, 'cron', hour=hour)
+# scheduler.start()
 
 # ---------------------------------------------------------------
 # ---------------------------------------------------------------
