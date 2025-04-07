@@ -338,7 +338,7 @@ def get_trends_by_platform_date(db: Session, start_date, end_date, platform_name
         elif platform_name.lower() == "youtube":
             order_by_clause = "ORDER BY ytd.view_count DESC"
         elif platform_name.lower() == "tiktok":
-            order_by_clause = "ORDER BY tv.view_count DESC"
+            order_by_clause = "ORDER BY tv.play_count DESC"
         else:
             order_by_clause = "ORDER BY t.created_at DESC"
         get_trend_query = f"""

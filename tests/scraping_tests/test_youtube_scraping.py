@@ -18,7 +18,7 @@ class TestYoutube(unittest.TestCase):
         }
         mock_get.return_value = mock_response
         yt_api = YouTubeAPI()
-        yt_api.get_trend_video_ids()
+        yt_api.get_trend_video_ids(15)
         mock_get.assert_called_once_with(yt_api.url + '/v2/trending', headers=yt_api.headers)
         self.assertEqual(yt_api.trending_video_ids, ["q3w6twzewe", "ze4z235aff"])
 

@@ -43,6 +43,9 @@ class SafetyCategories(Enum):
     Eco_Terrorism = "Eco-Terrorism"
     Other = "Other"
 
+class TrendName(BaseModel):
+    Name: str
+
 class SummaryFormat(BaseModel):
     Summary: str
 

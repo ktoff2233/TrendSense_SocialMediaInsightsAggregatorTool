@@ -1,4 +1,5 @@
 import sys, os, json, uvicorn, calendar
+from pprint import pprint
 from typing import List
 from fastapi import FastAPI, HTTPException, Query, Depends
 from localStoragePy import localStoragePy
@@ -212,6 +213,7 @@ def get_post_range(time_period: str = Query("daily", description="Retrieve trend
 
 def extract_trend_data(aiSummaryList):
     extracted_data = {
+        "name": "",
         "summary": "",
         "opportunities": "",
         "risks": "",
@@ -222,6 +224,8 @@ def extract_trend_data(aiSummaryList):
     }
 
     for item in aiSummaryList:  # Directly iterate over JSON objects
+        pprint(item)
+        extracted_data["name"] = item.get("Name", extracted_data["name"])
         extracted_data["summary"] = item.get("Summary", extracted_data["summary"])
         extracted_data["opportunities"] = item.get("Opportunities", extracted_data["opportunities"])
         extracted_data["risks"] = item.get("Risks", extracted_data["risks"])
@@ -278,10 +282,10 @@ def insert_twitter_data():
         raise HTTPException(status_code=500, detail=str(e))
 
 
-def insert_youtube_data():
+def insert_youtube_data(limit: int):
     try:
         yt_api = YouTubeAPI()
-        yt_api.get_trend_video_ids()
+        yt_api.get_trend_video_ids(limit)
         yt_api.download_trending_videos_data()
         for videoId in yt_api.trending_video_ids:
             video = yt_api.get_video_data(videoId)
@@ -358,6 +362,7 @@ def insert_tiktok_data():
 def generate_insert_ai_summary(prompt, platform):
     aiSummary = ai_model.generate_content_analysis(prompt)
     dict_Data = extract_trend_data(aiSummary)
+    trend_name = dict_Data.get("name", "")
     safetyCategories = dict_Data.get("safety_categories", [])
     generalCategories = dict_Data.get("general_categories", [])
     opportunity = dict_Data.get("opportunities", "")
@@ -367,7 +372,7 @@ def generate_insert_ai_summary(prompt, platform):
     summary = dict_Data.get("summary", "")
     trend_id = insert_trending_content_summary(next(get_db()),
                                                platform_id=platform,
-                                               trend_name=dict_Data.get("name", ""),
+                                               trend_name=trend_name,
                                                summary=summary,
                                                opportunity=opportunity,
                                                risk=risk,
@@ -383,10 +388,11 @@ def generate_insert_ai_summary(prompt, platform):
 scheduler = BackgroundScheduler()
 update_times = [6, 8, 12, 23]
 for hour in update_times:
-    scheduler.add_job(insert_youtube_data, 'cron', hour=hour)
+    scheduler.add_job(insert_youtube_data, 'cron', hour=hour, args=[15])
     scheduler.add_job(insert_twitter_data, 'cron', hour=hour)
     scheduler.add_job(insert_tiktok_data, 'cron', hour=hour)
 scheduler.start()
+
 
 # ---------------------------------------------------------------
 # ---------------------------------------------------------------

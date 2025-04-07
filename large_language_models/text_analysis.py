@@ -6,7 +6,7 @@ import urllib
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
-from model_helpers import convert_contents, SummaryFormat, OppRiskFormat, CategoryFormat, SentimentFormat, BrandingStrategyFormat
+from model_helpers import convert_contents, TrendName, SummaryFormat, OppRiskFormat, CategoryFormat, SentimentFormat, BrandingStrategyFormat
 
 
 
@@ -22,6 +22,7 @@ default_top_p = 0.95
 default_top_k = 40
 
 default_prompts = {
+    "Give a name to the trend you identify from this media. Your answer must contain only that name in less than 5 words.": TrendName,
     "Summarize the provided trending content. Answer in 2-5 lines.": SummaryFormat,
     "Identify key opportunities and risks for brands associating with this trending content. Answer in bullet points.": OppRiskFormat,
     "Categorize the trending content using the available categories.": CategoryFormat,
@@ -120,7 +121,7 @@ to_analyse = ['Super Bowl LIX: The Eagles dominant win as well as Kendrick Lamar
 #
 # model = AIModel()
 # tweet = [
-#     "YOU MAGA MOTHERFUCKERS SAID TRUMP WAS A \"NO WARS\" PRESIDENT AND HE'S ALREADY BOMBING YEMEN IN LESS THAN 2 MONTHS, YOU FELL FOR IT AGAIN, MORONS",
+#     "YOU MAGA SAID TRUMP WAS A \"NO WARS\" PRESIDENT AND HE'S ALREADY BOMBING YEMEN IN LESS THAN 2 MONTHS, YOU FELL FOR IT AGAIN, MORONS",
 #     "https://pbs.twimg.com/media/GmJM2fnacAA9tCp.jpg",
 # ]
 #

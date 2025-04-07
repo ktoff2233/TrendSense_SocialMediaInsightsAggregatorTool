@@ -18,15 +18,18 @@ class YouTubeAPI:
             "x-rapidapi-key": os.getenv("APIKEY")
         }
 
-    def get_trend_video_ids(self) -> None:
+    def get_trend_video_ids(self, limit: int) -> None:
         """Saves video IDs of each trending video to `self.trending_video_ids` list
         :return: `self.trending_video_ids`
         """
         response = requests.get(self.url + '/v2/trending', headers=self.headers)
         if response.status_code == 200:
             trends = response.json()['list']
+            i = 0
             for trend in trends:
+                if i >= limit: break
                 self.trending_video_ids.append(trend['videoId'])
+                i += 1
         else:
             print(f"{response.status_code}: {response.text}")
 
