@@ -104,14 +104,18 @@ def convert_contents(client: genai.Client, content_arr: list):
         # Is video or image
         else:
             user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
-            subprocess.run([
+            download = subprocess.run([
                 "wget",
                 "--user-agent=" + user_agent,
                 "--no-clobber",
                 "-P", "temp_downloads/",
                 content
-            ])
-            
+            ], capture_output=True, text=True)
+
+            if download.returncode != 0:
+                print(f"Download failed\n{download.stderr}")
+                continue
+
             basename = os.path.basename(urlparse(content).path)
             print("Uploading file...")
             file = client.files.upload(file="temp_downloads/"+basename)

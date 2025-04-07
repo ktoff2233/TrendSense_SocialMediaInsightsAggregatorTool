@@ -242,11 +242,11 @@ def extract_trend_data(aiSummaryList):
     return extracted_data
 
 
-def insert_twitter_data():
+def insert_twitter_data(trend_limit: int = 5, tweet_limit: int = 12):
     try:
         twitter_api = TwitterAPI()
         # Return data from scraping side
-        trends = twitter_api.get_trends(50)
+        trends = twitter_api.get_trends(trend_limit, tweet_limit)
         for trend in trends["trends"]:
             # Summarising Top Trending Posts in the Trend
             aiPrompt = ""
@@ -262,9 +262,6 @@ def insert_twitter_data():
                 print("Failed to insert the trend.")
                 continue
             insert_trend_url(next(get_db()), trendId, trend["url"])
-            for media in trend["posts"]:
-                for entity in media["entities"]:
-                    insert_trend_url(next(get_db()), trendId, entity)
             for category in generalCategories:
                 id = get_category_id(next(get_db()), category)
                 insert_trend_category(next(get_db()), trendId, id if id else 15)
@@ -287,7 +284,7 @@ def insert_twitter_data():
         raise HTTPException(status_code=500, detail=str(e))
 
 
-def insert_youtube_data(limit: int):
+def insert_youtube_data(limit: int = 15):
     try:
         yt_api = YouTubeAPI()
         yt_api.get_trend_video_ids(limit)
@@ -393,12 +390,12 @@ def generate_insert_ai_summary(prompt, platform):
 scheduler = BackgroundScheduler()
 update_times = [6, 8, 12, 23]
 for hour in update_times:
-    scheduler.add_job(insert_youtube_data, 'cron', hour=hour, args=[15])
+    scheduler.add_job(insert_youtube_data, 'cron', hour=hour)
     scheduler.add_job(insert_twitter_data, 'cron', hour=hour)
     scheduler.add_job(insert_tiktok_data, 'cron', hour=hour)
 scheduler.start()
 
-
+#create_db()
 # ---------------------------------------------------------------
 # ---------------------------------------------------------------
 # start_date = datetime.now() - timedelta(days=10)
