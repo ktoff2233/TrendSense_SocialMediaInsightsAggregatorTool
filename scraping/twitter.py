@@ -2,6 +2,7 @@ import re
 import os, sys
 import requests
 import json
+
 from typing import Any
 from dotenv import load_dotenv
 from datetime import datetime, timezone
@@ -50,7 +51,6 @@ class TwitterAPI:
         response = requests.get(self.url + "trends/available", headers=self.headers)
         if response.status_code == 200:
             locations = response.json()
-            #print(locations)
             os.makedirs('data/', exist_ok=True)
             with open('data/available_locations.json', 'w', encoding='utf-8') as file:
                 json.dump(locations, file, indent=4)
@@ -117,7 +117,7 @@ class TwitterAPI:
             print("Failed to retrieve trending posts")
 
     def get_search_query_results(self, query: str, limit: int) -> dict | None:
-        """Perform a search query on twitter and return data of `limit` number of tweets returned by searching `query`.
+        """Perform a search query on Twitter and return data of `limit` number of tweets returned by searching `query`.
         :param query: str
         :param limit: int <= 50
         :return: JSON dictionary
@@ -134,7 +134,7 @@ class TwitterAPI:
                 return reply['data']['search_by_raw_query']['search_timeline']['timeline']['instructions'][0][
                            'entries'][1:limit]
             except KeyError as e:
-                print(f"{e}\n{reply}")
+                print(f"Key Error: {e}\n{reply}")
                 return None
         else:
             print(f"{response.status_code}: {response.text}")
@@ -256,32 +256,30 @@ class TwitterAPI:
             tweets = self.get_search_query_results(trend_name, limit)
             self.get_relevant_tweet_data_specific_trend(tweets, trend_name, legacy_fields, sort_by, rev)
 
-    def get_trends(self, limit: int = 1) -> dict[str, str | list[Any]]:
+    def get_trends(self, trend_limit: int = 5, tweet_limit: int = 20) -> dict[str, str | list[Any]]:
         """
-        Reads from `trending_topics.json` and for each trend, writes `limit` number of tweets of that trend to data JSON.
-        :param limit: int <= 50
+        Reads from `trending_topics.json` and for trend_limit number of trends,
+        writes `tweet_limit` number of tweets of each trend to JSON.
+        :param trend_limit: int
+        :param tweet_limit: int <= 50
         :return: tweets JSON data for each trend
         """
-        limit += 1
         data = {
             "trends": [],
             "locations": self.location,
             "as_of": datetime.now(timezone.utc).isoformat(),
         }
         trending_topics = self.get_trending_topics_by_WOEID(self.location)
-        counter = 5
-
         for trend in trending_topics[0]['trends']:
-            counter = counter - 1
-            if counter == 0:
-                break
+            if trend_limit == 0: break
+            trend_limit -= 1
 
             search_results = ""
             filtered_results = []
 
             # If trend exists Search Twitter for tweets with this trend keyword
             if trend['name']:
-                search_results = self.get_search_query_results(trend['name'], limit)
+                search_results = self.get_search_query_results(trend['name'], tweet_limit)
 
             # If there are search results for this trend add posts to trend dictionary
             if search_results:
