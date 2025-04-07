@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { FiPaperclip } from 'react-icons/fi';
+
 import TrendingCard from './TrendingCard';
 import '../styles/Dashboard.css';
 // do not import react router dom, it breaks everything
 import StatCard from './StatCard';
 import ChatAssistant from './ChatAssistant';
+import Graphs from "./Graphs.jsx";
 
 const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLimit}) => {
 
@@ -13,10 +14,33 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
   const [trends, setTrends] = useState([]); // State for trends
   const [loading, setLoading] = useState(true); // State for loading
   const [error, setError] = useState(null); // State for errors
-
   const [currentPage, setCurrentPage] = useState(1); // Current page
   const trendsPerPage = 30; // Number of trends per page
   const [offset, setOffset] = useState(0);
+  const [generalCategoryFilter, setGeneralCategoryFilter] = useState("");
+  const [safetyCategoryFilter, setSafetyCategoryFilter] = useState("");
+  const GENERAL_CATEGORIES = [
+    "Sports", "News", "Politics", "Games", "Entertainment",
+    "Fashion", "Music", "Comedy", "Meme", "Video", "Technology",
+    "Business", "Environmental Awareness", "Climate Change Concerns", "Other"
+  ];
+
+  const SAFETY_CATEGORIES = [
+    "Adult & Explicit Sexual Content",
+    "Arms & Ammunition",
+    "Crime & Harmful Acts to Individuals and Society and Human Right Violations",
+    "Death Injury, or Military Conflict",
+    "Online Piracy",
+    "Hate Speech & Acts of Aggression",
+    "Obscenity and Profanity",
+    "Illegal Drugs/Tobacco/E-Cigarettes/Vaping/Alcohol",
+    "Spam or Harmful Content",
+    "Terrorism",
+    "Sensitive Social Issues",
+    "Environmental Misinformation",
+    "Eco-Terrorism",
+    "Other"
+  ];
 
   
    useEffect(() => {
@@ -33,8 +57,14 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
          let url = `http://localhost:8000/get_trends/?platform=${socialMedia}`;
          if (timePeriod) 
           url += `&time_period=${timePeriod}`;
-          url += `&query_limit=${trendsPerPage}`;
-          url += `&offset=${offset}`; // Adjusted for pagination
+         url += `&query_limit=${trendsPerPage}`;
+         url += `&offset=${offset}`;
+         if (generalCategoryFilter) {
+           url += `&category_filter=${encodeURIComponent(generalCategoryFilter)}`;
+         }
+         if (safetyCategoryFilter) {
+           url += `&safety_category_filter=${encodeURIComponent(safetyCategoryFilter)}`;
+         }
 
          const response = await fetch(url);
 
@@ -54,7 +84,7 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
      };
 
      fetchTrends();
-   }, [socialMedia, timePeriod, queryLimit, offset]);
+   }, [socialMedia, timePeriod, queryLimit, offset,generalCategoryFilter,safetyCategoryFilter]);
 
   /* Filters the trends array to include only trends whose title contains the search term */
   const filteredTrends = trends.filter(trend =>
@@ -75,7 +105,10 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
       setOffset((prev) => prev - trendsPerPage);
     }
   };
-
+  useEffect(() => {
+    setCurrentPage(1);
+    setOffset(0);
+  }, [generalCategoryFilter, safetyCategoryFilter]);
   return (
       <div className="dashboard">
         {socialMedia == null ? (<h1>Hi Group 20!</h1>) : (<h1>{socialMedia}</h1>)}
@@ -88,12 +121,37 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
             <option value="monthly">Monthly</option>
             <option value="yearly">Yearly</option>
           </select>
+          <select
+              value={generalCategoryFilter}
+              onChange={(e) => setGeneralCategoryFilter(e.target.value)}
+          >
+            <option value="">View Trends by Category</option>
+            {GENERAL_CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>{cat}</option>
+            ))}
+          </select>
+
+          <select
+              value={safetyCategoryFilter}
+              onChange={(e) => setSafetyCategoryFilter(e.target.value)}
+          >
+            <option value="">View trends by Safety Category</option>
+            {SAFETY_CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>{cat}</option>
+            ))}
+          </select>
         </div>
-        <div className="stats">
-          <StatCard title="Views" value={150000} change={28000}></StatCard>
-          <StatCard title="Likes" value={12445} change={1020}></StatCard>
-          <StatCard title="Clicks" value={1800} change={100}></StatCard>
-        </div>
+        {/*<div className="stats">*/}
+        {/*  <StatCard title="Views" value={150000} change={28000}></StatCard>*/}
+        {/*  <StatCard title="Likes" value={12445} change={1020}></StatCard>*/}
+        {/*  <StatCard title="Clicks" value={1800} change={100}></StatCard>*/}
+        {/*</div>*/}
+        <Graphs labels={['Trending Posts', 'Trending Categories', 'Trending Safety Categories']}
+                socialMedia={socialMedia}
+                dataType="Trending Posts"
+                queryLimit={queryLimit}
+
+        />
         <div className="trending-cards">
           {filteredTrends.map((trend, index) => (
               <TrendingCard

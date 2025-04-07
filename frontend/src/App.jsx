@@ -6,7 +6,7 @@ import './styles/Sidebar.css';
 import './styles/Header.css';
 import './styles/Dashboard.css';
 import './styles/index.css';
-import GraphPopup from './components/GraphPopup';
+import BarChartPopup from './components/BarChartPopup.jsx';
 import Graph from "./images/Graph.png";
 import Dashboard from './components/Dashboard';
 import Header from './components/Header';
@@ -28,7 +28,7 @@ function App() {
             </div>
             {/* pass label to create a graph space with the heading 
                 create another prop for passing graph*/}
-            <Graphs labels={['Categories', 'Safety Categories', 'Traffic', 'Media', 'Trending topics', 'new stuff','new things',]} />
+
               {/* <GraphPopup></GraphPopup> */}
 
             {/* <iframe

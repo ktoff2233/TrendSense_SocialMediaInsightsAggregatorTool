@@ -1,4 +1,5 @@
 import sys, os, json, uvicorn, calendar
+from pprint import pprint
 from typing import List
 from fastapi import FastAPI, HTTPException, Query, Depends
 from localStoragePy import localStoragePy
@@ -82,13 +83,15 @@ def get_trends(
         platform: str = Query("Twitter", description="Social media platform to filter trends"),
         query_limit: int = 30,
         time_period: str = Query("weekly", description="Retrieve trends within the specified range"),
-        offset: int = 0
+        offset: int = 0,
+        category_filter: str = None,
+        safety_category_filter:str = None
 ):
     try:
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
         trends = get_trends_by_platform_date(next(get_db()), start_date, end_date, platform.capitalize(),
-                                             int(query_limit), offset)
+                                             int(query_limit), offset,category_filter,safety_category_filter)
         trend_list = []
         for trend in trends:
             trend_dict = {
@@ -111,21 +114,25 @@ def get_trends(
         raise HTTPException(status_code=500, detail=str(e))
 
 
+
+
+
 @app.get("/get_twitter_trend_data")
 def get_twitter_data(query_limit: int = 50,
                      time_period: str = Query("daily", description="Retrieve trends within the specified range")):
     try:
-        print("Getting Trends...")
+        #print("Getting Trends...")
 
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
         trends = get_twitter_trend_data(next(get_db()), start_date, end_date, int(query_limit))
         if not trends:
             return []
-        print("Trends are", trends)
+        #print("Trends are", trends)
         # Process results into structured response
         trend_list = []
         for trend in trends:
+            trend_post_volume = get_tweet_volume_by_trend_id(next(get_db()), trend[0])
             trend_dict = {
                 "trend_id": trend[0],
                 "tweet_name": trend[1],
@@ -133,7 +140,8 @@ def get_twitter_data(query_limit: int = 50,
                 "reply_count": trend[3],
                 "retweet_count": trend[4],
                 "tweet_language": trend[5],
-                "tweet_creation_date": trend[6]
+                "tweet_creation_date": trend[6],
+                "tweet_post_volume": trend_post_volume,
             }
             trend_list.append(trend_dict)
         return trend_list
@@ -145,14 +153,14 @@ def get_twitter_data(query_limit: int = 50,
 def get_trend_categories(query_limit: int = 50,
                          time_period: str = Query("daily", description="Retrieve trends within the specified range")):
     try:
-        print("Getting Trends...")
+        #print("Getting Trends...")
 
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
         trends = get_all_trend_categories(next(get_db()), start_date, end_date, int(query_limit))
         if not trends:
             return []
-        print("Trends are", trends)
+        #print("Trends are", trends)
         # Process results into structured response
         trend_list = []
         for trend in trends:
@@ -171,13 +179,13 @@ def get_trend_safety_categories(query_limit: int = 50,
                                 time_period: str = Query("daily",
                                                          description="Retrieve trends within the specified range")):
     try:
-        print("Getting Trends...")
+        #print("Getting Trends...")
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
         trends = get_all_trend_safety_categories(next(get_db()), start_date, end_date, int(query_limit))
         if not trends:
             return []
-        print("Trends are", trends)
+        #print("Trends are", trends)
         # Process results into structured response
         trend_list = []
         for trend in trends:
@@ -205,6 +213,7 @@ def get_post_range(time_period: str = Query("daily", description="Retrieve trend
 
 def extract_trend_data(aiSummaryList):
     extracted_data = {
+        "name": "",
         "summary": "",
         "opportunities": "",
         "risks": "",
@@ -215,6 +224,8 @@ def extract_trend_data(aiSummaryList):
     }
 
     for item in aiSummaryList:  # Directly iterate over JSON objects
+        pprint(item)
+        extracted_data["name"] = item.get("Name", extracted_data["name"])
         extracted_data["summary"] = item.get("Summary", extracted_data["summary"])
         extracted_data["opportunities"] = item.get("Opportunities", extracted_data["opportunities"])
         extracted_data["risks"] = item.get("Risks", extracted_data["risks"])
@@ -271,10 +282,10 @@ def insert_twitter_data():
         raise HTTPException(status_code=500, detail=str(e))
 
 
-def insert_youtube_data():
+def insert_youtube_data(limit: int):
     try:
         yt_api = YouTubeAPI()
-        yt_api.get_trend_video_ids()
+        yt_api.get_trend_video_ids(limit)
         yt_api.download_trending_videos_data()
         for videoId in yt_api.trending_video_ids:
             video = yt_api.get_video_data(videoId)
@@ -351,6 +362,7 @@ def insert_tiktok_data():
 def generate_insert_ai_summary(prompt, platform):
     aiSummary = ai_model.generate_content_analysis(prompt)
     dict_Data = extract_trend_data(aiSummary)
+    trend_name = dict_Data.get("name", "")
     safetyCategories = dict_Data.get("safety_categories", [])
     generalCategories = dict_Data.get("general_categories", [])
     opportunity = dict_Data.get("opportunities", "")
@@ -360,7 +372,7 @@ def generate_insert_ai_summary(prompt, platform):
     summary = dict_Data.get("summary", "")
     trend_id = insert_trending_content_summary(next(get_db()),
                                                platform_id=platform,
-                                               trend_name=dict_Data.get("name", ""),
+                                               trend_name=trend_name,
                                                summary=summary,
                                                opportunity=opportunity,
                                                risk=risk,
@@ -376,10 +388,11 @@ def generate_insert_ai_summary(prompt, platform):
 scheduler = BackgroundScheduler()
 update_times = [6, 8, 12, 23]
 for hour in update_times:
-    scheduler.add_job(insert_youtube_data, 'cron', hour=hour)
+    scheduler.add_job(insert_youtube_data, 'cron', hour=hour, args=[15])
     scheduler.add_job(insert_twitter_data, 'cron', hour=hour)
     scheduler.add_job(insert_tiktok_data, 'cron', hour=hour)
 scheduler.start()
+
 
 # ---------------------------------------------------------------
 # ---------------------------------------------------------------

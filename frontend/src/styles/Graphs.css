@@ -1,41 +1,46 @@
 .graphs {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
-    width: 100%;
-    box-sizing: border-box;
-  }
-  
-  /* Wrapper for title + graph */
-  .graph-wrapper {
-    margin: 50px;
-    width: 165px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  
-  /* Label above the graph */
-  .graph-title {
-    margin: 0 0 6px 8px;
-    font-size: 16px;
-    font-weight: 600;
-    color: #333;
-  }
-  
-  /* The actual graph card */
-  .graph {
-    height: 165px;
-    width: 100%;
-    background-color: white;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    transition: box-shadow 0.3s ease;
-  }
-  .graph:hover{
-    cursor: pointer;
-    transition: transform 0.3s ease-in-out;
-    transform: scale(1.05);
-  }
-  
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* Center-align the graph spaces */
+  align-items: flex-start;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 40px; /* Add space below the graphs */
+}
+
+.graph-wrapper {
+  margin: 20px; /* Adjust spacing between graph cards */
+  width: 200px; /* Set a consistent width for graph cards */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center-align the title and graph */
+}
+
+.graph-title {
+  margin: 0 0 10px 0; /* Add spacing between the title and graph */
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  text-align: center; /* Center-align the title */
+  height: 40px; /* Set a fixed height for titles */
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+  overflow: hidden;
+  text-overflow: ellipsis; /* Add ellipsis for long titles */
+  white-space: nowrap; /* Prevent text wrapping */
+}
+
+.graph {
+  height: 165px;
+  width: 100%;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.graph:hover {
+  cursor: pointer;
+  transform: scale(1.05); /* Add a hover effect */
+}
