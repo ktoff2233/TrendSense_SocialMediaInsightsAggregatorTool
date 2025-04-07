@@ -9,9 +9,12 @@ from datetime import datetime, timedelta
 from sqlalchemy.exc import SQLAlchemyError
 import os
 from dotenv import load_dotenv
-
+from urllib.parse import quote_plus
+# password = ""
+# encoded_password = quote_plus(password)
 load_dotenv()
 DATABASE_URL = os.environ.get("DATABASE_URL")
+
 engine = create_engine(DATABASE_URL, echo=False)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
@@ -449,6 +452,40 @@ def get_twitter_trend_data(db: Session, start_date, end_date, query_limit: int =
         print(f"Unexpected error: {str(e)}")
         return None
 
+def get_youtube_trend_data(db: Session, start_date, end_date, query_limit: int = 0):
+    try:
+        start_date_format = start_date.strftime('%Y-%m-%d')
+        end_date_format = end_date.strftime('%Y-%m-%d')
+        get_trend_data_query = """
+            SELECT 
+                yt.title,
+                yt.author,
+                yt.like_count,
+                yt.comment_count,
+                yt.view_count,
+                yt.published_date,
+                yt.length_secs
+            FROM YoutubeTrendsData yt
+            JOIN AITrendResponses ait ON yt.trend_id = ait.trend_id
+            WHERE ait.created_at BETWEEN :start_date AND :end_date
+            ORDER BY yt.trend_id
+        """.strip()
+        if query_limit > 0:
+            get_trend_data_query += " LIMIT :query_limit"
+        get_trend_data_query += ";"
+        result = db.execute(text(get_trend_data_query), {
+            'start_date': start_date_format,
+            'end_date': end_date_format,
+            'query_limit': query_limit  # Pass the limit as a parameter
+        })
+        return result.fetchall()
+    except SQLAlchemyError as e:
+        print(f"Error during database operation: {str(e)}")
+        return None
+    except Exception as e:
+        print(f"Unexpected error: {str(e)}")
+        return None
+
 
 def get_platform_id(db: Session, platform_name: str):
     try:
@@ -655,8 +692,9 @@ def get_tweet_volume_by_trend_id(db: Session, trend_id: int) -> int:
 # print(get_category_id(next(get_db()), "Entertainment"))
 # print(get_twitter_post_volume(next(get_db()), 1))
 
-start_date = datetime.now() - timedelta(days=30)
-end_date = datetime.now()
+# start_date = datetime.now() - timedelta(days=30)
+# end_date = datetime.now()
+# print(get_youtube_trend_data(next(get_db()), start_date, end_date))
 # trend_data = get_twitter_trend_data(next(get_db()), start_date, end_date)
 # # print(trend_data)
 # start_date = datetime.now() - timedelta(days=30)
