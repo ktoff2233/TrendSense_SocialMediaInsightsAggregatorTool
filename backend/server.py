@@ -83,7 +83,7 @@ def get_trends(
         query_limit: int = 30,
         time_period: str = Query("weekly", description="Retrieve trends within the specified range"),
         offset: int = 0,
-        # category_filter: str = None,
+        category_filter: str = None,
         safety_category_filter:str = None
 ):
     try:
