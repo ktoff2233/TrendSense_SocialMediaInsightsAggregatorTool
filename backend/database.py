@@ -329,7 +329,7 @@ def insert_twitter_post_volume(db: Session, trend_id: int, tweet_volume: int):
 
 #Get content
 def get_trends_by_platform_date(db: Session, start_date, end_date, platform_name: str, query_limit: int = 50,
-                                offset: int = 0):
+                                offset: int = 0,category_filter = None,safety_category_filter:str = None):
     try:
         start_date_format = start_date.strftime('%Y-%m-%d')
         end_date_format = end_date.strftime('%Y-%m-%d')
@@ -359,19 +359,47 @@ def get_trends_by_platform_date(db: Session, start_date, end_date, platform_name
             LEFT JOIN TikTokVideoData tv ON t.trend_id = tv.trend_id
             WHERE p.platform_name = :platform_name AND t.created_at BETWEEN :start_date AND :end_date
             GROUP BY t.trend_id
-            {order_by_clause}
             """.strip()
+        # if category_filter not in (None, ""):
+        #     get_trend_query += "\nHAVING FIND_IN_SET(:category_filter, categories)"
+        #
+        # if safety_category_filter not in (None, ""):
+        #     if category_filter not in (None, ""):
+        #         get_trend_query += " AND FIND_IN_SET(:safety_category_filter, safety_categories)"
+        #     else:
+        #         get_trend_query += " HAVING FIND_IN_SET(:safety_category_filter, safety_categories)"
+        if category_filter:
+            get_trend_query += """\nHAVING categories LIKE :category_filter
+                OR categories LIKE ',%' || :category_filter || ',%' 
+                OR categories LIKE :category_filter || ',%' 
+                OR categories LIKE '%,' || :category_filter
+            """
+
+        # Apply the safety category filter if it's present
+        if safety_category_filter:
+            if category_filter:
+                get_trend_query += " AND "  # Ensure both filters are applied together
+            else:
+                get_trend_query += " HAVING "
+            get_trend_query += """(safety_categories LIKE :safety_category_filter
+                    OR safety_categories LIKE ',%' || :safety_category_filter || ',%' 
+                    OR safety_categories LIKE :safety_category_filter || ',%' 
+                    OR safety_categories LIKE '%,' || :safety_category_filter)"""
+
+        get_trend_query += f"\n{order_by_clause}"
         if query_limit > 0:
-            get_trend_query += " LIMIT :query_limit"
+            get_trend_query += "\nLIMIT :query_limit"
         if offset > 0:
-            get_trend_query += " OFFSET :offset"
+            get_trend_query += "\nOFFSET :offset"
         get_trend_query += ";"
         result = db.execute(text(get_trend_query), {
             'platform_name': platform_name,
             'start_date': start_date_format,
             'end_date': end_date_format,
             'query_limit': query_limit,
-            'offset': offset
+            'offset': offset,
+            'category_filter':category_filter,
+            'safety_category_filter':safety_category_filter
         })
 
         trends = result.fetchall()
@@ -383,6 +411,7 @@ def get_trends_by_platform_date(db: Session, start_date, end_date, platform_name
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
         return None
+
 
 
 def get_twitter_trend_data(db: Session, start_date, end_date, query_limit: int = 0):
@@ -598,7 +627,19 @@ def get_trend_by_id(db: Session, trend_id: int):
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
         return None
-# for i in range(12,16):
+
+def get_tweet_volume_by_trend_id(db: Session, trend_id: int) -> int:
+    try:
+        volume_record = db.query(TwitterPostVolume).filter(TwitterPostVolume.trend_id == trend_id).first()
+        return volume_record.tweet_volume if volume_record else 0
+    except SQLAlchemyError as e:
+        print(f"Database error: {e}")
+        return 0
+    except Exception as e:
+        print(f"Unexpected error: {e}")
+        return 0
+
+    # for i in range(12,16):
 #     insert_twitter_post_volume(next(get_db()), i,1200+i)
 # start_date = datetime.now() - timedelta(days=10)
 # end_date = datetime.now()
@@ -614,8 +655,8 @@ def get_trend_by_id(db: Session, trend_id: int):
 # print(get_category_id(next(get_db()), "Entertainment"))
 # print(get_twitter_post_volume(next(get_db()), 1))
 
-# start_date = datetime.now() - timedelta(days=10)
-# end_date = datetime.now()
+start_date = datetime.now() - timedelta(days=30)
+end_date = datetime.now()
 # trend_data = get_twitter_trend_data(next(get_db()), start_date, end_date)
 # # print(trend_data)
 # start_date = datetime.now() - timedelta(days=30)
@@ -636,13 +677,6 @@ def get_trend_by_id(db: Session, trend_id: int):
 # #print(get_twitter_trend_data(next(get_db()), start_date,end_date))
 # # print(get_all_trend_safety_categories(next(get_db()), start_date, end_date))
 # print(get_trend_by_id(next(get_db()), 46))
-def get_tweet_volume_by_trend_id(db: Session, trend_id: int) -> int:
-    try:
-        volume_record = db.query(TwitterPostVolume).filter(TwitterPostVolume.trend_id == trend_id).first()
-        return volume_record.tweet_volume if volume_record else 0
-    except SQLAlchemyError as e:
-        print(f"Database error: {e}")
-        return 0
-    except Exception as e:
-        print(f"Unexpected error: {e}")
-        return 0
+
+
+# print(get_trends_by_platform_date(next(get_db()),start_date,end_date,"Twitter",30,0,"News","Adult & Explicit Sexual Content"))

@@ -82,13 +82,15 @@ def get_trends(
         platform: str = Query("Twitter", description="Social media platform to filter trends"),
         query_limit: int = 30,
         time_period: str = Query("weekly", description="Retrieve trends within the specified range"),
-        offset: int = 0
+        offset: int = 0,
+        # category_filter: str = None,
+        safety_category_filter:str = None
 ):
     try:
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
         trends = get_trends_by_platform_date(next(get_db()), start_date, end_date, platform.capitalize(),
-                                             int(query_limit), offset)
+                                             int(query_limit), offset,category_filter,safety_category_filter)
         trend_list = []
         for trend in trends:
             trend_dict = {
@@ -109,6 +111,9 @@ def get_trends(
         return trend_list
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+
 
 
 @app.get("/get_twitter_trend_data")
@@ -375,13 +380,13 @@ def generate_insert_ai_summary(prompt, platform):
 # Scheduler Configuration
 # ---------------------------------------------------------------
 # Configure Scheduler for periodic database updates
-# scheduler = BackgroundScheduler()
-# update_times = [6, 8, 12, 23]
-# for hour in update_times:
-#     scheduler.add_job(insert_youtube_data, 'cron', hour=hour)
-#     scheduler.add_job(insert_twitter_data, 'cron', hour=hour)
-#     scheduler.add_job(insert_tiktok_data, 'cron', hour=hour)
-# scheduler.start()
+scheduler = BackgroundScheduler()
+update_times = [6, 8, 12, 23]
+for hour in update_times:
+    scheduler.add_job(insert_youtube_data, 'cron', hour=hour)
+    scheduler.add_job(insert_twitter_data, 'cron', hour=hour)
+    scheduler.add_job(insert_tiktok_data, 'cron', hour=hour)
+scheduler.start()
 
 # ---------------------------------------------------------------
 # ---------------------------------------------------------------
