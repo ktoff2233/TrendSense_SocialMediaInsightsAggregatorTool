@@ -108,6 +108,8 @@
   }
   
   .chat-body {
+    display: flex;
+    flex-direction: column;
     padding: 10px;
     flex-grow: 1;
     overflow-y: auto;
@@ -153,17 +155,36 @@
     border-radius: 5px;
     cursor: pointer;
   }
-  
-  .user-msg {
-    text-align: right;
-    color: #333;
-    margin: 4px 0;
+  .user-msg,
+  .ai-msg {
+    max-width: 75%;
+    padding: 10px 14px;
+    margin: 8px 12px;
+    border-radius: 18px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    display: inline-block;
+    word-wrap: break-word;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   }
   
-  .ai-msg {
+  .user-msg {
+    background-color: #dcf8c6;
+    color: #000;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    margin-left: auto;
     text-align: left;
-    color: #4caf50;
-    margin: 4px 0;
+  }
+  
+  /* AI's message bubble (left side) */
+  .ai-msg {
+    background-color: #f1f0f0;
+    color: #000;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    margin-right: auto;
+    text-align: left;
   }
   .trend-input{
     display: flex;

@@ -19,12 +19,56 @@
     font-size: 18px;
     color: #333;
   }
-  
   .trending-posts select {
-    padding: 5px 10px;
-    border-radius: 5px;
-    border: 1px solid #e0e0e0;
+    padding: 10px 15px; /* Add padding for better spacing */
+    border-radius: 8px; /* Rounded corners */
+    border: 1px solid #ccc; /* Light border */
+    background-color: #f9f9f9; /* Light background */
+    font-size: 14px; /* Adjust font size */
+    color: #333; /* Text color */
+    outline: none; /* Remove outline */
+    cursor: pointer; /* Pointer cursor */
+    transition: all 0.3s ease; /* Smooth hover effect */
+    appearance: none; /* Remove default dropdown arrow */
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23333'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E"); /* Custom dropdown arrow */
+    background-repeat: no-repeat;
+    background-position: right;
+    background-size: 12px;
+    width: auto; 
+    min-width: 120px;
   }
+  
+  .trending-posts select:hover {
+    border-color: #4caf50; /* Change border color on hover */
+    background-color: #ffffff; /* Slightly brighter background */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Enhance shadow on hover */
+  }
+  
+  .trending-posts select:focus {
+    border-color: #4caf50; /* Highlight border on focus */
+    background-color: #e8f5e9; /* Light green background when focused */
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.5); /* Add focus shadow */
+  }
+  
+  .trending-posts select option {
+    font-family: 'Roboto', sans-serif; /* Ensure consistent font for options */
+    padding: 10px; /* Add padding to options */
+    background-color: #ffffff; /* White background for options */
+    color: #333; /* Text color */
+    transition: background-color 0.3s ease; /* Smooth background transition */
+  }
+  
+  .trending-posts select option:hover {
+    background-color: #f1f1f1; /* Slightly darker background on hover */
+  }
+  
+  .trending-posts select option:checked {
+    background-color: #4caf50; /* Green background for selected option */
+    color: white; /* White text for better contrast */
+  }
+  
   
   .stats {
     display: flex;

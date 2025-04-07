@@ -28,7 +28,7 @@ local_storage = localStoragePy("TrendSense", "json")
 # Initialize AI Model and Twitter API
 ai_model = text_analysis.AIModel()
 
-origins = ["http://localhost:3000", "*"]
+origins = ["http://localhost:5173"]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -72,10 +72,15 @@ def init_chatbot():
 def chat(msg: List[str] = Query(...)):
     """Send a message to the chatbot and recieve a response, storing history in local storage"""
     ai_chat = chatbot.Chatbot()
-    ai_chat.model._curated_history = json.loads(local_storage.getItem("chat_history"))
+    history = local_storage.getItem("chat_history")
+    if history is None:
+        history = "[]"
+    ai_chat.model._curated_history = json.loads(history)
     ai_response = ai_chat.chat(msg)
+    print("AI response:", ai_response)
+
     local_storage.setItem("chat_history", json.dumps(ai_chat.model._curated_history, default=lambda x: x.__dict__))
-    return ai_response
+    return {"response": ai_response}
 
 
 @app.get("/get_trends/")

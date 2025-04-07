@@ -24,9 +24,6 @@ const Sidebar = () => {
 
       <nav>{/* side bar part with links */}
       <NavLink to='/Trending'>Overview</NavLink>
-        <a href="#">Tasks</a>
-        <a href="#">Team</a>
-        <a href="#">Messages</a>
         <div className="trending-section">
           <span>Trending</span>
           {socialMedias.map(({ name, icon }) => (
