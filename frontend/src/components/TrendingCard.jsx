@@ -70,6 +70,7 @@ export const TrendingCard = ({ trend_id, trend_name, rating, opportunity, risk, 
                     summary={summary}
                     sentiment={sentiment}
                     branding_strategy={branding_strategy}
+                    trendId={trendId}
                     //general_impact={general_impact}
                 />
                 <button className="close-modal" onClick={toggleModal}>×</button>
