@@ -29,7 +29,31 @@ function Graphs({
   const handleCardClick = () => {
     toggleModal();
   };
+  const fetchSafetyCategories = async () => {
+    let url = `http://localhost:8000/get_trend_by_safety_categories/?platform=${socialMedia}`;
+    fetch(url)
+        .then((res) => res.json())
+        .then((data) => {
+          const safetyData = data
+              .map((item) => item.safety_categories.split(',').map((cat) => cat.trim()))
+              .flat();
+          setTrendData(safetyData);
+        })
+        .catch((error) => console.error('Error fetching safety categories:', error));
+  };
 
+  const fetchCategories = async () => {
+    let url = `http://localhost:8000/get_trend_by_categories/?platform=${socialMedia}`;
+    fetch(url)
+        .then((res) => res.json())
+        .then((data) => {
+          const nonSafetyData = data
+              .map((item) => item.categories.split(',').map((cat) => cat.trim()))
+              .flat();
+          setTrendData(nonSafetyData);
+        })
+        .catch((error) => console.error('Error fetching non-safety categories:', error));
+  };
   const fetchTwitterTrendingPostsData = async () => {
     setLoading(true);
     setError(null);
@@ -118,13 +142,19 @@ function Graphs({
   };
 
   useEffect(() => {
-    if (modal && !bubbleData) {
+    setTrendData([]);
+    if (modal) {
+      setTrendData([]);
       if (socialMedia === 'Twitter' && dataType === "Trending Posts") {
         fetchTwitterTrendingPostsData();
       } else if (socialMedia === 'YouTube' && dataType === "Trending Posts") {
         fetchYouTubeData();
       } else if (socialMedia === 'TikTok' && dataType === "Trending Posts") {
         fetchTikTokData();
+      }else if (dataType === "Safety Categories") {
+        fetchSafetyCategories()
+      } else if (dataType === "Categories") {
+        fetchCategories();
       }
     }
   }, [modal, timePeriod, socialMedia, dataType]);
@@ -143,8 +173,8 @@ function Graphs({
           <div className="overlay"></div>
           <div className="modal-content">
             {error && <div className="error-message">Error: {error}</div>}
-            {bubbleData && chartTitle ? (
-              <BubbleChart data={bubbleData} chartTitle={chartTitle} />
+            {(dataType === "Categories"  || dataType === "Safety Categories")&& chartTitle ? (
+              <BubbleChart data={trendData} chartTitle={chartTitle} />
             ) : (
               trendData.length > 0 && (
                 <BarChartPopup

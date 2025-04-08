@@ -28,7 +28,7 @@ local_storage = localStoragePy("TrendSense", "json")
 # Initialize AI Model and Twitter API
 ai_model = text_analysis.AIModel()
 
-origins = ["http://localhost:5175", "*"]
+origins = ["http://localhost:5173","http://localhost:5175", "*"]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -207,7 +207,7 @@ def get_tiktok_data(query_limit: int = 50,
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-@app.get("/get_trend_categories")
+@app.get("/get_trend_by_categories")
 def get_trend_categories(query_limit: int = 50,
                          time_period: str = Query("daily", description="Retrieve trends within the specified range"),
                          platform_name: str = "Twitter",
@@ -234,7 +234,7 @@ def get_trend_categories(query_limit: int = 50,
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@app.get("/get_trend_safety_categories")
+@app.get("/get_trend_by_safety_categories")
 def get_trend_safety_categories(query_limit: int = 50,
                                 time_period: str = Query("daily",
                                                          description="Retrieve trends within the specified range"),

@@ -15,7 +15,7 @@ from urllib.parse import quote_plus
 # password = ""
 # encoded_password = quote_plus(password)
 load_dotenv()
-DATABASE_URL = os.environ.get("DATABASE_URL")
+DATABASE_URL = os.environ.get("DATABASE_URL_REAL")
 
 engine = create_engine(DATABASE_URL,
                        pool_size=15,
@@ -733,7 +733,7 @@ def get_tweet_volume_by_trend_id(db: Session, trend_id: int) -> int:
 # start_date = datetime.now() - timedelta(days=10)
 # end_date = datetime.now()
 # with get_db_session() as db:
-#     print(get_trends_by_platform_date(db, start_date,end_date, "Twitter",1))
+#     print(get_all_trend_safety_categories(db, start_date, end_date,"Twitter"))
 # # trends = get_trends_by_platform_date(start_date, end_date, "Twitter", 10,0,next(get_db()))
 # #
 # trends2 = get_trends_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 1,4)

@@ -66,7 +66,7 @@ const ChatAssistant = () => {
     if (chatInput.trim() === '' && !attachedFile && !trendId.trim()) return;
     let send_msg = ''
     if (chatInput.trim()) {
-      send_msg += `\n${chatInput}`;
+      send_msg += `\n${chatInput}\n`;
     }
     if (trendId.trim()&& Number.isInteger(Number(trendId.trim()))){
       send_msg += await handleTrendIdSubmit();

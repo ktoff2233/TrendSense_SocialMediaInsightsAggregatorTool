@@ -19,7 +19,7 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
   const [offset, setOffset] = useState(0);
   const [generalCategoryFilter, setGeneralCategoryFilter] = useState("");
   const [safetyCategoryFilter, setSafetyCategoryFilter] = useState("");
-  
+
   const GENERAL_CATEGORIES = [
     "Sports", "News", "Politics", "Games", "Entertainment",
     "Fashion", "Music", "Comedy", "Meme", "Video", "Technology",
@@ -43,7 +43,7 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
     "Other"
   ];
 
-   useEffect(() => {
+  useEffect(() => {
     const fetchTrends = async () => {
       if (!socialMedia) {
         setError("Please select a social media platform.");
@@ -51,40 +51,40 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
         return;
       }
 
-       setLoading(true);
-       setError(null);
-       try {
-         let url = `http://localhost:8000/get_trends/?platform=${socialMedia}`;
-         if (timePeriod) 
+      setLoading(true);
+      setError(null);
+      try {
+        let url = `http://localhost:8000/get_trends/?platform=${socialMedia}`;
+        if (timePeriod)
           url += `&time_period=${timePeriod}`;
-          url += `&query_limit=${trendsPerPage}`;
-          url += `&offset=${offset}`;
-         if (generalCategoryFilter) {
-           url += `&category_filter=${encodeURIComponent(generalCategoryFilter)}`;
-         }
-         if (safetyCategoryFilter) {
-           url += `&safety_category_filter=${encodeURIComponent(safetyCategoryFilter)}`;
-         }
+        url += `&query_limit=${trendsPerPage}`;
+        url += `&offset=${offset}`;
+        if (generalCategoryFilter) {
+          url += `&category_filter=${encodeURIComponent(generalCategoryFilter)}`;
+        }
+        if (safetyCategoryFilter) {
+          url += `&safety_category_filter=${encodeURIComponent(safetyCategoryFilter)}`;
+        }
 
-         const response = await fetch(url);
+        const response = await fetch(url);
 
-         if (!response.ok) {
-           const errorText = await response.text(); // Get error details
-           throw new Error(`Failed to fetch trends: ${errorText}`);
-         }
+        if (!response.ok) {
+          const errorText = await response.text(); // Get error details
+          throw new Error(`Failed to fetch trends: ${errorText}`);
+        }
 
-         const data = await response.json();
-         setTrends(data || []);
-       } catch (error) {
-         console.error('Error fetching trends:', error);
-         setError(error.message);
-       } finally {
-         setLoading(false);
-       }
-     };
+        const data = await response.json();
+        setTrends(data || []);
+      } catch (error) {
+        console.error('Error fetching trends:', error);
+        setError(error.message);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-     fetchTrends();
-   }, [socialMedia, timePeriod, queryLimit, offset,generalCategoryFilter,safetyCategoryFilter]);
+    fetchTrends();
+  }, [socialMedia, timePeriod, queryLimit, offset,generalCategoryFilter,safetyCategoryFilter]);
 
   /* Filters the trends array to include only trends whose title contains the search term */
   const filteredTrends = trends.filter(trend =>
@@ -113,140 +113,138 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
   const [safetyCategories, setSafetyCategories] = useState([]);
   const [trendCategories, settrendCategories] = useState([]);
 
-  useEffect(() => {
-    // Fetch data for safety categories
-    fetch('http://localhost:8000/get_trend_safety_categories?query_limit=103')
-      .then((res) => res.json())
-      .then((data) => {
-        const safetyData = data
-          .map((item) => item.safety_categories.split(',').map((cat) => cat.trim()))
-          .flat();
-        setSafetyCategories(safetyData);
-      })
-      .catch((error) => console.error('Error fetching safety categories:', error));
 
-    // Fetch data for non-safety categories
-    fetch('http://localhost:8000/get_trend_categories?query_limit=103')
-      .then((res) => res.json())
-      .then((data) => {
-        const nonSafetyData = data
-          .map((item) => item.categories.split(',').map((cat) => cat.trim()))
-          .flat();
-        settrendCategories(nonSafetyData);
-      })
-      .catch((error) => console.error('Error fetching non-safety categories:', error));
-  }, []);
 
   return (
       <div className="dashboard">
         {socialMedia == null ? (
-        <>
-          <h1>Top Trends Overview</h1>
-          <div className="top-trends-overview">
-        </div>
-      </>
+            <>
+              <h1>Top Trends Overview</h1>
+              <div className="top-trends-overview">
 
-          ) : ( <> <h1>{socialMedia}</h1>
+              </div>
+              <div className="graph-section">
+                <Graph label={'Trending Posts'}
+                       socialMedia="Overview"
+                       dataType="Trending Posts"
+                       queryLimit={queryLimit}
 
-        <div className="trending-posts">
-          <h2>Trending Posts</h2>
-          <select value={timePeriod} onChange={(e) => setTimePeriod(e.target.value)}>
-            <option value="daily">Daily</option>
-            <option value="weekly">Weekly</option>
-            <option value="monthly">Monthly</option>
-            <option value="yearly">Yearly</option>
-          </select>
-          <select
-              value={generalCategoryFilter}
-              onChange={(e) => setGeneralCategoryFilter(e.target.value)}
-          >
-            <option value="">View Trends by Category</option>
-            {GENERAL_CATEGORIES.map((cat) => (
-                <option key={cat} value={cat}>{cat}</option>
-            ))}
-          </select>
+                />
+                <Graph label={'Trending Categories'}
+                       socialMedia="Overview"
+                       dataType="Categories"
+                       queryLimit={queryLimit}
+                        chartTitle="Categories"
 
-          <select
-              value={safetyCategoryFilter}
-              onChange={(e) => setSafetyCategoryFilter(e.target.value)}
-          >
-            <option value="">View trends by Safety Category</option>
-            {SAFETY_CATEGORIES.map((cat) => (
-                <option key={cat} value={cat}>{cat}</option>
-            ))}
-          </select>
-        </div>
-        {/*<div className="stats">*/}
-        {/*  <StatCard title="Views" value={150000} change={28000}></StatCard>*/}
-        {/*  <StatCard title="Likes" value={12445} change={1020}></StatCard>*/}
-        {/*  <StatCard title="Clicks" value={1800} change={100}></StatCard>*/}
-        {/*</div>*/}
-        <div className="graph-section">
-        <Graph label={'Trending Posts'}
-                socialMedia={socialMedia}
-                dataType="Trending Posts"
-                queryLimit={queryLimit}
+                />
+                <Graph label={'Trending Safety Categories'}
+                       socialMedia="Overview"
+                       dataType="Categories"
+                       queryLimit={queryLimit}
+                       chartTitle="Trending Categories"/>
 
-        />
-        <Graph label={'Trending Categories'}
-                socialMedia={socialMedia}
-                dataType="Trending Posts"
-                queryLimit={queryLimit}
-                bubbleData={safetyCategories} chartTitle="Safety Categories" 
+              </div>
+            </>
 
-        />
-        <Graph label={'Trending Safety Categories'}
-                socialMedia={socialMedia}
-                dataType="Trending Posts"
-                queryLimit={queryLimit} 
-                bubbleData={trendCategories} chartTitle="Trending Categories"/>
+        ) : (<> <h1>{socialMedia}</h1>
 
-        </div>
-        <div className="trending-cards">
-          
-          {filteredTrends.map((trend, index) => (
-              <TrendingCard
-                  key={trend.trend_id}
-                  trend_id={trend.trend_id}
-                  trend_name={trend.trend_name}
-                  rating={trend.rating}
-                  opportunity={trend.opportunity}
-                  risk={trend.risk}
-                  sentiment={trend.sentiment}
-                  branding_strategy={trend.branding_strategy || ''}
-                  categories={trend.categories}
-                  safety_categories={trend.safety_categories || []}
-                  urls={trend.urls}
-                  created_at={trend.created_at}
-                  summary={trend.summary}
-                  searchTerm={searchTerm}
-              />
-          ))}
-        </div>
+              <div className="trending-posts">
+                <h2>Trending Posts</h2>
+                <select value={timePeriod} onChange={(e) => setTimePeriod(e.target.value)}>
+                  <option value="daily">Daily</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                  <option value="yearly">Yearly</option>
+                </select>
+                <select
+                    value={generalCategoryFilter}
+                    onChange={(e) => setGeneralCategoryFilter(e.target.value)}
+                >
+                  <option value="">View Trends by Category</option>
+                  {GENERAL_CATEGORIES.map((cat) => (
+                      <option key={cat} value={cat}>{cat}</option>
+                  ))}
+                </select>
 
-        {/* Pagination Controls */}
-        <div className="pagination-controls">
-          <button onClick={handlePreviousPage} disabled={currentPage === 1}>
-            Previous
-          </button>
-          <span>Page {currentPage}</span>
-          <button onClick={handleNextPage} disabled={filteredTrends.length < trendsPerPage}>
-            Next
-          </button>
-        </div>
+                <select
+                    value={safetyCategoryFilter}
+                    onChange={(e) => setSafetyCategoryFilter(e.target.value)}
+                >
+                  <option value="">View trends by Safety Category</option>
+                  {SAFETY_CATEGORIES.map((cat) => (
+                      <option key={cat} value={cat}>{cat}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="graph-section">
+                <Graph label={'Trending Posts'}
+                       socialMedia={socialMedia}
+                       dataType="Trending Posts"
+                       queryLimit={queryLimit}
 
-        {/* Assistant Button */}
-        <div className='assistant-box' onClick={() => setOpenChat(prev => !prev)}>
-          <p className="assistant-text">
-            {openChat ? 'X' : 'TS'}
-          </p>
-        </div>
 
-        {openChat && <ChatAssistant />}
-        </>
-      )}
-    </div>
- );
+                />
+                <Graph label={'Trending Categories'}
+                       socialMedia={socialMedia}
+                       dataType="Categories"
+                       queryLimit={queryLimit}
+                       chartTitle="Trending Categories"
+
+
+                />
+                <Graph label={'Trending Safety Categories'}
+                       socialMedia={socialMedia}
+                       dataType="Safety Categories"
+                       queryLimit={queryLimit}
+                       chartTitle="Safety Categories"
+                />
+
+              </div>
+              <div className="trending-cards">
+
+                {filteredTrends.map((trend, index) => (
+                    <TrendingCard
+                        key={trend.trend_id}
+                        trend_id={trend.trend_id}
+                        trend_name={trend.trend_name}
+                        rating={trend.rating}
+                        opportunity={trend.opportunity}
+                        risk={trend.risk}
+                        sentiment={trend.sentiment}
+                        branding_strategy={trend.branding_strategy || ''}
+                        categories={trend.categories}
+                        safety_categories={trend.safety_categories || []}
+                        urls={trend.urls}
+                        created_at={trend.created_at}
+                        summary={trend.summary}
+                        searchTerm={searchTerm}
+                    />
+                ))}
+              </div>
+
+              {/* Pagination Controls */}
+              <div className="pagination-controls">
+                <button onClick={handlePreviousPage} disabled={currentPage === 1}>
+                  Previous
+                </button>
+                <span>Page {currentPage}</span>
+                <button onClick={handleNextPage} disabled={filteredTrends.length < trendsPerPage}>
+                  Next
+                </button>
+              </div>
+
+              {/* Assistant Button */}
+              <div className='assistant-box' onClick={() => setOpenChat(prev => !prev)}>
+                <p className="assistant-text">
+                  {openChat ? 'X' : 'TS'}
+                </p>
+              </div>
+
+              {openChat && <ChatAssistant />}
+            </>
+        )}
+      </div>
+  );
 }
 
 export default Dashboard;

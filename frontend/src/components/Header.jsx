@@ -22,7 +22,7 @@ const Header = ({ setSearchTerm, setFilterTopic }) => {
       setLoading(true);
       setError(null);
       try {
-        const response = await fetch('http://localhost:8000/get_trend_categories?query_limit=10&time_period=daily'); // Replace with your API endpoint
+        const response = await fetch('http://localhost:8000/get_trend_by_categories?query_limit=10&time_period=daily'); // Replace with your API endpoint
         if (!response.ok) {
           const errorText = await response.text();
           throw new Error(`Failed to fetch categories: ${errorText}`);

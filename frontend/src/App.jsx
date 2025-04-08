@@ -9,6 +9,7 @@ import './styles/index.css';
 import './styles/LandingPage.css';
 import Dashboard from './components/Dashboard';
 import Header from './components/Header';
+import Graphs from './components/Graphs';
 
 function App() {
   const location = useLocation();
