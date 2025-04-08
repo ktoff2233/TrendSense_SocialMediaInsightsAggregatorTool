@@ -31,8 +31,7 @@ class TikTokAPI:
         comment_list = response.json()["comments"]
         for comment in comment_list:
             comments.append(comment["text"])
-
-        # print(comments)
+        
         for video in self.videos_data:
             if video["id"] == vid_id:
                 video["comments"] = comments
@@ -75,11 +74,3 @@ class TikTokAPI:
                         continue
             video_data["sticker_texts"] = sticker_texts
             self.videos_data.append(video_data)
-
-
-#if __name__ == "__main__":
-    #tiktok = TikTokAPI()
-    #tiktok.get_trending_videos(region="US")
-    #tiktok.add_comments(id="7466965990987975982", count=30)
-    #for vid in tiktok.videos_data:
-    #pprint.pprint(vid)
