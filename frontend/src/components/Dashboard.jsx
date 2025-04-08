@@ -6,6 +6,7 @@ import '../styles/Dashboard.css';
 import StatCard from './StatCard';
 import ChatAssistant from './ChatAssistant';
 import Graphs from "./Graphs.jsx";
+import BubbleChart from './BubbleChart.jsx';
 
 const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLimit}) => {
 
@@ -136,7 +137,7 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
       })
       .catch((error) => console.error('Error fetching non-safety categories:', error));
   }, []);
-  
+
   return (
       <div className="dashboard">
         {socialMedia == null ? (<h1>Hi Group 20!</h1>) : (<h1>{socialMedia}</h1>)}
@@ -191,6 +192,8 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
                 socialMedia={socialMedia}
                 dataType="Trending Posts"
                 queryLimit={queryLimit}
+
+        
 
         /></div>
         <div className="trending-cards">
