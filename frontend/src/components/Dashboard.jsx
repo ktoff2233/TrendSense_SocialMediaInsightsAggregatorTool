@@ -191,11 +191,11 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
         <Graphs label={'Trending Safety Categories'}
                 socialMedia={socialMedia}
                 dataType="Trending Posts"
-                queryLimit={queryLimit}
+                queryLimit={queryLimit} />
 
-        
-
-        /></div>
+<BubbleChart data={safetyCategories} chartTitle="Safety Categories" />
+<BubbleChart data={trendCategories} chartTitle="Trending Categories" />
+        </div>
         <div className="trending-cards">
           {filteredTrends.map((trend, index) => (
               <TrendingCard
