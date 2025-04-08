@@ -5,6 +5,11 @@ const BubbleChart = ({data, chartTitle}) => {
   const svgRef = useRef();
   const tooltipRef = useRef();
 
+  useEffect(() => {
+    if(!data || data.length === 0) return; // Check if data is available
+
+  }, [data]);
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
     <h2 style={{ textAlign: 'center' }}>{chartTitle} Bubble Chart</h2>
