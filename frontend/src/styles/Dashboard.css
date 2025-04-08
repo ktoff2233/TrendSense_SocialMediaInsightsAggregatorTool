@@ -133,3 +133,16 @@
     font-size: 16px;
     font-weight: bold;
   }
+
+.trending-cards-for-platform {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  padding: 1rem 0;
+}
+
+.trending-cards-for-platform > * {
+  flex: 1 1 300px;
+  max-width: 400px;
+}
