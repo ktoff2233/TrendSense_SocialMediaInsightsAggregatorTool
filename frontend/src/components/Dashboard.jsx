@@ -6,7 +6,6 @@ import '../styles/Dashboard.css';
 import StatCard from './StatCard';
 import ChatAssistant from './ChatAssistant';
 import Graph from "./Graphs.jsx";
-import BubbleChart from './BubbleChart.jsx';
 
 const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLimit}) => {
 
@@ -20,6 +19,7 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
   const [offset, setOffset] = useState(0);
   const [generalCategoryFilter, setGeneralCategoryFilter] = useState("");
   const [safetyCategoryFilter, setSafetyCategoryFilter] = useState("");
+  
   const GENERAL_CATEGORIES = [
     "Sports", "News", "Politics", "Games", "Entertainment",
     "Fashion", "Music", "Comedy", "Meme", "Video", "Technology",
@@ -197,6 +197,7 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
 
         </div>
         <div className="trending-cards">
+          
           {filteredTrends.map((trend, index) => (
               <TrendingCard
                   key={trend.trend_id}
