@@ -5,7 +5,7 @@ import '../styles/Dashboard.css';
 // do not import react router dom, it breaks everything
 import StatCard from './StatCard';
 import ChatAssistant from './ChatAssistant';
-import Graphs from "./Graphs.jsx";
+import Graph from "./Graphs.jsx";
 import BubbleChart from './BubbleChart.jsx';
 
 const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLimit}) => {
@@ -45,12 +45,12 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
 
   
    useEffect(() => {
-     const fetchTrends = async () => {
-       if (!socialMedia) {
-         setError("Please select a social media platform.");
-         setLoading(false);
-         return;
-       }
+    const fetchTrends = async () => {
+      if (!socialMedia) {
+        setError("Please select a social media platform.");
+        setLoading(false);
+        return;
+      }
 
        setLoading(true);
        setError(null);
@@ -58,8 +58,8 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
          let url = `http://localhost:8000/get_trends/?platform=${socialMedia}`;
          if (timePeriod) 
           url += `&time_period=${timePeriod}`;
-         url += `&query_limit=${trendsPerPage}`;
-         url += `&offset=${offset}`;
+          url += `&query_limit=${trendsPerPage}`;
+          url += `&offset=${offset}`;
          if (generalCategoryFilter) {
            url += `&category_filter=${encodeURIComponent(generalCategoryFilter)}`;
          }
@@ -176,25 +176,25 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
         {/*  <StatCard title="Clicks" value={1800} change={100}></StatCard>*/}
         {/*</div>*/}
         <div className="graph-section">
-        <Graphs label={'Trending Posts'}
+        <Graph label={'Trending Posts'}
                 socialMedia={socialMedia}
                 dataType="Trending Posts"
                 queryLimit={queryLimit}
 
         />
-        <Graphs label={'Trending Categories'}
+        <Graph label={'Trending Categories'}
                 socialMedia={socialMedia}
                 dataType="Trending Posts"
                 queryLimit={queryLimit}
+                bubbleData={safetyCategories} chartTitle="Safety Categories" 
 
         />
-        <Graphs label={'Trending Safety Categories'}
+        <Graph label={'Trending Safety Categories'}
                 socialMedia={socialMedia}
                 dataType="Trending Posts"
-                queryLimit={queryLimit} />
+                queryLimit={queryLimit} 
+                bubbleData={trendCategories} chartTitle="Trending Categories"/>
 
-<BubbleChart data={safetyCategories} chartTitle="Safety Categories" />
-<BubbleChart data={trendCategories} chartTitle="Trending Categories" />
         </div>
         <div className="trending-cards">
           {filteredTrends.map((trend, index) => (
