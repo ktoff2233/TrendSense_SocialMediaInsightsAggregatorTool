@@ -9,12 +9,13 @@ from apscheduler.schedulers.background import BackgroundScheduler
 from fastapi.middleware.cors import CORSMiddleware
 
 # Add paths to necessary modules
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "backend")))
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "large_language_models")))
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', "scraping")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "backend")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), 'large_language_models')))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "scraping")))
 
 from database import *
-import text_analysis, chatbot
+import text_analysis
+import chatbot
 from twitter import TwitterAPI
 from youtube import YouTubeAPI
 from tiktok import TikTokAPI
@@ -462,3 +463,27 @@ def generate_insert_ai_summary(prompt, platform, name: str):
 
 
 
+# ---------------------------------------------------------------
+# Scheduler Configuration
+# ---------------------------------------------------------------
+# Configure Scheduler for periodic database updates
+# scheduler = BackgroundScheduler()
+# update_times = [6, 8, 12, 23]
+# for hour in update_times:
+#     scheduler.add_job(insert_youtube_data, 'cron', hour=hour)
+#     scheduler.add_job(insert_twitter_data, 'cron', hour=hour)
+#     scheduler.add_job(insert_tiktok_data, 'cron', hour=hour)
+# scheduler.start()
+
+# ---------------------------------------------------------------
+# ---------------------------------------------------------------
+# start_date = datetime.now() - timedelta(days=10)
+# print(start_date)
+# end_date = datetime.now()
+# trends = get_trends("Twitter",10,"weekly")
+# print(trends)
+# print(f"Raw database trends: {trends}")  # Debugging lin
+# # print(get_twitter_data(time_period="monthly"))
+# start_date = datetime.now() - timedelta(days=30)
+# end_date = datetime.now()
+# print(get_trend_safety_categories(time_period="monthly"))
