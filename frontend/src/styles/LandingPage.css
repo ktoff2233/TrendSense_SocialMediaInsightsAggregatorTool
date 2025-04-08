@@ -1,0 +1,133 @@
+.landing-container {
+    font-family: 'Segoe UI', sans-serif;
+    color: #1e1e1e;
+    padding: 2rem;
+    background: #f9f9f9;
+  }
+  
+  .hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #4b6cb7, #182848);
+    color: white;
+    border-radius: 1rem;
+    margin-bottom: 3rem;
+  }
+  
+  .app-name {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+  
+  .tagline {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+  
+  .primary-btn,
+  .secondary-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 999px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .primary-btn {
+    background-color: #ffffff;
+    color: #182848;
+  }
+  
+  .primary-btn:hover {
+    background-color: #e2e2e2;
+  }
+  
+  .secondary-btn {
+    background-color: transparent;
+    border: 1px solid white;
+    color: white;
+  }
+  
+  .secondary-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    margin: 2rem 0;
+    gap: 2rem;
+  }
+  
+  .feature-box {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    flex: 1 1 250px;
+    text-align: center;
+  }
+  
+  .audience {
+    text-align: center;
+    margin: 3rem 0;
+  }
+  
+  .audience ul {
+    list-style: none;
+    padding: 0;
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .testimonial {
+    background-color: #fff;
+    border-left: 4px solid #4b6cb7;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    font-style: italic;
+  }
+  
+  .footer {
+    text-align: center;
+    margin-top: 4rem;
+    font-size: 0.9rem;
+  }
+  
+  .footer nav a {
+    margin: 0 1rem;
+    color: #4b6cb7;
+    text-decoration: none;
+  }
+  
+  .footer nav a:hover {
+    text-decoration: underline;
+  }
+  
+  .dark-green-bg {
+    background: linear-gradient(135deg, #116e52, #084e3a);
+  }
+  
+  
+  .trend-white {
+    color: white;
+  }
+  
+  .sense-black {
+    color: black;
+  }
+  
