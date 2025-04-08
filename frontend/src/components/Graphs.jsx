@@ -142,10 +142,10 @@ function Graphs({ labels = [], socialMedia = "Twitter", timePeriod = "weekly", d
     if (modal) {
       if (socialMedia === 'Twitter' && dataType === "Trending Posts") {
         fetchTwitterTrendingPostsData();
-      } else if (socialMedia === 'YouTube') {
+      } else if (socialMedia === 'YouTube' && dataType === "Trending Posts") {
         fetchYouTubeData();
       }
-      else if (socialMedia === 'TikTok'){
+      else if (socialMedia === 'TikTok'&& dataType === "Trending Posts"){
         fetchTikTokData();
       }
     }
