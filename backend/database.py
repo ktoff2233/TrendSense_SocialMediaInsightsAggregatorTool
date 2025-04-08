@@ -732,6 +732,8 @@ def get_tweet_volume_by_trend_id(db: Session, trend_id: int) -> int:
 #     insert_twitter_post_volume(next(get_db()), i,1200+i)
 # start_date = datetime.now() - timedelta(days=10)
 # end_date = datetime.now()
+# with get_db_session() as db:
+#     print(get_trends_by_platform_date(db, start_date,end_date, "Twitter",1))
 # # trends = get_trends_by_platform_date(start_date, end_date, "Twitter", 10,0,next(get_db()))
 # #
 # trends2 = get_trends_by_platform_date(next(get_db()), start_date, end_date, "Twitter", 1,4)
@@ -772,3 +774,5 @@ def get_tweet_volume_by_trend_id(db: Session, trend_id: int) -> int:
 
 
 # print(get_trends_by_platform_date(next(get_db()),start_date,end_date,"Twitter",30,0,"News","Adult & Explicit Sexual Content"))
+# with get_db_session() as db:
+#     print(get_trend_by_id(db, 1))

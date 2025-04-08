@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { FiPaperclip } from 'react-icons/fi';
 import '../styles/ChatAssistant.css';
 import ReactMarkdown from 'react-markdown'
+import {useNavigate} from 'react-router-dom'
 
 const ChatAssistant = () => {
   const chatWrapperRef = useRef(null);
@@ -51,31 +52,36 @@ const ChatAssistant = () => {
     window.addEventListener('mouseup', onMouseUp);
   };
 
+
+  const handlePaste = async () => {
+    try {
+      const clipboardText = await navigator.clipboard.readText();
+      setTrendId(clipboardText);
+    } catch (err) {
+      console.error('Failed to read clipboard contents: ', err);
+    }
+  };
+
   const handleSendMessage = async () => {
-    if (chatInput.trim() === '' && !attachedFile) return;
-
-    // Show user message
+    if (chatInput.trim() === '' && !attachedFile && !trendId.trim()) return;
+    let send_msg = ''
     if (chatInput.trim()) {
-      setChatMessages(prev => [...prev, { sender: 'user', text: chatInput }]);
-
-      try {
-        const res = await fetch(`http://localhost:8000/chat?msg=${encodeURIComponent(chatInput)}`);
-        const data = await res.json();
-        // console.log("Backend returned:", data);
-
-        setChatMessages(prev => [...prev, {sender: 'ai', text: data.response || "No response."}]);
-      } catch (error) {
-        setChatMessages(prev => [...prev, {sender: 'ai', text: 'Failed to reach backend'}]);
-        console.error("Chat fetch error:",error);
-      }
+      send_msg += `\n${chatInput}`;
+    }
+    if (trendId.trim()&& Number.isInteger(Number(trendId.trim()))){
+      send_msg += await handleTrendIdSubmit();
     }
 
     // Show attached file name
     if (attachedFile) {
-      setChatMessages(prev => [...prev, { sender: 'user', text: `📎 Attached: ${attachedFile.name}` }]);
+      send_msg += `\n📎 Attached: ${attachedFile.name}`;
       setAttachedFile(null);
     }
 
+    if (send_msg.trim()) {
+      setChatMessages(prev => [...prev, {sender: 'user', text: send_msg}]);
+      handleChatInput(send_msg);
+    }
     setChatInput('');
 
     // Simulate AI reply
@@ -83,6 +89,7 @@ const ChatAssistant = () => {
     // setTimeout(() => {
     //   setChatMessages(prev => [...prev, { sender: 'ai', text: 'Thanks for your message!' }]);
     // }, 500);
+
   };
 
   const clearChat = async () => {
@@ -97,17 +104,55 @@ const ChatAssistant = () => {
       console.error("Failed to reset chat:", error);
     }
   };
-    const handleTrendIdSubmit = () =>{
+  const handleTrendIdSubmit = async () =>{
+      // const newMessage = {
+      //   sender : 'user',
+      //   text : `Trend Data submitted: ${data}`
+      // };
+      // setChatMessages(prev => [...prev, newMessage]);
+      // setTrendId('');
       if (!trendId.trim()) return;
+        try{
+          let url = `http://localhost:8000/get_trend_data_by_id/?trend_id=${trendId}`
+          const response = await fetch(url);
 
-      const newMessage = {
-        sender : 'user',
-        text : `Trend Id Submitted ${trendId}`
-      };
-      setChatMessages(prev => [...prev, newMessage]);
-      setTrendId('');
+          if (!response.ok) {
+            const errorText = await response.text(); // Get error details
+            throw new Error(`Failed to fetch trends: ${errorText}`);
+          }
+
+          const data = await response.json();
+          let trendInfo = ``;
+          if (data){
+            trendInfo = `Trend name: ${data["trend_name"]}, Summary: ${data["summary"]}, Opportunity: ${data["opportunity"]}, Risk: ${data["risk"]}, Sentiment: ${data["sentiment"]}, Branding Strategy: ${data["branding_strategy"]}, Categories: ${data["categories"]}, Safety Categories: ${data["safety_categories"]}, Urls: ${data["urls"]}`;
+          }
+          setTrendId('');
+          return trendInfo
+        } catch (error) {
+          console.error('Error fetching trend:', error);
+          return 'Error fetching Trend'
+        }
+
+
+
+    };
+  const handleChatInput = async (user_msg) =>{
+    if (user_msg.trim()) {
+
+
+      try {
+        const res = await fetch(`http://localhost:8000/chat?msg=${encodeURIComponent(user_msg)}`);
+        const data = await res.json();
+        // console.log("Backend returned:", data);
+        setChatMessages(prev => [...prev, {sender: 'ai', text: data.response || "No response."}]);
+
+      } catch (error) {
+
+        console.error("Chat fetch error:",error);
+        setChatMessages(prev => [...prev, {sender: 'ai', text: 'Failed to reach backend'}]);return 'Failed to reach backend';
+      }
     }
-
+  }
 
 
 
@@ -121,14 +166,7 @@ const ChatAssistant = () => {
       <div className="chat-box">
         <div className="chat-header">
           AI Assistant
-          <div className='trend-input'>
-            <input type="text" 
-            placeholder='Paste trend-id here...' 
-            value={trendId}
-            onChange={(e) => setTrendId(e.target.value)}
-            />
-            <button className='trend-submit' onClick={handleTrendIdSubmit}>Send</button>
-          </div>
+
           <button className="clear-btn" onClick={clearChat}>Clear</button>
         </div>
 
@@ -142,36 +180,46 @@ const ChatAssistant = () => {
 
         <div className="chat-input-area">
           {attachedFile && (
-            <div className="file-preview">
-              <span className="file-name">{attachedFile.name}</span>
-              <button className="remove-file" onClick={() => setAttachedFile(null)}>×</button>
-            </div>
+              <div className="file-preview">
+                <span className="file-name">{attachedFile.name}</span>
+                <button className="remove-file" onClick={() => setAttachedFile(null)}>×</button>
+              </div>
           )}
           <label className="attach-button">
             <span className='tooltip'>Attach a file</span>
-            <FiPaperclip className='paperclip' size={20} />
+            <FiPaperclip className='paperclip' size={20}/>
             <input
-              type="file"
-              style={{ display: 'none' }}
-              onChange={(e) => {
-                if (e.target.files.length > 0) {
-                  setAttachedFile(e.target.files[0]);
-                }
-              }}
+                type="file"
+                style={{display: 'none'}}
+                onChange={(e) => {
+                  if (e.target.files.length > 0) {
+                    setAttachedFile(e.target.files[0]);
+                  }
+                }}
             />
           </label>
+
+
           <input
-            type="text"
-            value={chatInput}
-            onChange={(e) => setChatInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                e.preventDefault();
-                handleSendMessage();
-              }
-            }}
-            placeholder="Ask me anything..."
+              type="text"
+              value={chatInput}
+              onChange={(e) => setChatInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  handleSendMessage();
+                }
+              }}
+              placeholder="Ask me anything..."
           />
+          {/*<input*/}
+          {/*    type="text"*/}
+          {/*    className="trend-id-input"*/}
+          {/*    placeholder="Trend ID (optional)"*/}
+          {/*    value={trendId}*/}
+          {/*    onChange={(e) => setTrendId(e.target.value)}*/}
+          {/*/>*/}
+          <button onClick={handlePaste} className="paste-btn">Paste trend</button>
           <button onClick={handleSendMessage}>Send</button>
         </div>
       </div>

@@ -11,10 +11,10 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
 
 // state tracking for chatbox
   const [openChat,setOpenChat] = useState(false);
-  const [trends, setTrends] = useState([]); // State for trends
-  const [loading, setLoading] = useState(true); // State for loading
-  const [error, setError] = useState(null); // State for errors
-  const [currentPage, setCurrentPage] = useState(1); // Current page
+  const [trends, setTrends] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
   const trendsPerPage = 30; // Number of trends per page
   const [offset, setOffset] = useState(0);
   const [generalCategoryFilter, setGeneralCategoryFilter] = useState("");
@@ -207,20 +207,19 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
           {filteredTrends.map((trend, index) => (
               <TrendingCard
                   key={trend.trend_id}
-                  trend_id={trend.trend_id}  // Pass trend_id as trend_id
-                  trend_name={trend.trend_name}  // Pass trend_name as trend_name
-                  rating={trend.rating}  // Pass rating
-                  opportunity={trend.opportunity}  // Pass opportunity
-                  risk={trend.risk}  // Pass ris
-                  sentiment={trend.sentiment}  // Pass sentiment
-                  branding_strategy={trend.branding_strategy || ''}  // Pass branding strategy
-                  //general_impact={trend.general_impact || ''}
-                  categories={trend.categories}  // Directly pass categories (array)
-                  safety_categories={trend.safety_categories || []}  // Directly pass safety_categories (array)
-                  urls={trend.urls}  // Pass URLs
-                  created_at={trend.created_at}  // Pass created_at
-                  summary={trend.summary}  // Pass summary
-                  searchTerm={searchTerm}  // Pass searchTerm for highlighting
+                  trend_id={trend.trend_id}
+                  trend_name={trend.trend_name}
+                  rating={trend.rating}
+                  opportunity={trend.opportunity}
+                  risk={trend.risk}
+                  sentiment={trend.sentiment}
+                  branding_strategy={trend.branding_strategy || ''}
+                  categories={trend.categories}
+                  safety_categories={trend.safety_categories || []}
+                  urls={trend.urls}
+                  created_at={trend.created_at}
+                  summary={trend.summary}
+                  searchTerm={searchTerm}
               />
           ))}
         </div>

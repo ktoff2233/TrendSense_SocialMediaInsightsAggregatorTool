@@ -1,11 +1,27 @@
     import '../styles/TrendingCard.css';
     import '../styles/Modal.css';
+    import '../styles/Popup.css'
     import ReactMarkdown from 'react-markdown'
-    function Popup({ trend_name, opportunity, risk, urls = [], created_at, summary, branding_strategy, sentiment, trendId }) {
+    import React from "react";
+    function Popup({ trend_id,trend_name, opportunity, risk, urls = [], created_at, summary, branding_strategy, sentiment, trendId }) {
+        const handleCopyTrendId = () => {
+
+            navigator.clipboard.writeText(trend_id)
+                .then(() => {
+                    alert('Trend ID copied to clipboard!');
+                })
+                .catch((error) => {
+                    console.error('Failed to copy trend ID:', error);
+                });
+        };
+
         return (
             <>
                 <h2>{trend_name}</h2>
                 <p><strong>Analysis Date:</strong> {created_at}</p>
+                <button className="copy-trend-id-btn" onClick={handleCopyTrendId}>
+                    Copy Trend ID
+                </button>
                 <h4>Trend Summary: </h4>
                 <p>{summary}</p>
 

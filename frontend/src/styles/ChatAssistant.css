@@ -110,20 +110,36 @@
     background-color: #85df8b;
   }
   
-  .trend-submit {
-    padding: 4px 10px;
-    border: none;
-    border-radius: 4px;
-    background: transparent;
-    color: white;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-  .trend-submit:hover{
-    background-color: #85df8b;
-  }
-  
+  /*.trend-submit {*/
+  /*  padding: 4px 10px;*/
+  /*  border: none;*/
+  /*  border-radius: 4px;*/
+  /*  background: transparent;*/
+  /*  color: white;*/
+  /*  cursor: pointer;*/
+  /*  transition: background-color 0.3s ease;*/
+  /*}*/
+  /*.trend-submit:hover{*/
+  /*  background-color: #85df8b;*/
+  /*}*/
 
+.trend-input {
+  display: flex;
+  padding: 5px;
+  gap: 8px;
+}
+
+.trend-input input {
+  background: white;
+  transition: border 0.2s ease;
+  width: 10px;  /* Adjust width to fit with the rest of the input fields */
+}
+
+.trend-input input:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+  outline: none;
+}
   .chat-body {
     display: flex;
     flex-direction: column;
@@ -151,15 +167,17 @@
 
   .chat-input-area {
     display: flex;
-    padding: 20px;
+    padding: 10px;
     border-top: 1px solid #ddd;
+    gap: 8px;
   }
   
-  .chat-input-area input {
+  .chat-input-area input:not(.trend-id-input) {
     flex-grow: 1;
     padding: 10px 10px;
     border: 1px solid #ccc;
     border-radius: 5px;
+    width: calc(100% - 90px);
   }
   
   .chat-input-area button {
@@ -255,3 +273,26 @@
     visibility: visible;
     opacity: 1;
   }
+
+.paste-btn {
+  background-color: #28a745;
+  color: white;
+  padding: 8px 16px;
+  font-size: 14px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.paste-btn:hover {
+  background-color: #218838;
+}
+
+.paste-btn:focus {
+  outline: none;
+}
+
+.paste-btn:active {
+  background-color: #1e7e34;
+}

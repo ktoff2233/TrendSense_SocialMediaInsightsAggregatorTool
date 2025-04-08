@@ -34,12 +34,13 @@ export const TrendingCard = ({ trend_id, trend_name, rating, opportunity, risk, 
           <div className="card-header">
             <span> {created_at} </span>
             <h3>{highlightSearchTerm(trend_name)}</h3>
-            <div className="rating">
-              {[...Array(5)].map((_, i) => (
-                  <span key={i} className={i < rating ? 'star filled' : 'star'}>★</span>
-              ))}
-            </div>
+            {/*<div className="rating">*/}
+            {/*  {[...Array(5)].map((_, i) => (*/}
+            {/*      <span key={i} className={i < rating ? 'star filled' : 'star'}>★</span>*/}
+            {/*  ))}*/}
+            {/*</div>*/}
           </div>
+
           <div className="card-content">
             {/* Display multiple categories */}
             <div className="categories">
@@ -53,7 +54,9 @@ export const TrendingCard = ({ trend_id, trend_name, rating, opportunity, risk, 
                   <button key={index} className="safety-category">{safetyCat}</button>
               ))}
             </div>
+
           </div>
+
         </div>
 
 
@@ -61,7 +64,9 @@ export const TrendingCard = ({ trend_id, trend_name, rating, opportunity, risk, 
             <div className='modal'>
               <div className="overlay"></div>
               <div className='modal-content'>
+
                 <Popup
+                    trend_id={trend_id}
                     trend_name={trend_name}
                     opportunity={opportunity}
                     risk={risk}
@@ -73,6 +78,7 @@ export const TrendingCard = ({ trend_id, trend_name, rating, opportunity, risk, 
                     trendId={trendId}
                     //general_impact={general_impact}
                 />
+
                 <button className="close-modal" onClick={toggleModal}>×</button>
               </div>
             </div>

@@ -109,7 +109,6 @@ def get_trends(
                 "sentiment": trend[6],
                 "branding_strategy": trend[7],
                 "created_at": trend[8],
-                #"general_impact": trend[9],
                 "categories": trend[9].split(",") if trend[9] else [],
                 "safety_categories": trend[10].split(",") if trend[10] else [],
                 "urls": trend[11].split(",") if trend[11] else []
@@ -261,6 +260,31 @@ def get_trend_safety_categories(query_limit: int = 50,
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+@app.get("/get_trend_data_by_id")
+def get_trend(trend_id: int = 1,db: Session = Depends(get_db)):
+    try:
+
+        trend = get_trend_by_id(db, trend_id)
+        if trend:
+            trend_dict = {
+                "trend_id": trend[0],
+                "trend_name": trend[2],
+                "summary": trend[3],
+                "opportunity": trend[4],
+                "risk": trend[5],
+                "sentiment": trend[6],
+                "branding_strategy": trend[7],
+                "created_at": trend[8],
+                "categories": trend[9] if trend[9] else [],
+                "safety_categories": trend[10] if trend[10] else [],
+                "urls": trend[11] if trend[11] else []
+            }
+        else:
+            trend_dict = {}
+        return trend_dict
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 
 def get_post_range(time_period: str = Query("daily", description="Retrieve trends within the specified range")):
     # Define data range
@@ -315,6 +339,7 @@ def insert_twitter_data(trend_limit: int = 5, tweet_limit: int = 12, media_limit
                     if limit == 0: break
                     limit -= 1
                     analyse_content.append(entity)
+
             trendId, safetyCategories, generalCategories = generate_insert_ai_summary(analyse_content, 1, name=trend["name"])
 
             if not trendId:
@@ -326,7 +351,8 @@ def insert_twitter_data(trend_limit: int = 5, tweet_limit: int = 12, media_limit
                 insert_trend_category(next(get_db()), trendId, id)
             for safety_category in safetyCategories:
                 id = get_safety_category_id(next(get_db()), safety_category)
-                insert_trend_safety_category(next(get_db()), trendId, id)
+                with get_db_session as db:
+                    insert_trend_safety_category(next(get_db()), trendId, id)
             # Insert posts for trend into database
             for post in trend["posts"]:
                 insert_twitter_trend_data(
