@@ -109,6 +109,34 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
     setCurrentPage(1);
     setOffset(0);
   }, [generalCategoryFilter, safetyCategoryFilter]);
+
+  const [safetyCategories, setSafetyCategories] = useState([]);
+  const [trendCategories, settrendCategories] = useState([]);
+
+  useEffect(() => {
+    // Fetch data for safety categories
+    fetch('http://localhost:8000/get_trend_safety_categories?query_limit=103')
+      .then((res) => res.json())
+      .then((data) => {
+        const safetyData = data
+          .map((item) => item.safety_categories.split(',').map((cat) => cat.trim()))
+          .flat();
+        setSafetyCategories(safetyData);
+      })
+      .catch((error) => console.error('Error fetching safety categories:', error));
+
+    // Fetch data for non-safety categories
+    fetch('http://localhost:8000/get_trend_categories?query_limit=103')
+      .then((res) => res.json())
+      .then((data) => {
+        const nonSafetyData = data
+          .map((item) => item.categories.split(',').map((cat) => cat.trim()))
+          .flat();
+        settrendCategories(nonSafetyData);
+      })
+      .catch((error) => console.error('Error fetching non-safety categories:', error));
+  }, []);
+  
   return (
       <div className="dashboard">
         {socialMedia == null ? (<h1>Hi Group 20!</h1>) : (<h1>{socialMedia}</h1>)}
