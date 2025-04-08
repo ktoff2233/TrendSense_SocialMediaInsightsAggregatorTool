@@ -291,7 +291,17 @@ const BubbleChart = ({data, chartTitle}) => {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       <h2 style={{ textAlign: 'center' }}>{chartTitle} Bubble Chart</h2>
-      <svg ref={svgRef} width={600} height={600} />
+      <div
+        style={{
+          border: '2px solid #ccc', // Add a border
+          borderRadius: '10px', // Optional: rounded corners
+          padding: '10px', // Add padding inside the border
+          boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.1)', // Optional: shadow for better appearance
+          backgroundColor: '#f9f9f9', // Optional: background color
+        }}
+      >
+        <svg ref={svgRef} width={600} height={600} />
+      </div>
       <div ref={tooltipRef}></div>
     </div>
   );
