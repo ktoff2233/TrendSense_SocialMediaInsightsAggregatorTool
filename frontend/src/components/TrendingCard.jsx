@@ -32,7 +32,7 @@ export const TrendingCard = ({ trend_id, trend_name, rating, opportunity, risk, 
       <>
         <div className="trending-card" onClick={handleCardClick}>
           <div className="card-header">
-            <span>Global Trending</span>
+            <span> {created_at} </span>
             <h3>{highlightSearchTerm(trend_name)}</h3>
             <div className="rating">
               {[...Array(5)].map((_, i) => (
