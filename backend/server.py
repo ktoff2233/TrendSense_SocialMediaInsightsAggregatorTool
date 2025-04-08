@@ -28,7 +28,7 @@ local_storage = localStoragePy("TrendSense", "json")
 # Initialize AI Model and Twitter API
 ai_model = text_analysis.AIModel()
 
-origins = ["http://localhost:5175"]
+origins = ["http://localhost:5175", "*"]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
