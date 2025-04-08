@@ -43,7 +43,6 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
     "Other"
   ];
 
-  
    useEffect(() => {
     const fetchTrends = async () => {
       if (!socialMedia) {
@@ -140,7 +139,14 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
 
   return (
       <div className="dashboard">
-        {socialMedia == null ? (<h1>Hi Group 20!</h1>) : (<h1>{socialMedia}</h1>)}
+        {socialMedia == null ? (
+        <>
+          <h1>Top Trends Overview</h1>
+          <div className="top-trends-overview">
+        </div>
+      </>
+
+          ) : ( <> <h1>{socialMedia}</h1>
 
         <div className="trending-posts">
           <h2>Trending Posts</h2>
@@ -238,8 +244,10 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
         </div>
 
         {openChat && <ChatAssistant />}
-      </div>
-  );
-};
+        </>
+      )}
+    </div>
+ );
+}
 
 export default Dashboard;
