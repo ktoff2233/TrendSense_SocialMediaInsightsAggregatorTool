@@ -4,6 +4,7 @@ from typing import List
 from fastapi import FastAPI, HTTPException, Query, Depends
 from localStoragePy import localStoragePy
 from pydantic import BaseModel
+<<<<<<< HEAD
 from pydantic.dataclasses import dataclass
 from apscheduler.schedulers.background import BackgroundScheduler
 from fastapi.middleware.cors import CORSMiddleware
@@ -18,12 +19,38 @@ import text_analysis, chatbot
 from twitter import TwitterAPI
 from youtube import YouTubeAPI
 from tiktok import TikTokAPI
+=======
+from fastapi.middleware.cors import CORSMiddleware
+
+# Add the path to the large_language_models module
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), 'large_language_models')))
+# Import AIModel class
+import text_analysis                                        # VSCode
+
+# Add the path to the Scraping module
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), 'scraping')))
+# Import twitter API
+# from scraping.twitter import TwitterAPI                   # IntelliJ    
+from twitter import TwitterAPI                              # VSCode
+>>>>>>> testing
 
 # ---------------------------------------------------------------
 # Server Configuration
 # ---------------------------------------------------------------
 app = FastAPI()
+<<<<<<< HEAD
 local_storage = localStoragePy("TrendSense", "json")
+=======
+# Allow frontend to communicate with backend
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],  # Allow only frontend origin
+    allow_credentials=True,
+    allow_methods=["*"],  # Allow all HTTP methods
+    allow_headers=["*"],  # Allow all headers
+)
+>>>>>>> testing
 
 # Initialize AI Model and Twitter API
 ai_model = text_analysis.AIModel()
