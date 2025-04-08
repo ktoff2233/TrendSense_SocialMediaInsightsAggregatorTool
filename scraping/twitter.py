@@ -6,6 +6,7 @@ import json
 from typing import Any
 from dotenv import load_dotenv
 from datetime import datetime, timezone
+from pprint import pprint
 
 import helpers
 
@@ -271,6 +272,7 @@ class TwitterAPI:
         }
         trending_topics = self.get_trending_topics_by_WOEID(self.location)
         for trend in trending_topics[0]['trends']:
+            pprint(trend)
             if trend_limit == 0: break
             trend_limit -= 1
 
@@ -288,6 +290,7 @@ class TwitterAPI:
                     filtered_result = self.filter_relevant_tweet_data_specific_tweet(result, self.l_fields)
                     filtered_results.append(filtered_result)
                     trend["posts"] = filtered_results
+            else: trend["posts"] = []
 
             # Add trend with added posts to data dictionary
             if "trends" not in data:

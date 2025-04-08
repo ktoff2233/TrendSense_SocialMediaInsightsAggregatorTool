@@ -300,21 +300,22 @@ def extract_trend_data(aiSummaryList):
     return extracted_data
 
 
-def insert_twitter_data(trend_limit: int = 5, tweet_limit: int = 12):
+def insert_twitter_data(trend_limit: int = 5, tweet_limit: int = 12, media_limit: int = 2):
     try:
         twitter_api = TwitterAPI()
         # Return data from scraping side
         trends = twitter_api.get_trends(trend_limit, tweet_limit)
         for trend in trends["trends"]:
             # Summarising Top Trending Posts in the Trend
-            aiPrompt = ""
+            analyse_content = []
             for post in trend["posts"]:
-                aiPrompt += post["full_text"] + " "
-            analyse_content = [aiPrompt]
-            for media in trend["posts"]:
-                for entity in media["entities"]:
+                analyse_content.append(post["full_text"])
+                limit = media_limit
+                for entity in post["entities"]:
+                    if limit == 0: break
+                    limit -= 1
                     analyse_content.append(entity)
-            trendId, safetyCategories, generalCategories = generate_insert_ai_summary(analyse_content, 1)
+            trendId, safetyCategories, generalCategories = generate_insert_ai_summary(analyse_content, 1, name=trend["name"])
 
             if not trendId:
                 print("Failed to insert the trend.")
@@ -322,10 +323,10 @@ def insert_twitter_data(trend_limit: int = 5, tweet_limit: int = 12):
             insert_trend_url(next(get_db()), trendId, trend["url"])
             for category in generalCategories:
                 id = get_category_id(next(get_db()), category)
-                insert_trend_category(next(get_db()), trendId, id if id else 15)
+                insert_trend_category(next(get_db()), trendId, id)
             for safety_category in safetyCategories:
                 id = get_safety_category_id(next(get_db()), safety_category)
-                insert_trend_safety_category(next(get_db()), trendId, id if id else 14)
+                insert_trend_safety_category(next(get_db()), trendId, id)
             # Insert posts for trend into database
             for post in trend["posts"]:
                 insert_twitter_trend_data(
@@ -398,10 +399,10 @@ def insert_tiktok_data():
                 continue
             for category in generalCategories:
                 id = get_category_id(next(get_db()), category)
-                insert_trend_category(next(get_db()), trendId, id if id else 15)
+                insert_trend_category(next(get_db()), trendId, id)
             for safety_category in safetyCategories:
                 id = get_safety_category_id(next(get_db()), safety_category)
-                insert_trend_safety_category(next(get_db()), trendId, id if id else 14)
+                insert_trend_safety_category(next(get_db()), trendId, id)
             insert_trend_url(next(get_db()), trendId, video["url"])
             insert_tiktok_comments(next(get_db()), trendId, video["comments"])
             insert_tiktok_trend_data(next(get_db()),
@@ -420,10 +421,12 @@ def insert_tiktok_data():
         raise HTTPException(status_code=500, detail=str(e))
 
 
-def generate_insert_ai_summary(prompt, platform):
+def generate_insert_ai_summary(prompt, platform, name: str):
     aiSummary = ai_model.generate_content_analysis(prompt)
     dict_Data = extract_trend_data(aiSummary)
     trend_name = dict_Data.get("name", "")
+    if platform == 1:
+        trend_name = name
     safetyCategories = dict_Data.get("safety_categories", [])
     generalCategories = dict_Data.get("general_categories", [])
     opportunity = dict_Data.get("opportunities", "")
