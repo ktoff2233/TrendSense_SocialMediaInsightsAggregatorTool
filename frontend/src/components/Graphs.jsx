@@ -2,7 +2,7 @@ import '../styles/Graphs.css';
 import React, { useState, useEffect } from 'react';
 import BarChartPopup from './BarChartPopup.jsx';
 
-function Graphs({ labels = [], socialMedia = "Twitter", timePeriod = "weekly", dataType="Trending Posts", queryLimit=200, trendLimit=50}) {
+function Graphs({ label = "Graph", socialMedia = "Twitter", timePeriod = "weekly", dataType="Trending Posts", queryLimit=200, trendLimit=50}) {
   const [modal, setModal] = useState(false);
   const [selectedTrend, setSelectedTrend] = useState(null);
   const [trendData, setTrendData] = useState([]);
@@ -20,7 +20,7 @@ function Graphs({ labels = [], socialMedia = "Twitter", timePeriod = "weekly", d
 
   const handleCardClick = () => {
     toggleModal();
-    fetchTwitterTrendingPostsData();
+    //fetchTwitterTrendingPostsData();
   };
 
 
@@ -44,7 +44,7 @@ function Graphs({ labels = [], socialMedia = "Twitter", timePeriod = "weekly", d
       console.log(data)
 
       const summedData = data.map((trend) => {
-        const totalEngagement = trend.favourite_count + (trend.reply_count * 1.5) + (trend.retweet_count * 1.2) + (trend.tweet_post_volume * 1.3);
+        const totalEngagement = trend.favourite_count + (trend.reply_count * 1.5) + (trend.retweet_count * 1.2);
         return {
           trend_name: trend.tweet_name,
           totalEngagement
@@ -154,19 +154,18 @@ function Graphs({ labels = [], socialMedia = "Twitter", timePeriod = "weekly", d
 
   return (
       <>
-        <div className="graphs" onClick={handleCardClick}>
-          {labels.map((label, index) => (
-              <div key={index} className="graph-wrapper">
-                <h4 className="graph-title">{label}</h4>
-                <div className="graph"></div>
-              </div>
-          ))}
+        <div className="graphs">
+          <div className="graph-wrapper" onClick={handleCardClick}>
+            <h4 className="graph-title">{label}</h4>
+            <div className="graph"></div>
+          </div>
         </div>
 
-        {modal && (
+        {modal && trendData.length > 0 && (
             <div className="modal">
               <div className="overlay"></div>
               <div className="modal-content">
+              {error && <div className="error-message">Error: {error}</div>}
                 <BarChartPopup
                     trend_name={graphName}
                     data={trendData}

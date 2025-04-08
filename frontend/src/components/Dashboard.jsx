@@ -146,12 +146,25 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
         {/*  <StatCard title="Likes" value={12445} change={1020}></StatCard>*/}
         {/*  <StatCard title="Clicks" value={1800} change={100}></StatCard>*/}
         {/*</div>*/}
-        <Graphs labels={['Trending Posts', 'Trending Categories', 'Trending Safety Categories']}
+        <div className="graph-section">
+        <Graphs label={'Trending Posts'}
                 socialMedia={socialMedia}
                 dataType="Trending Posts"
                 queryLimit={queryLimit}
 
         />
+        <Graphs label={'Trending Categories'}
+                socialMedia={socialMedia}
+                dataType="Trending Posts"
+                queryLimit={queryLimit}
+
+        />
+        <Graphs label={'Trending Safety Categories'}
+                socialMedia={socialMedia}
+                dataType="Trending Posts"
+                queryLimit={queryLimit}
+
+        /></div>
         <div className="trending-cards">
           {filteredTrends.map((trend, index) => (
               <TrendingCard

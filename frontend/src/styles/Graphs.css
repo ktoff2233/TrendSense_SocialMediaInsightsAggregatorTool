@@ -1,11 +1,8 @@
 .graphs {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center; /* Center-align the graph spaces */
+  justify-content: center;
   align-items: flex-start;
-  width: 100%;
-  box-sizing: border-box;
-  margin-bottom: 40px; /* Add space below the graphs */
 }
 
 .graph-wrapper {
@@ -43,4 +40,11 @@
 .graph:hover {
   cursor: pointer;
   transform: scale(1.05); /* Add a hover effect */
+}
+.graph-section {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 30px;
 }
