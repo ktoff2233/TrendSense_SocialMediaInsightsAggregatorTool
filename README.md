@@ -33,8 +33,8 @@ Our team is made up of a mix of second and third-year students studying computer
 ## The Team
 
 ### The 3rd Years
-- [**Naum David Rosca**](https://gitlab.scss.tcd.ie/roscan) - *Team Co-Lead*
 - [**Taufiq Kazi**](https://gitlab.scss.tcd.ie/kazit) - *Team Co-Lead*
+- [**Naum David Rosca**](https://gitlab.scss.tcd.ie/roscan) - *Team Co-Lead*
 - [**Bianca Ivascu**](https://gitlab.scss.tcd.ie/ivascub) - *Frontend Lead*
 - [**Jason Qu**](https://gitlab.scss.tcd.ie/quja) - *Backend Lead*
 
