@@ -5,7 +5,6 @@ const BubbleChart = ({data, postData, chartTitle}) => {
   const svgRef = useRef();
   const tooltipRef = useRef();
     
-  console.log(postData, "postData in BubbleChart.jsx")
   useEffect(() => {
     if(!data || data.length === 0) return; // Check if data is available
 

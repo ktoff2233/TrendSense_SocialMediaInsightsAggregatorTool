@@ -29,32 +29,6 @@ function Graphs({
   const handleCardClick = () => {
     toggleModal();
   };
-
-  const fetchSafetyCategories = async () => {
-    let url = `http://localhost:8000/get_trend_by_safety_categories/?platform=${socialMedia}`;
-    fetch(url)
-        .then((res) => res.json())
-        .then((data) => {
-          const safetyData = data
-              .map((item) => item.safety_categories.split(',').map((cat) => cat.trim()))
-              .flat();
-          setTrendData(safetyData);
-        })
-        .catch((error) => console.error('Error fetching safety categories:', error));
-  };
-
-  const fetchCategories = async () => {
-    let url = `http://localhost:8000/get_trend_by_categories/?platform=${socialMedia}`;
-    fetch(url)
-        .then((res) => res.json())
-        .then((data) => {
-          const nonSafetyData = data
-              .map((item) => item.categories.split(',').map((cat) => cat.trim()))
-              .flat();
-          setTrendData(nonSafetyData);
-        })
-        .catch((error) => console.error('Error fetching non-safety categories:', error));
-  };
   
   const fetchTrendsData = async () => {
     setLoading(true);
@@ -66,39 +40,49 @@ function Graphs({
       if (!response.ok) throw new Error('Failed to fetch trends');
       const data = await response.json();
   
-      const categories = new Set();
-      const safetyCategories = new Set();
+      const categoriesSet = new Set();
+      const safetyCategoriesSet = new Set();
       const postsByCategory = {};
   
       data.forEach(trend => {
-        // Normalize categories and safety_categories
-        const trendCategories = Array.isArray(trend.categories) ? trend.categories : trend.categories.split(',').map(c => c.trim());
-        const trendSafetyCategories = Array.isArray(trend.safety_categories) ? trend.safety_categories : trend.safety_categories.split(',').map(c => c.trim());
+        const trendCategories = Array.isArray(trend.categories)
+          ? trend.categories
+          : trend.categories.split(',').map(c => c.trim());
+  
+        const trendSafetyCategories = Array.isArray(trend.safety_categories)
+          ? trend.safety_categories
+          : trend.safety_categories.split(',').map(c => c.trim());
   
         trendCategories.forEach(category => {
-          categories.add(category);
+          categoriesSet.add(category);
+          if (!postsByCategory[category]) postsByCategory[category] = [];
   
-          if (!postsByCategory[category]) {
-            postsByCategory[category] = [];
-          }
-  
-          // Simulated post placeholder (you might replace this with actual posts if available)
-          const mockPost = {
+          postsByCategory[category].push({
             trend_name: trend.trend_name,
             summary: trend.summary,
-            favorite_count: Math.floor(Math.random() * 1000), // Example metric
+            favorite_count: Math.floor(Math.random() * 1000),
             urls: trend.urls
-          };
-  
-          postsByCategory[category].push(mockPost);
+          });
         });
   
-        trendSafetyCategories.forEach(safetyCategory => {
-          safetyCategories.add(safetyCategory);
+        trendSafetyCategories.forEach(safety => {
+          safetyCategoriesSet.add(safety);
+          if (!postsByCategory[safety]) postsByCategory[safety] = [];
+  
+          postsByCategory[safety].push({
+            trend_name: trend.trend_name,
+            summary: trend.summary,
+            favorite_count: Math.floor(Math.random() * 1000),
+            urls: trend.urls
+          });
         });
       });
   
-      // Sort and slice top 5 posts for each category
+      // Only use the right set based on the current chart type
+      const categoriesToUse = dataType === "Safety Categories"
+        ? [...safetyCategoriesSet]
+        : [...categoriesSet];
+  
       const topPostsByCategory = {};
       Object.entries(postsByCategory).forEach(([category, posts]) => {
         topPostsByCategory[category] = posts
@@ -106,7 +90,7 @@ function Graphs({
           .slice(0, 5);
       });
   
-      setTrendData([...categories]);
+      setTrendData(categoriesToUse);
       setPostData(topPostsByCategory);
     } catch (error) {
       console.error('Error fetching trend data:', error);
@@ -114,8 +98,8 @@ function Graphs({
     } finally {
       setLoading(false);
     }
-  };  
-
+  };
+  
   const fetchTwitterTrendingPostsData = async () => {
     setLoading(true);
     setError(null);
@@ -206,22 +190,20 @@ function Graphs({
   useEffect(() => {
     setTrendData([]);
     setPostData([]);
+  
     if (modal) {
-      fetchTrendsData();
-      setTrendData([]);
-      if (socialMedia === 'Twitter' && dataType === "Trending Posts") {
+      if (dataType === "Safety Categories" || dataType === "Categories") {
+        // Unified call for both safety and non-safety categories
+        fetchTrendsData();
+      } else if (socialMedia === 'Twitter' && dataType === "Trending Posts") {
         fetchTwitterTrendingPostsData();
       } else if (socialMedia === 'YouTube' && dataType === "Trending Posts") {
         fetchYouTubeData();
       } else if (socialMedia === 'TikTok' && dataType === "Trending Posts") {
         fetchTikTokData();
-      }else if (dataType === "Safety Categories") {
-        fetchSafetyCategories()
-      } else if (dataType === "Categories") {
-        fetchCategories();
       }
     }
-  }, [modal, timePeriod, socialMedia, dataType]);
+  }, [modal, timePeriod, socialMedia, dataType]);  
 
   return (
     <>
