@@ -92,7 +92,7 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
       const fetchPromises = platforms.map(async (plat) => {
         let url = `http://localhost:8000/get_trends/?platform=${plat}`;
         if (timePeriod) url += `&time_period=${timePeriod}`;
-        url += `&query_limit=5`;
+        url += `&query_limit=10`;
         url += `&offset=${offset}`;
         if (generalCategoryFilter) {
           url += `&category_filter=${encodeURIComponent(generalCategoryFilter)}`;
@@ -205,39 +205,62 @@ const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLim
                   ))}
                 </select>
               </div>
+              <div className="graph-section">
+                <Graph label={'Trending Posts'}
+                       socialMedia={socialMedia}
+                       dataType="Trending Posts"
+                       queryLimit={queryLimit}
 
-                {Object.keys(groupedTrends).map((platform) => (
 
-                      <div key={platform}>
-                        <h3>{platform}</h3> {/* Display the platform name */}
-                        <div className="trending-cards">
-                          {groupedTrends[platform].map((trend) => (
-                              <TrendingCard
-                                  key={trend.trend_id}
-                                  trend_id={trend.trend_id}
-                                  trend_name={trend.trend_name}
-                                  rating={trend.rating}
-                                  opportunity={trend.opportunity}
-                                  risk={trend.risk}
-                                  sentiment={trend.sentiment}
-                                  branding_strategy={trend.branding_strategy || ''}
-                                  categories={trend.categories}
-                                  safety_categories={trend.safety_categories || []}
-                                  urls={trend.urls}
-                                  created_at={trend.created_at}
-                                  summary={trend.summary}
-                                  searchTerm={searchTerm}
-                              />
-                          ))}
-                        </div>
-                      </div>
+                />
+                <Graph label={'Trending Categories'}
+                       socialMedia={socialMedia}
+                       dataType="Categories"
+                       queryLimit={queryLimit}
+                       chartTitle="Trending Categories"
 
+
+                />
+                <Graph label={'Trending Safety Categories'}
+                       socialMedia={socialMedia}
+                       dataType="Safety Categories"
+                       queryLimit={queryLimit}
+                       chartTitle="Safety Categories"
+                />
+
+              </div>
+              {Object.keys(groupedTrends).map((platform) => (
+
+                  <div key={platform}>
+                    <h3>{platform}</h3> {/* Display the platform name */}
+                    <div className="trending-cards">
+                      {groupedTrends[platform].map((trend) => (
+                          <TrendingCard
+                              key={trend.trend_id}
+                              trend_id={trend.trend_id}
+                              trend_name={trend.trend_name}
+                              rating={trend.rating}
+                              opportunity={trend.opportunity}
+                              risk={trend.risk}
+                              sentiment={trend.sentiment}
+                              branding_strategy={trend.branding_strategy || ''}
+                              categories={trend.categories}
+                              safety_categories={trend.safety_categories || []}
+                              urls={trend.urls}
+                              created_at={trend.created_at}
+                              summary={trend.summary}
+                              searchTerm={searchTerm}
+                          />
                       ))}
+                    </div>
+                  </div>
+
+              ))}
 
 
-                  </>
+            </>
 
-                  ) : (<> <h1>{socialMedia}</h1>
+        ) : (<> <h1>{socialMedia}</h1>
 
               <div className="trending-posts">
                 <h2>Trending Posts</h2>

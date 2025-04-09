@@ -9,7 +9,7 @@ function Graphs({
   timePeriod = "weekly",
   dataType = "Trending Posts",
   queryLimit = 200,
-  trendLimit = 50,
+  trendLimit = 10,
   bubbleData = null,
   chartTitle = null
 }) {
