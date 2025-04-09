@@ -60,22 +60,29 @@ class AIModel:
         for prompt in prompts:
             contents.parts.insert(0, types.Part(text=prompt))
             # Can't support grounding and response schema
-            response = self.client.models.generate_content(
-                model="models/gemini-2.0-flash",
-                contents=contents,
-                config=types.GenerateContentConfig(
-                    system_instruction=self.system_instruction,
-                    max_output_tokens = self.model_max_tokens,
-                    temperature = self.temperature,
-                    top_p = self.top_p,
-                    top_k = self.top_k,
-                    #tools=[types.Tool(google_search=types.GoogleSearch())],
-                    response_modalities=["TEXT"],
-                    response_mime_type="application/json",
-                    response_schema=prompts[prompt]
-                )
-            )
-            responses.append(json.loads(response.text))
+            retry = True
+            while retry:
+                try:
+                    response = self.client.models.generate_content(
+                        model="models/gemini-2.0-flash",
+                        contents=contents,
+                        config=types.GenerateContentConfig(
+                            system_instruction=self.system_instruction,
+                            max_output_tokens = self.model_max_tokens,
+                            temperature = self.temperature,
+                            top_p = self.top_p,
+                            top_k = self.top_k,
+                            #tools=[types.Tool(google_search=types.GoogleSearch())],
+                            response_modalities=["TEXT"],
+                            response_mime_type="application/json",
+                            response_schema=prompts[prompt]
+                        )
+                    )
+                    retry = False
+                    responses.append(json.loads(response.text))
+                except Exception as e:
+                    print(e)
+                    time.sleep(35)
             contents.parts.remove(types.Part(text=prompt))
         
         if log:

@@ -377,8 +377,8 @@ def insert_youtube_data(limit: int = 15):
         for videoId in yt_api.trending_video_ids:
             video = yt_api.get_video_data(videoId)
             # 1-hour video limit
-            if video["length_secs"] > 3600:
-                print("Skipped video, too long (>1hr)")
+            if video["length_secs"] > 1800:
+                print("Skipped video, too long (>30mins)")
                 continue
             prompts = [video["keywords"], video["url"]]
             trendId, safetyCategories, generalCategories = generate_insert_ai_summary(prompt=prompts, platform=2)
@@ -447,11 +447,11 @@ def insert_tiktok_data():
         raise HTTPException(status_code=500, detail=str(e))
 
 
-def generate_insert_ai_summary(prompt, platform, name: str):
+def generate_insert_ai_summary(prompt, platform, name: str = ""):
     aiSummary = ai_model.generate_content_analysis(prompt)
     dict_Data = extract_trend_data(aiSummary)
     trend_name = dict_Data.get("name", "")
-    if platform == 1:
+    if name != "":
         trend_name = name
     safetyCategories = dict_Data.get("safety_categories", [])
     generalCategories = dict_Data.get("general_categories", [])
@@ -469,7 +469,6 @@ def generate_insert_ai_summary(prompt, platform, name: str):
                                                sentiment=sentiment,
                                                branding_strategy=brandingStrategy)
     return trend_id, safetyCategories, generalCategories
-
 
 # ---------------------------------------------------------------
 # Scheduler Configuration
