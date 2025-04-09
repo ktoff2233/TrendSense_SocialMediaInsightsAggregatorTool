@@ -183,7 +183,7 @@ const BubbleChart = ({data, postData, chartTitle}) => {
           .enter()
           .append('text')
           .attr('class', 'inner')
-          .text(t => t.summary) // 👈 Display summary
+          .text(t => t.trend_name) // 👈 Display summary
           .attr('text-anchor', 'middle')
           .attr('alignment-baseline', 'middle')
           .attr('font-size', '8px')

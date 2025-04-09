@@ -9,7 +9,7 @@ function Graphs({
   timePeriod = "weekly",
   dataType = "Trending Posts",
   queryLimit = 200,
-  trendLimit = 20,
+  trendLimit = 10,
   chartTitle = null
 }) {
   const [modal, setModal] = useState(false);

@@ -14,9 +14,10 @@ from dotenv import load_dotenv
 from urllib.parse import quote_plus
 # password = ""
 # encoded_password = quote_plus(password)
+import random
 load_dotenv()
 
-DATABASE_URL = os.environ.get("DATABASE_URL_NEWEST")
+DATABASE_URL = os.environ.get("DATABASE_URL_Final")
 
 engine = create_engine(DATABASE_URL,
                        pool_size=15,
@@ -777,3 +778,5 @@ def get_tweet_volume_by_trend_id(db: Session, trend_id: int) -> int:
 # print(get_trends_by_platform_date(next(get_db()),start_date,end_date,"Twitter",30,0,"News","Adult & Explicit Sexual Content"))
 # with get_db_session() as db:
 #     print(get_trend_by_id(db, 1))
+
+d
