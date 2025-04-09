@@ -15,6 +15,7 @@ from urllib.parse import quote_plus
 # password = ""
 # encoded_password = quote_plus(password)
 load_dotenv()
+
 DATABASE_URL = os.environ.get("DATABASE_URL_NEWEST")
 
 engine = create_engine(DATABASE_URL,

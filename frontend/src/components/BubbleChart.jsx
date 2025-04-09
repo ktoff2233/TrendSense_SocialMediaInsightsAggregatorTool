@@ -1,11 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import * as d3 from 'd3';
 
-const BubbleChart = ({data, chartTitle}) => {
+const BubbleChart = ({data, postData, chartTitle}) => {
   const svgRef = useRef();
   const tooltipRef = useRef();
     
-
   useEffect(() => {
     if(!data || data.length === 0) return; // Check if data is available
 
@@ -113,128 +112,106 @@ const BubbleChart = ({data, chartTitle}) => {
       .style('font-size', '12px')
       .style('pointer-events', 'none');
 
-    // Click Effect to Expand Bubble to Show Trends within
-    node.on('click', (event, d) => {
-      // Clear any existing expanded bubble group
-      svg.selectAll('.expanded-bubble').remove();
+      node.on('click', (event, d) => {
+        svg.selectAll('.expanded-bubble').remove();
+        d3.select(event.target).style('visibility', 'hidden');
+        label.style('visibility', 'hidden');
+      
+        const expandedBubble = svg.append('g')
+          .attr('class', 'expanded-bubble');
+      
+        const categoryColor = watercolorColors[bubbles.indexOf(d) % watercolorColors.length];
+        const brighterColor = d3.color(categoryColor).brighter(1);
+      
+        const expandedRadius = radiusScale(d.value) * 3;
+        const centerX = width / 2;
+        const centerY = height / 2;
+      
+        d3.select(event.target)
+          .attr('fill', brighterColor);
+      
+        // 🔁 Use actual postData
+        const categoryKey = d.category || d.data?.category || d.name; // use appropriate key
+        const placeholderTrends = postData[categoryKey] || [];
 
-      // Hide the clicked bubble
-      d3.select(event.target).style('visibility', 'hidden');
-
-      // Hide all labels
-      label.style('visibility', 'hidden');
-
-      // Create a group for the expanded bubble
-      const expandedBubble = svg.append('g')
-        .attr('class', 'expanded-bubble');
-
-      // Add a lighter shade to the clicked bubble
-      d3.select(event.target)
-        .attr('fill', d3.color(watercolorColors[bubbles.indexOf(d) % watercolorColors.length]).brighter(1));
-
-      // Placeholder trends within the clicked bubble
-      const placeholderTrends = [
-        { name: 'Trend 1', value: 30 },
-        { name: 'Trend 2', value: 20 },
-        { name: 'Trend 3', value: 15 },
-        { name: 'Trend 4', value: 10 },
-        { name: 'Trend 5', value: 5 }
-      ];
-
-      // Scale for inner bubbles
-      const innerRadiusScale = d3.scaleSqrt()
-        .domain([0, d3.max(placeholderTrends, t => t.value)])
-        .range([5, radiusScale(d.value) / 2]); // Inner bubbles fit inside expanded bubble
-
-      // Move other bubbles out of the way
-      const expandedRadius = radiusScale(d.value) * 3; // Expanded size for the clicked bubble
-      const centerX = width / 2;
-      const centerY = height / 2;
-
-      simulation
-        .force('x', d3.forceX(b => (b === d ? centerX : b.x > centerX ? centerX + expandedRadius : centerX - expandedRadius)).strength(0.5))
-        .force('y', d3.forceY(b => (b === d ? centerY : b.y > centerY ? centerY + expandedRadius : centerY - expandedRadius)).strength(0.5))
-        .alpha(1)
-        .restart();
-
-      // Add the expanded bubble as a large circle
-      expandedBubble.append('circle')
-        .attr('cx', centerX)
-        .attr('cy', centerY)
-        .attr('r', expandedRadius)
-        .attr('fill', d3.color(watercolorColors[bubbles.indexOf(d) % watercolorColors.length]).brighter(1))
-        .attr('stroke', '#333')
-        .attr('stroke-width', 1.5)
-        .style('opacity', 0.5);
-
-      // Force simulation for inner bubbles
-      const innerSimulation = d3.forceSimulation(placeholderTrends)
-        .force('charge', d3.forceManyBody().strength(5))
-        .force('center', d3.forceCenter(centerX, centerY))
-        .force('collision', d3.forceCollide(t => innerRadiusScale(t.value) + 2))
-        .on('tick', () => {
-          innerNode
-      .attr('cx', t => t.x)
-      .attr('cy', t => t.y);
-
-          innerLabel
-      .attr('x', t => t.x)
-      .attr('y', t => t.y);
-        });
-
-      // Add inner bubbles for trends
-      const innerNode = expandedBubble.selectAll('circle.inner')
-        .data(placeholderTrends)
-        .enter()
-        .append('circle')
-        .attr('class', 'inner')
-        .attr('r', t => innerRadiusScale(t.value))
-        .attr('fill', (t, i) => watercolorColors[i % watercolorColors.length])
-        .attr('stroke', '#333')
-        .attr('stroke-width', 1.5)
-        .style('opacity', 0.8);
-
-      // Add labels for inner bubbles
-      const innerLabel = expandedBubble.selectAll('text.inner')
-        .data(placeholderTrends)
-        .enter()
-        .append('text')
-        .attr('class', 'inner')
-        .text(t => t.name)
-        .attr('text-anchor', 'middle')
-        .attr('alignment-baseline', 'middle')
-        .attr('font-size', '10px')
-        .style('pointer-events', 'none')
-        .style('fill', '#000');
-
-      // Add a close button to return to the original view
-      expandedBubble.append('text')
-        .attr('x', centerX)
-        .attr('y', centerY + expandedRadius + 20)
-        .attr('text-anchor', 'middle')
-        .attr('font-size', '16px')
-        .attr('fill', '#ff0000')
-        .style('cursor', 'pointer')
-        .text('Close')
-        .on('click', () => {
-          expandedBubble.remove(); // Remove the expanded bubble group
-          d3.select(event.target)
-      .attr('fill', watercolorColors[bubbles.indexOf(d) % watercolorColors.length]); // Reset color
-
-          // Reset simulation forces
-          simulation
-      .force('x', d3.forceX(width / 2).strength(0.05))
-      .force('y', d3.forceY(height / 2).strength(0.05))
-      .alpha(1)
-      .restart();
-
-          // Show the clicked bubble again
-          d3.select(event.target).style('visibility', 'visible');
-
-          // Show all labels again
-          label.style('visibility', 'visible');
-        });
-    });
+      
+        const innerRadiusScale = d3.scaleSqrt()
+          .domain([0, d3.max(placeholderTrends, t => t.favorite_count)])
+          .range([5, radiusScale(d.value) / 2]);
+      
+        simulation
+          .force('x', d3.forceX(b => (b === d ? centerX : b.x > centerX ? centerX + expandedRadius : centerX - expandedRadius)).strength(0.5))
+          .force('y', d3.forceY(b => (b === d ? centerY : b.y > centerY ? centerY + expandedRadius : centerY - expandedRadius)).strength(0.5))
+          .alpha(1)
+          .restart();
+      
+        expandedBubble.append('circle')
+          .attr('cx', centerX)
+          .attr('cy', centerY)
+          .attr('r', expandedRadius)
+          .attr('fill', brighterColor)
+          .attr('stroke', '#333')
+          .attr('stroke-width', 1.5)
+          .style('opacity', 0.5);
+      
+        const innerSimulation = d3.forceSimulation(placeholderTrends)
+          .force('charge', d3.forceManyBody().strength(5))
+          .force('center', d3.forceCenter(centerX, centerY))
+          .force('collision', d3.forceCollide(t => innerRadiusScale(t.favorite_count) + 2))
+          .on('tick', () => {
+            innerNode
+              .attr('cx', t => t.x)
+              .attr('cy', t => t.y);
+            innerLabel
+              .attr('x', t => t.x)
+              .attr('y', t => t.y);
+          });
+      
+        const innerNode = expandedBubble.selectAll('circle.inner')
+          .data(placeholderTrends)
+          .enter()
+          .append('circle')
+          .attr('class', 'inner')
+          .attr('r', t => innerRadiusScale(t.favorite_count))
+          .attr('fill', (t, i) => watercolorColors[i % watercolorColors.length])
+          .attr('stroke', '#333')
+          .attr('stroke-width', 1.5)
+          .style('opacity', 0.8);
+      
+        const innerLabel = expandedBubble.selectAll('text.inner')
+          .data(placeholderTrends)
+          .enter()
+          .append('text')
+          .attr('class', 'inner')
+          .text(t => t.summary) // 👈 Display summary
+          .attr('text-anchor', 'middle')
+          .attr('alignment-baseline', 'middle')
+          .attr('font-size', '8px')
+          .style('pointer-events', 'none')
+          .style('fill', '#000');
+      
+        expandedBubble.append('text')
+          .attr('x', centerX)
+          .attr('y', centerY + expandedRadius + 20)
+          .attr('text-anchor', 'middle')
+          .attr('font-size', '16px')
+          .attr('fill', '#ff0000')
+          .style('cursor', 'pointer')
+          .text('Close')
+          .on('click', () => {
+            expandedBubble.remove();
+            d3.select(event.target)
+              .attr('fill', categoryColor);
+            simulation
+              .force('x', d3.forceX(width / 2).strength(0.05))
+              .force('y', d3.forceY(height / 2).strength(0.05))
+              .alpha(1)
+              .restart();
+            d3.select(event.target).style('visibility', 'visible');
+            label.style('visibility', 'visible');
+          });
+      });
+      
     // Animation Effect
     node.transition()
       .duration(1000)
