@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { FiPaperclip } from 'react-icons/fi';
 import '../styles/ChatAssistant.css';
 import ReactMarkdown from 'react-markdown'
@@ -10,6 +10,15 @@ const ChatAssistant = () => {
   const [chatMessages, setChatMessages] = useState([]);
   const [attachedFile, setAttachedFile] = useState(null);
   const [trendId, setTrendId] = useState('');
+
+  // chat now autoscrolls to the bottom when input or response is long 
+  useEffect(() => {
+    const chatBody = document.querySelector('.chat-body');
+    if (chatBody) {
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+  }, [chatMessages]);
+  
 
   const handleMouseDown = (e, direction) => {
     const wrapper = chatWrapperRef.current;
