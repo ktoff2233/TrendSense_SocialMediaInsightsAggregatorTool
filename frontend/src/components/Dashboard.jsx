@@ -1,9 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 
 import TrendingCard from './TrendingCard';
 import '../styles/Dashboard.css';
 // do not import react router dom, it breaks everything
-import StatCard from './StatCard';
 import ChatAssistant from './ChatAssistant';
 import Graph from "./Graphs.jsx";
 
