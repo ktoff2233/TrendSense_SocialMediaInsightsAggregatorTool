@@ -263,7 +263,6 @@ def get_trend_safety_categories(query_limit: int = 50,
 @app.get("/get_trend_data_by_id")
 def get_trend(trend_id: int = 1,db: Session = Depends(get_db)):
     try:
-
         trend = get_trend_by_id(db, trend_id)
         if trend:
             trend_dict = {
@@ -347,12 +346,13 @@ def insert_twitter_data(trend_limit: int = 5, tweet_limit: int = 12, media_limit
                 continue
             insert_trend_url(next(get_db()), trendId, trend["url"])
             for category in generalCategories:
-                id = get_category_id(next(get_db()), category)
-                insert_trend_category(next(get_db()), trendId, id)
+                gen_cat_id = get_category_id(next(get_db()), category)
+                with get_db_session() as db:
+                    insert_trend_category(db, trendId, gen_cat_id)
             for safety_category in safetyCategories:
-                id = get_safety_category_id(next(get_db()), safety_category)
-                with get_db_session as db:
-                    insert_trend_safety_category(next(get_db()), trendId, id)
+                safe_cat_id = get_safety_category_id(next(get_db()), safety_category)
+                with get_db_session() as db:
+                    insert_trend_safety_category(db, trendId, safe_cat_id)
             # Insert posts for trend into database
             for post in trend["posts"]:
                 insert_twitter_trend_data(
@@ -376,7 +376,7 @@ def insert_youtube_data(limit: int = 15):
         yt_api.download_trending_videos_data()
         for videoId in yt_api.trending_video_ids:
             video = yt_api.get_video_data(videoId)
-            # 1-hour video limit
+            # 30min video limit
             if video["length_secs"] > 1800:
                 print("Skipped video, too long (>30mins)")
                 continue
@@ -387,15 +387,11 @@ def insert_youtube_data(limit: int = 15):
                 continue
             insert_trend_url(next(get_db()), trendId, video["url"])
             for gen_category in generalCategories:
-                gen_id = get_category_id(next(get_db()), gen_category)
-                if not gen_id:
-                    continue
-                insert_trend_category(next(get_db()), trendId, gen_id)
+                gen_cat_id = get_category_id(next(get_db()), gen_category)
+                insert_trend_category(next(get_db()), trendId, gen_cat_id)
             for safety_category in safetyCategories:
-                saf_id = get_safety_category_id(next(get_db()), safety_category)
-                if not saf_id:
-                    continue
-                insert_trend_safety_category(next(get_db()), trendId, saf_id)
+                safe_cat_id = get_safety_category_id(next(get_db()), safety_category)
+                insert_trend_safety_category(next(get_db()), trendId, safe_cat_id)
             insert_youtube_trend_data(next(get_db()),
                                       trend_id=trendId,
                                       title=video["title"],
@@ -424,11 +420,11 @@ def insert_tiktok_data():
                 print("Failed to insert the trend.")
                 continue
             for category in generalCategories:
-                id = get_category_id(next(get_db()), category)
-                insert_trend_category(next(get_db()), trendId, id)
+                gen_cat_id = get_category_id(next(get_db()), category)
+                insert_trend_category(next(get_db()), trendId, gen_cat_id)
             for safety_category in safetyCategories:
-                id = get_safety_category_id(next(get_db()), safety_category)
-                insert_trend_safety_category(next(get_db()), trendId, id)
+                safe_cat_id = get_safety_category_id(next(get_db()), safety_category)
+                insert_trend_safety_category(next(get_db()), trendId, safe_cat_id)
             insert_trend_url(next(get_db()), trendId, video["url"])
             insert_tiktok_comments(next(get_db()), trendId, video["comments"])
             insert_tiktok_trend_data(next(get_db()),
