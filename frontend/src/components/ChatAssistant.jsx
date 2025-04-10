@@ -10,12 +10,17 @@ const ChatAssistant = () => {
   const [chatMessages, setChatMessages] = useState([]);
   const [attachedFile, setAttachedFile] = useState(null);
   const [trendId, setTrendId] = useState('');
+  const [loading, setLoading] = useState(false);
+
 
   // chat now autoscrolls to the bottom when input or response is long 
   useEffect(() => {
     const chatBody = document.querySelector('.chat-body');
     if (chatBody) {
-      chatBody.scrollTop = chatBody.scrollHeight;
+      chatBody.scrollTo({
+        top: chatBody.scrollHeight,
+        behavior: 'smooth',
+      });
     }
   }, [chatMessages]);
   
@@ -147,7 +152,7 @@ const ChatAssistant = () => {
     };
   const handleChatInput = async (user_msg) =>{
     if (user_msg.trim()) {
-
+      setLoading(true); // start loading
 
       try {
         const res = await fetch(`http://localhost:8000/chat?msg=${encodeURIComponent(user_msg)}`);
@@ -159,6 +164,8 @@ const ChatAssistant = () => {
 
         console.error("Chat fetch error:",error);
         setChatMessages(prev => [...prev, {sender: 'ai', text: 'Failed to reach backend'}]);return 'Failed to reach backend';
+      } finally{
+        setLoading(false)
       }
     }
   }
