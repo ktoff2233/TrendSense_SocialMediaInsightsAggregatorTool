@@ -3,8 +3,7 @@ import '../styles/TrendingCard.css';
 import '../styles/Modal.css';
 import Popup from './Popup';
 
-//import {generateLinearEasing} from "framer-motion";
-export const TrendingCard = ({ trend_id, trend_name, rating, opportunity, risk, searchTerm, sentiment, branding_strategy,categories, safety_categories = [], urls=[], created_at, summary}) => {
+export const TrendingCard = ({ trend_id, trend_name, opportunity, risk, searchTerm, sentiment, branding_strategy,categories, safety_categories = [], urls=[], created_at, summary}) => {
 
   // Function to highlight the search term in the title
   const highlightSearchTerm = (text) => {
@@ -34,11 +33,6 @@ export const TrendingCard = ({ trend_id, trend_name, rating, opportunity, risk, 
           <div className="card-header">
             <span> {created_at} </span>
             <h3>{highlightSearchTerm(trend_name)}</h3>
-            {/*<div className="rating">*/}
-            {/*  {[...Array(5)].map((_, i) => (*/}
-            {/*      <span key={i} className={i < rating ? 'star filled' : 'star'}>★</span>*/}
-            {/*  ))}*/}
-            {/*</div>*/}
           </div>
 
           <div className="card-content">

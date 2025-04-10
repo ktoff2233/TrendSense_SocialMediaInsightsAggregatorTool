@@ -8,6 +8,7 @@ import youtubeIcon from '../images/youtube-icon.png';
 
 
 const Sidebar = () => {
+
   const socialMedias = [
     { name: 'Twitter', icon: twitterIcon },
     { name: 'TikTok', icon: tiktokIcon },
@@ -16,6 +17,7 @@ const Sidebar = () => {
 
   return (
     <aside className="sidebar">
+      {/* logo homepage button */}
       <div className="logo">
         <NavLink to='/'><img src={logo} alt="TrendSenseLogo" /></NavLink>
       </div>
@@ -31,7 +33,7 @@ const Sidebar = () => {
           ))
           }
         </div>
-        {/* Add More*/}
+        {/* Add More Sidebar buttons*/}
       </nav>
     </aside>
   )

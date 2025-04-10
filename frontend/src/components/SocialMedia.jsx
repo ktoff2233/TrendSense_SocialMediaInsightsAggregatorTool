@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import Sidebar from './Sidebar';
 import Header from './Header';
 import Dashboard from './Dashboard';
 import {useParams} from 'react-router-dom';
@@ -15,6 +14,7 @@ function SocialMedia() {
     const [timePeriod, setTimePeriod] = useState("daily");
     const queryLimit = "50";
     const offset = "0";
+    
   return (
     <div className='app'>
         <main>
