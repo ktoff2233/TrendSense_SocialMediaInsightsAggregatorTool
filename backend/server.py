@@ -322,6 +322,15 @@ def extract_trend_data(aiSummaryList):
 
     return extracted_data
 
+def insert_categories(trend_id: int, safety_categories: list, general_categories: list):
+    for gen_category in general_categories:
+        gen_cat_id = get_category_id(next(get_db()), gen_category)
+        with get_db_session() as db:
+            insert_trend_category(db, trend_id, gen_cat_id)
+    for safety_category in safety_categories:
+        safe_cat_id = get_safety_category_id(next(get_db()), safety_category)
+        with get_db_session() as db:
+            insert_trend_safety_category(db, trend_id, safe_cat_id)
 
 def insert_twitter_data(trend_limit: int = 5, tweet_limit: int = 12, media_limit: int = 2):
     try:
@@ -339,32 +348,25 @@ def insert_twitter_data(trend_limit: int = 5, tweet_limit: int = 12, media_limit
                     limit -= 1
                     analyse_content.append(entity)
 
-            trendId, safetyCategories, generalCategories = generate_insert_ai_summary(analyse_content, 1, name=trend["name"])
+            trend_id, safety_categories, general_categories = generate_insert_ai_summary(analyse_content, 1, name=trend["name"])
 
-            if not trendId:
+            if not trend_id:
                 print("Failed to insert the trend.")
                 continue
-            insert_trend_url(next(get_db()), trendId, trend["url"])
-            for category in generalCategories:
-                gen_cat_id = get_category_id(next(get_db()), category)
-                with get_db_session() as db:
-                    insert_trend_category(db, trendId, gen_cat_id)
-            for safety_category in safetyCategories:
-                safe_cat_id = get_safety_category_id(next(get_db()), safety_category)
-                with get_db_session() as db:
-                    insert_trend_safety_category(db, trendId, safe_cat_id)
+            insert_trend_url(next(get_db()), trend_id, trend["url"])
+            insert_categories(trend_id, safety_categories, general_categories)
             # Insert posts for trend into database
             for post in trend["posts"]:
                 insert_twitter_trend_data(
                     next(get_db()),
-                    trend_id=trendId,
+                    trend_id=trend_id,
                     tweet_name=trend["name"],
                     favourite_count=post["favorite_count"],
                     reply_count=post["reply_count"],
                     retweet_count=post["retweet_count"],
                     tweet_language=post["lang"])
             tweet_volume = trend["tweet_volume"]
-            insert_twitter_post_volume(next(get_db()), trendId, tweet_volume if tweet_volume else 0)
+            insert_twitter_post_volume(next(get_db()), trend_id, tweet_volume if tweet_volume else 0)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -381,19 +383,14 @@ def insert_youtube_data(limit: int = 15):
                 print("Skipped video, too long (>30mins)")
                 continue
             prompts = [video["keywords"], video["url"]]
-            trendId, safetyCategories, generalCategories = generate_insert_ai_summary(prompt=prompts, platform=2)
-            if not trendId:
+            trend_id, safety_categories, general_categories = generate_insert_ai_summary(prompt=prompts, platform=2)
+            if not trend_id:
                 print("Failed to insert the trend.")
                 continue
-            insert_trend_url(next(get_db()), trendId, video["url"])
-            for gen_category in generalCategories:
-                gen_cat_id = get_category_id(next(get_db()), gen_category)
-                insert_trend_category(next(get_db()), trendId, gen_cat_id)
-            for safety_category in safetyCategories:
-                safe_cat_id = get_safety_category_id(next(get_db()), safety_category)
-                insert_trend_safety_category(next(get_db()), trendId, safe_cat_id)
+            insert_trend_url(next(get_db()), trend_id, video["url"])
+            insert_categories(trend_id, safety_categories, general_categories)
             insert_youtube_trend_data(next(get_db()),
-                                      trend_id=trendId,
+                                      trend_id=trend_id,
                                       title=video["title"],
                                       author=video["author"],
                                       like_count=video["like_count"],
@@ -415,20 +412,15 @@ def insert_tiktok_data():
             tiktok.add_comments(vid_id=video["id"], count=30)
             pprint(video)
             prompts = [video["desc"], video["url"], video["comments"]]
-            trendId, safetyCategories, generalCategories = generate_insert_ai_summary(prompt=prompts, platform=3)
-            if not trendId:
+            trend_id, safety_categories, general_categories = generate_insert_ai_summary(prompt=prompts, platform=3)
+            if not trend_id:
                 print("Failed to insert the trend.")
                 continue
-            for category in generalCategories:
-                gen_cat_id = get_category_id(next(get_db()), category)
-                insert_trend_category(next(get_db()), trendId, gen_cat_id)
-            for safety_category in safetyCategories:
-                safe_cat_id = get_safety_category_id(next(get_db()), safety_category)
-                insert_trend_safety_category(next(get_db()), trendId, safe_cat_id)
-            insert_trend_url(next(get_db()), trendId, video["url"])
-            insert_tiktok_comments(next(get_db()), trendId, video["comments"])
+            insert_trend_url(next(get_db()), trend_id, video["url"])
+            insert_categories(trend_id, safety_categories, general_categories)
+            insert_tiktok_comments(next(get_db()), trend_id, video["comments"])
             insert_tiktok_trend_data(next(get_db()),
-                               trend_id=trendId,
+                               trend_id=trend_id,
                                author=video["author"],
                                author_bio=video["author_bio"],
                                author_region=video["author_region"],
