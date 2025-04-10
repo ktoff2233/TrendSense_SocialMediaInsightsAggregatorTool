@@ -51,9 +51,3 @@ class Chatbot:
             str: AI model's response to input content
         """
         return self.model.send_message(convert_contents(self.client, content_arr).parts).text
-
-#bot = Chatbot()
-#print(f"{bot.chat(["Hello!", "My name is Jhon"])}\n")
-#print(f"{bot.chat(["Summarize this image", "https://pbs.twimg.com/media/GmJM2fnacAA9tCp.jpg"])}\n")
-#print(f"{bot.chat(["How would people react to seeing that image?"])}\n")
-#print(f"{bot.chat(["What is my name?"])}\n")
