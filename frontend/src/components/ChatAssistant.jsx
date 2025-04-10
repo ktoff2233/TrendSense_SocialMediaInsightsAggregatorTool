@@ -187,6 +187,12 @@ const ChatAssistant = () => {
         </div>
 
         <div className="chat-body">
+          {chatMessages.map((msg, index) => (
+            <div key={index} className={msg.sender === 'user' ? 'user-msg' : 'ai-msg'}>
+              <ReactMarkdown>{msg.text}</ReactMarkdown>
+            </div>
+          ))}
+
         {loading && (
           <div className="ai-msg loading">
             <div className="dots">
@@ -196,11 +202,6 @@ const ChatAssistant = () => {
           </div>
         </div>
         )}
-          {chatMessages.map((msg, index) => (
-            <div key={index} className={msg.sender === 'user' ? 'user-msg' : 'ai-msg'}>
-              <ReactMarkdown>{msg.text}</ReactMarkdown>
-            </div>
-          ))}
         </div>
 
         <div className="chat-input-area">
