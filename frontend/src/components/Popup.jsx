@@ -3,9 +3,11 @@
     import '../styles/Popup.css'
     import ReactMarkdown from 'react-markdown'
     import React from "react";
-    function Popup({ trend_id,trend_name, opportunity, risk, urls = [], created_at, summary, branding_strategy, sentiment, trendId }) {
-        const handleCopyTrendId = () => {
 
+    function Popup({ trend_id,trend_name, opportunity, risk, urls = [], created_at, summary, branding_strategy, sentiment, trendId }) {
+
+        const handleCopyTrendId = () => {
+            // when called copy id to clipboard
             navigator.clipboard.writeText(trend_id)
                 .then(() => {
                     alert('Trend ID copied to clipboard!');
@@ -17,6 +19,7 @@
 
         return (
             <>
+                {/* popup heading  */}
                 <h2>{trend_name}</h2>
                 <p><strong>Analysis Date:</strong> {created_at}</p>
                 <button className="copy-trend-id-btn" onClick={handleCopyTrendId}>
@@ -48,11 +51,7 @@
                     <h4 style={{fontSize: "1.2em"}}>Branding Strategy:</h4>
                     <ReactMarkdown style={{fontSize: "1.2em"}}>{branding_strategy}</ReactMarkdown>
                 </div>
-                {/* Branding Strategy Section */}
-                {/*<div className="general-impact">*/}
-                {/*    <h4 style={{fontSize: "1.2em"}}>General Impact:</h4>*/}
-                {/*    <p style={{fontSize: "1.2em"}}>{general_impact}</p>*/}
-                {/*</div>*/}
+                
                 {/* Display multiple URLs properly */}
                 <div className="links">
                     {urls.length > 0 ? (
