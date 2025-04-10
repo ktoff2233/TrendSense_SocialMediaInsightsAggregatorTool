@@ -1,10 +1,9 @@
-import sys, os, json, uvicorn, calendar
+import sys, os, json, calendar
 from pprint import pprint
 from typing import List
 from fastapi import FastAPI, HTTPException, Query, Depends
 from localStoragePy import localStoragePy
 from pydantic import BaseModel
-from pydantic.dataclasses import dataclass
 from apscheduler.schedulers.background import BackgroundScheduler
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -348,7 +347,7 @@ def insert_twitter_data(trend_limit: int = 5, tweet_limit: int = 12, media_limit
                     limit -= 1
                     analyse_content.append(entity)
 
-            trend_id, safety_categories, general_categories = generate_insert_ai_summary(analyse_content, 1, name=trend["name"])
+            trend_id, safety_categories, general_categories = generate_and_insert_ai_summary(analyse_content, 1, name=trend["name"])
 
             if not trend_id:
                 print("Failed to insert the trend.")
@@ -383,7 +382,7 @@ def insert_youtube_data(limit: int = 15):
                 print("Skipped video, too long (>30mins)")
                 continue
             prompts = [video["keywords"], video["url"]]
-            trend_id, safety_categories, general_categories = generate_insert_ai_summary(prompt=prompts, platform=2)
+            trend_id, safety_categories, general_categories = generate_and_insert_ai_summary(prompt=prompts, platform=2)
             if not trend_id:
                 print("Failed to insert the trend.")
                 continue
@@ -412,7 +411,7 @@ def insert_tiktok_data():
             tiktok.add_comments(vid_id=video["id"], count=30)
             pprint(video)
             prompts = [video["desc"], video["url"], video["comments"]]
-            trend_id, safety_categories, general_categories = generate_insert_ai_summary(prompt=prompts, platform=3)
+            trend_id, safety_categories, general_categories = generate_and_insert_ai_summary(prompt=prompts, platform=3)
             if not trend_id:
                 print("Failed to insert the trend.")
                 continue
@@ -435,28 +434,35 @@ def insert_tiktok_data():
         raise HTTPException(status_code=500, detail=str(e))
 
 
-def generate_insert_ai_summary(prompt, platform, name: str = ""):
-    aiSummary = ai_model.generate_content_analysis(prompt)
-    dict_Data = extract_trend_data(aiSummary)
-    trend_name = dict_Data.get("name", "")
+def generate_and_insert_ai_summary(prompt: list, platform_id: int, name: str = ""):
+    """
+    Generates AI summary given prompt list and inserts it to database
+    :param prompt: Prompt list
+    :param platform_id: Platform ID
+    :param name: Optional trend name to replace AI generated trend name
+    :return: trend_id, safety_categories, general_categories
+    """
+    responses = ai_model.generate_content_analysis(prompt)
+    data = extract_trend_data(responses)
+    trend_name = data.get("name", "")
     if name != "":
         trend_name = name
-    safetyCategories = dict_Data.get("safety_categories", [])
-    generalCategories = dict_Data.get("general_categories", [])
-    opportunity = dict_Data.get("opportunities", "")
-    risk = dict_Data.get("risks", "")
-    sentiment = dict_Data.get("sentiment", "")
-    brandingStrategy = dict_Data.get("branding_strategy", "")
-    summary = dict_Data.get("summary", "")
+    safety_categories = data.get("safety_categories", [])
+    general_categories = data.get("general_categories", [])
+    opportunity = data.get("opportunities", "")
+    risk = data.get("risks", "")
+    sentiment = data.get("sentiment", "")
+    branding_strategy = data.get("branding_strategy", "")
+    summary = data.get("summary", "")
     trend_id = insert_trending_content_summary(next(get_db()),
-                                               platform_id=platform,
+                                               platform_id=platform_id,
                                                trend_name=trend_name,
                                                summary=summary,
                                                opportunity=opportunity,
                                                risk=risk,
                                                sentiment=sentiment,
-                                               branding_strategy=brandingStrategy)
-    return trend_id, safetyCategories, generalCategories
+                                               branding_strategy=branding_strategy)
+    return trend_id, safety_categories, general_categories
 
 # ---------------------------------------------------------------
 # Scheduler Configuration
