@@ -27,7 +27,7 @@ local_storage = localStoragePy("TrendSense", "json")
 # Initialize AI Model and Twitter API
 ai_model = text_analysis.AIModel()
 
-origins = ["http://localhost:5173","http://localhost:5175", "*"]
+origins = ["http://localhost:5173", "http://localhost:5175", "*"]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -89,14 +89,14 @@ def get_trends(
         time_period: str = Query("weekly", description="Retrieve trends within the specified range"),
         offset: int = 0,
         category_filter: str = None,
-        safety_category_filter:str = None,
+        safety_category_filter: str = None,
         db: Session = Depends(get_db)
 ):
     try:
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
         trends = get_trends_by_platform_date(db, start_date, end_date, platform,
-                                             int(query_limit), offset,category_filter,safety_category_filter)
+                                             int(query_limit), offset, category_filter, safety_category_filter)
         trend_list = []
         for trend in trends:
             trend_dict = {
@@ -118,13 +118,10 @@ def get_trends(
         raise HTTPException(status_code=500, detail=str(e))
 
 
-
-
-
 @app.get("/get_twitter_trend_data")
 def get_twitter_data(query_limit: int = 50,
                      time_period: str = Query("daily", description="Retrieve trends within the specified range")
-                     ,db: Session = Depends(get_db)):
+                     , db: Session = Depends(get_db)):
     try:
         #print("Getting Trends...")
 
@@ -149,7 +146,8 @@ def get_twitter_data(query_limit: int = 50,
         return trend_list
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-    
+
+
 @app.get("/get_youtube_trend_data")
 def get_youtube_data(query_limit: int = 50,
                      time_period: str = Query("daily", description="Retrieve trends within the specified range")):
@@ -176,10 +174,11 @@ def get_youtube_data(query_limit: int = 50,
         return trend_list
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-    
+
+
 @app.get("/get_tiktok_trend_data")
 def get_tiktok_data(query_limit: int = 50,
-                     time_period: str = Query("daily", description="Retrieve trends within the specified range")):
+                    time_period: str = Query("daily", description="Retrieve trends within the specified range")):
     try:
         #print("Getting Trends...")
 
@@ -203,6 +202,7 @@ def get_tiktok_data(query_limit: int = 50,
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+
 @app.get("/get_trend_by_categories")
 def get_trend_categories(query_limit: int = 50,
                          time_period: str = Query("daily", description="Retrieve trends within the specified range"),
@@ -213,7 +213,7 @@ def get_trend_categories(query_limit: int = 50,
 
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
-        trends = get_all_trend_categories(db, start_date, end_date, platform_name,int(query_limit))
+        trends = get_all_trend_categories(db, start_date, end_date, platform_name, int(query_limit))
         if not trends:
             return []
         #print("Trends are", trends)
@@ -240,7 +240,7 @@ def get_trend_safety_categories(query_limit: int = 50,
         #print("Getting Trends...")
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
-        trends = get_all_trend_safety_categories(db, start_date, end_date, platform_name,int(query_limit))
+        trends = get_all_trend_safety_categories(db, start_date, end_date, platform_name, int(query_limit))
         if not trends:
             return []
         #print("Trends are", trends)
@@ -256,8 +256,9 @@ def get_trend_safety_categories(query_limit: int = 50,
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+
 @app.get("/get_trend_data_by_id")
-def get_trend(trend_id: int = 1,db: Session = Depends(get_db)):
+def get_trend(trend_id: int = 1, db: Session = Depends(get_db)):
     try:
         trend = get_trend_by_id(db, trend_id)
         if trend:
@@ -293,7 +294,7 @@ def get_post_range(time_period: str = Query("daily", description="Retrieve trend
     return posts_range
 
 
-def extract_trend_data(aiSummaryList):
+def extract_trend_data(ai_responses):
     extracted_data = {
         "name": "",
         "summary": "",
@@ -305,18 +306,19 @@ def extract_trend_data(aiSummaryList):
         "branding_strategy": ""
     }
 
-    for item in aiSummaryList:  # Directly iterate over JSON objects
-        pprint(item)
-        extracted_data["name"] = item.get("Name", extracted_data["name"])
-        extracted_data["summary"] = item.get("Summary", extracted_data["summary"])
-        extracted_data["opportunities"] = item.get("Opportunities", extracted_data["opportunities"])
-        extracted_data["risks"] = item.get("Risks", extracted_data["risks"])
-        extracted_data["general_categories"] = item.get("GeneralCategories", extracted_data["general_categories"])
-        extracted_data["safety_categories"] = item.get("SafetyCategories", extracted_data["safety_categories"])
-        extracted_data["sentiment"] = item.get("Sentiment", extracted_data["sentiment"])
-        extracted_data["branding_strategy"] = item.get("GeneralBrandingStrategy", extracted_data["branding_strategy"])
+    for response in ai_responses:  # Directly iterate over JSON objects
+        pprint(response)
+        extracted_data["name"] = response.get("Name", extracted_data["name"])
+        extracted_data["summary"] = response.get("Summary", extracted_data["summary"])
+        extracted_data["opportunities"] = response.get("Opportunities", extracted_data["opportunities"])
+        extracted_data["risks"] = response.get("Risks", extracted_data["risks"])
+        extracted_data["general_categories"] = response.get("GeneralCategories", extracted_data["general_categories"])
+        extracted_data["safety_categories"] = response.get("SafetyCategories", extracted_data["safety_categories"])
+        extracted_data["sentiment"] = response.get("Sentiment", extracted_data["sentiment"])
+        extracted_data["branding_strategy"] = response.get("GeneralBrandingStrategy", extracted_data["branding_strategy"])
 
     return extracted_data
+
 
 def insert_categories(trend_id: int, safety_categories: list, general_categories: list) -> None:
     """
@@ -335,6 +337,7 @@ def insert_categories(trend_id: int, safety_categories: list, general_categories
         with get_db_session() as db:
             insert_trend_safety_category(db, trend_id, safe_cat_id)
 
+
 def insert_twitter_data(trend_limit: int = 5, tweet_limit: int = 12, media_limit: int = 2) -> None:
     try:
         twitter_api = TwitterAPI()
@@ -351,7 +354,8 @@ def insert_twitter_data(trend_limit: int = 5, tweet_limit: int = 12, media_limit
                     limit -= 1
                     analyse_content.append(entity)
 
-            trend_id, safety_categories, general_categories = generate_and_insert_ai_summary(analyse_content, 1, name=trend["name"])
+            trend_id, safety_categories, general_categories = generate_and_insert_ai_summary(
+                analyse_content, platform_id=1, name=trend["name"])
 
             if not trend_id:
                 print("Failed to insert the trend.")
@@ -384,7 +388,8 @@ def insert_youtube_data(limit: int = 15):
                 print("Skipped video, too long (> 30 mins)")
                 continue
             prompts = [video["keywords"], video["url"]]
-            trend_id, safety_categories, general_categories = generate_and_insert_ai_summary(prompt=prompts, platform=2)
+            trend_id, safety_categories, general_categories = generate_and_insert_ai_summary(prompt=prompts,
+                                                                                             platform_id=2)
             if not trend_id:
                 print("Failed to insert the trend.")
                 continue
@@ -413,7 +418,8 @@ def insert_tiktok_data():
             tiktok.add_comments(vid_id=video["id"], count=30)
             pprint(video)
             prompts = [video["desc"], video["url"], video["comments"]]
-            trend_id, safety_categories, general_categories = generate_and_insert_ai_summary(prompt=prompts, platform=3)
+            trend_id, safety_categories, general_categories = generate_and_insert_ai_summary(prompt=prompts,
+                                                                                             platform_id=3)
             if not trend_id:
                 print("Failed to insert the trend.")
                 continue
@@ -421,17 +427,17 @@ def insert_tiktok_data():
             insert_categories(trend_id, safety_categories, general_categories)
             insert_tiktok_comments(next(get_db()), trend_id, video["comments"])
             insert_tiktok_trend_data(next(get_db()),
-                               trend_id=trend_id,
-                               author=video["author"],
-                               author_bio=video["author_bio"],
-                               author_region=video["author_region"],
-                               date=video["date"],
-                               desc=video["desc"],
-                               lang=video["lang"],
-                               play_count=video["play_count"],
-                               like_count=video["like_count"],
-                               comment_count=video["comment_count"]
-                               )
+                                     trend_id=trend_id,
+                                     author=video["author"],
+                                     author_bio=video["author_bio"],
+                                     author_region=video["author_region"],
+                                     date=video["date"],
+                                     desc=video["desc"],
+                                     lang=video["lang"],
+                                     play_count=video["play_count"],
+                                     like_count=video["like_count"],
+                                     comment_count=video["comment_count"]
+                                     )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 

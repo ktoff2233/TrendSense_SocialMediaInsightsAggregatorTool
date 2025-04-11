@@ -4,7 +4,7 @@ from fastapi import Depends
 from requests import session
 from sqlalchemy.orm import sessionmaker, declarative_base, relationship, Session, aliased
 from database_table_models import Base, Platform, Category, SafetyCategory, AITrendResponse, SafetyTrendCategory, \
-    TrendCategory, YoutubeTrendData, TikTokVideoData, TikTokComment, TwitterTrendData, TwitterPostVolume, TrendUrl
+    TrendCategory, YoutubeTrendData, TikTokVideoData, TikTokComment, TwitterTrendData, TrendUrl
 from sqlalchemy import Column, Integer, String, Text, ForeignKey, TIMESTAMP, create_engine, func, text
 from sqlalchemy.ext.declarative import declarative_base
 from datetime import datetime, timedelta
@@ -358,14 +358,7 @@ def get_trends_by_platform_date(db: Session, start_date, end_date, platform_name
             WHERE p.platform_name = :platform_name AND t.created_at BETWEEN :start_date AND :end_date
             GROUP BY t.trend_id
             """.strip()
-        # if category_filter not in (None, ""):
-        #     get_trend_query += "\nHAVING FIND_IN_SET(:category_filter, categories)"
-        #
-        # if safety_category_filter not in (None, ""):
-        #     if category_filter not in (None, ""):
-        #         get_trend_query += " AND FIND_IN_SET(:safety_category_filter, safety_categories)"
-        #     else:
-        #         get_trend_query += " HAVING FIND_IN_SET(:safety_category_filter, safety_categories)"
+
         if category_filter:
             get_trend_query += """\nHAVING categories LIKE :category_filter
                 OR categories LIKE ',%' || :category_filter || ',%' 
