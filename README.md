@@ -1,118 +1,141 @@
-# SwEng25_Group20_SocialMediaTrendAggregatorandInsightsTool
+![Project Status](https://img.shields.io/badge/Status-In%20Progress-yellow?style=for-the-badge)
 
-# Running the Backend
-python -m venv venv
-python -m venv .venv
-.\venv\bin\activate.ps1
-pip install -r requirements.txt
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Google GenAI](https://img.shields.io/badge/Google%20GenAI-4285F4?style=for-the-badge&logo=google&logoColor=white)
 
+# Social Media Trend Aggregator and Insights Tool
+The application will be a full stack application, which will provide business owners and the advertisers with innovative tools to study, analyse and interpret behaviour and trends occurring in real time on social networks. Using the analytics powered by AI, users will be able to learn about the audience, their interests, engagements, and discussions taking place on various platforms. This will help businesses create better advertising campaigns, improve their targeting, and stay ahead of the competition in our more digital world.
 
-## Running The Frontend
-### Installation
+The system will be able to scrape trending content from at least two major social media platforms on a daily and weekly basis. The application will be able to use a large language model (LLM) to categorise and summarise key trend analysis. We will show this through a clean UI, offering features such as trend visualisation. This project aims to enhance data-driven decision making for businesses, harnessing the potential of artificial intelligence-powered automation in order to optimise marketing efforts for maximum engagement.
+
+## Features
+- 📊 **Trend Analysis**: Real-time analysis of social media trends.
+- 🧠 **AI-Powered Insights**: Leverage AI to gain deep insights into audience behavior.
+- 📈 **Trend Visualization**: Visual representation of trending topics.
+- 🔍 **Sentiment Analysis**: Understand the sentiment behind social media posts.
+- 🗂️ **Categorization**: Automatic categorization of trends using LLM.
+- 📅 **Daily & Weekly Reports**: Regular updates on trending content.
+- 🌐 **Multi-Platform Support**: Scrape data from multiple social media platforms.
+- 🖥️ **User-Friendly Interface**: Clean and intuitive UI for easy navigation.
+- 🚀 **Optimized Marketing**: Enhance marketing strategies with data-driven decisions.
+- 🔄 **Continuous Updates**: Stay ahead with the latest trends and insights.
+
+# Background
+Integral Ad Science (IAS) are a world leader in digital media quality who provide market-leading solutions that ensure ads are viewable by real people, in safe environments, and relevant contexts. IAS which started in 2009 uses advanced techniques such as artificial intelligence and machine learning, to help brands optimise their ad campaigns, maximise return on investment, and maintain trust with their audiences.  The goal of IAS is to create a more transparent and efficient digital advertising environment. IAS are a trusted partner that supports advertisers, publishers and platforms across all markets and industries to empower them to take data-driven decisions and stay ahead in ever-changing digital realms.
+
+This project includes building an AI social media trend aggregator that interprets trending videos and texts while giving an analysis on the content, such as the main factors that contributed to making it trending. This system is built using VLLMs that aid in automatic detection of new trends along with sentiment detection, thus providing accurate contextual information and real time observation. Many businesses will often struggle with keeping up to date with the latest trends, thus missing out on opportunities and using ineffective marketing strategies. This tool can help fix some of those issues, ensuring that companies remain competitive in an ever-evolving landscape.
+
+# The Team
+Our team is made up of a mix of second and third-year students studying computer science at Trinity College Dublin. The third-year students were in charge of project management, while second-year students focused on development. 
+## The Team
+
+### The 3rd Years
+- [**Naum David Rosca**](https://gitlab.scss.tcd.ie/roscan) - *Team Co-Lead*
+- [**Taufiq Kazi**](https://gitlab.scss.tcd.ie/kazit) - *Team Co-Lead*
+- [**Bianca Ivascu**](https://gitlab.scss.tcd.ie/ivascub) - *Frontend Lead*
+- [**Jason Qu**](https://gitlab.scss.tcd.ie/quja) - *Backend Lead*
+
+### The 2nd Years
+- [**Nandana Arun**](https://gitlab.scss.tcd.ie/arunn) - *Frontend/Backend Developer*
+- [**Conor Hobbs**](https://gitlab.scss.tcd.ie/hobbsco) - *Frontend/Backend Developer*
+- [**Riccardo Riggi**](https://github.com/riccardoriggi) - *Data Scraping Developer*
+- [**Mark Varghese**](https://gitlab.scss.tcd.ie/mvarghes) - *AI Developer*
+
+## The Mentors
+Special thanks to our clients from Integral Ad Science: Paulo da Costa, David Monaghan and Ravi Yadav, alogn with our demonstrator Fiona Murphy for their help and guidance. 
+
+# Find Out More
+You can also follow our social media pages:
+
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/sweng__20/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/company/tcd-scss-sweng/posts/?feedView=all)
+
+# Getting Started
+# Manual Setup
+## Running the Backend
+1. **📥 Clone the repository**:
+    ```sh
+    git clone https://gitlab.scss.tcd.ie/kazit/sweng25_group20_socialmediatrendaggregatorandinsightstool.git
+    cd sweng25_group20_socialmediatrendaggregatorandinsightstool
+    ```
+
+2. **🐍 Set up the virtual environment**:
+    ```sh
+    python -m venv venv
+    .\venv\bin\activate.ps1  # On Mac use `source venv/bin/activate`
+    ```
+
+3. **📦 Install the dependencies**:
+    ```sh
+    pip install -r requirements.txt
+    ```
+
+4. **🚀 Run the backend server**:
+    ```sh
+    uvicorn server:app --reload
+    ```
+
+5. **📂 Navigate to the frontend directory and install dependencies**:
+    ```sh
+    cd frontend
+    npm install
+    ```
+## Running the Frontend
+1. **💻 Run the frontend**:
 In order to run the frontend for the first time you need 'Node.js' and 'npm' installed
 If you don't have these tools installed yet, you can download them from the official websites:
 - [Download Node.js](https://nodejs.org/)
 - [Install npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
+    ```sh
+    npm run dev
+    ```
 
-## Initialising
-1. Navigate to the frontend directory: cd frontend
-2. Install dependencies in package.json: npm install
+# Running with Docker
+1. **🐳 Build the Docker images**:
+    ```sh
+    docker-compose build
+    ```
 
-### Running The Code
-npm run dev
+2. **▶️ Run the containers**:
+    ```sh
+    docker-compose up
+    ```
 
+3. **🌐 Access the application**:
+    - Backend: `http://localhost:8000`
+    - Frontend: `http://localhost:3000`
 
-## Getting started
+4. **🛑 Stopping the containers**:
+    ```sh
+    docker-compose down
+    ```
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+# Docker
+### Building and running your application
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+When you're ready, start your application by running:
+`docker compose up --build`.
 
-## Add your files
+Your application will be available at http://localhost:5173.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+### Deploying your application to the cloud
 
-```
-cd existing_repo
-git remote add origin https://gitlab.scss.tcd.ie/kazit/sweng25_group20_socialmediatrendaggregatorandinsightstool.git
-git branch -M main
-git push -uf origin main
-```
+First, build your image, e.g.: `docker build -t myapp .`.
+If your cloud uses a different CPU architecture than your development
+machine (e.g., you are on a Mac M1 and your cloud provider is amd64),
+you'll want to build the image for that platform, e.g.:
+`docker build --platform=linux/amd64 -t myapp .`.
 
-## Integrate with your tools
+Then, push it to your registry, e.g. `docker push myregistry.com/myapp`.
 
-- [ ] [Set up project integrations](https://gitlab.scss.tcd.ie/kazit/sweng25_group20_socialmediatrendaggregatorandinsightstool/-/settings/integrations)
+Consult Docker's [getting started](https://docs.docker.com/go/get-started-sharing/)
+docs for more detail on building and pushing.
 
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
-
-
+### References
+* [Docker's Node.js guide](https://docs.docker.com/language/nodejs/)
 # Testing
 ## Backend
 ### Analyse User Prompt

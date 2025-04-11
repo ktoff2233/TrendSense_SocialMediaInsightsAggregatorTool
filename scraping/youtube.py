@@ -2,9 +2,7 @@ import os
 import requests
 import json
 from dotenv import load_dotenv
-
 import helpers
-
 
 class YouTubeAPI:
     trending_video_ids = []

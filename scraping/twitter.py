@@ -2,18 +2,13 @@ import re
 import os, sys
 import requests
 import json
-
 from typing import Any
 from dotenv import load_dotenv
 from datetime import datetime, timezone
 from pprint import pprint
 
 import helpers
-
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'large_language_models')))
-
-
-#import text_analysis
 
 class TwitterAPI:
     """
@@ -81,7 +76,6 @@ class TwitterAPI:
         :param woeid: WOEID
         :return: JSON dictionary
         """
-        # TODO: Update to limit to limit number of trending topics to avoid getting too many results
         if self.is_woeid(woeid):
             querystring = {"woeid": woeid}
         else:
@@ -98,9 +92,7 @@ class TwitterAPI:
         :param woeid: WOEID
         :return: `trending_topics.json`
         """
-        #TODO: Implement optional limit to the number of trends found
         trending_topics = self.get_trending_topics_by_WOEID(woeid)
-
         if trending_topics:
             trends = trending_topics[0]['trends']
             trends.sort(
@@ -219,7 +211,6 @@ class TwitterAPI:
         :param rev: reverse sorting order (default is True)
         :return: `relevant_data/trend_{trend_name}_tweet_data.json
         """
-        #! Combine this functionality into filter_relevant_tweet_data_specific_tweet
         if tweets:
             with open("data/response/relevant_data/trend_" + trend_name + "_tweet_data.json", "w",
                       encoding='utf-8') as res_file:
@@ -301,8 +292,3 @@ class TwitterAPI:
         with open('data/scraped_data.json', 'w', encoding='utf-8') as file:
             json.dump(data, file, indent=4)
         return data
-
-# if __name__ == "__main__":
-#     twtr = TwitterAPI()
-#     twtr.save_trending_topics(twtr.location)
-#     twtr.get_relevant_trending_tweets_data(twtr.l_fields, 10)

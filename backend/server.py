@@ -36,6 +36,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 #---------------------------------------------------------------
 # Request Body Models
@@ -76,8 +80,6 @@ def chat(msg: List[str] = Query(...)):
         history = "[]"
     ai_chat.model._curated_history = json.loads(history)
     ai_response = ai_chat.chat(msg)
-    # print("AI response:", ai_response)
-
     local_storage.setItem("chat_history", json.dumps(ai_chat.model._curated_history, default=lambda x: x.__dict__))
     return {"response": ai_response}
 
@@ -123,8 +125,6 @@ def get_twitter_data(query_limit: int = 50,
                      time_period: str = Query("daily", description="Retrieve trends within the specified range")
                      , db: Session = Depends(get_db)):
     try:
-        #print("Getting Trends...")
-
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
         trends = get_twitter_trend_data(db, start_date, end_date, int(query_limit))
@@ -152,8 +152,6 @@ def get_twitter_data(query_limit: int = 50,
 def get_youtube_data(query_limit: int = 50,
                      time_period: str = Query("daily", description="Retrieve trends within the specified range")):
     try:
-        #print("Getting Trends...")
-
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
         trends = get_youtube_trend_data(next(get_db()), start_date, end_date, int(query_limit))
@@ -180,14 +178,11 @@ def get_youtube_data(query_limit: int = 50,
 def get_tiktok_data(query_limit: int = 50,
                     time_period: str = Query("daily", description="Retrieve trends within the specified range")):
     try:
-        #print("Getting Trends...")
-
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
         trends = get_tiktok_video_data(next(get_db()), start_date, end_date, int(query_limit))
         if not trends:
             return []
-        #print("Trends are", trends)
         # Process results into structured response
         trend_list = []
         for trend in trends:
@@ -209,14 +204,11 @@ def get_trend_categories(query_limit: int = 50,
                          platform_name: str = "Twitter",
                          db: Session = Depends(get_db)):
     try:
-        #print("Getting Trends...")
-
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
         trends = get_all_trend_categories(db, start_date, end_date, platform_name, int(query_limit))
         if not trends:
             return []
-        #print("Trends are", trends)
         # Process results into structured response
         trend_list = []
         for trend in trends:
@@ -237,13 +229,11 @@ def get_trend_safety_categories(query_limit: int = 50,
                                 platform_name: str = "Twitter",
                                 db: Session = Depends(get_db)):
     try:
-        #print("Getting Trends...")
         end_date = datetime.now()
         start_date = end_date - timedelta(days=get_post_range(time_period.lower()))
         trends = get_all_trend_safety_categories(db, start_date, end_date, platform_name, int(query_limit))
         if not trends:
             return []
-        #print("Trends are", trends)
         # Process results into structured response
         trend_list = []
         for trend in trends:
@@ -256,10 +246,10 @@ def get_trend_safety_categories(query_limit: int = 50,
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-
 @app.get("/get_trend_data_by_id")
 def get_trend(trend_id: int = 1, db: Session = Depends(get_db)):
     try:
+
         trend = get_trend_by_id(db, trend_id)
         if trend:
             trend_dict = {
@@ -471,6 +461,7 @@ def generate_and_insert_ai_summary(prompt: list, platform_id: int, name: str = "
                                                sentiment=sentiment,
                                                branding_strategy=branding_strategy)
     return trend_id, safety_categories, general_categories
+
 
 # ---------------------------------------------------------------
 # Scheduler Configuration
