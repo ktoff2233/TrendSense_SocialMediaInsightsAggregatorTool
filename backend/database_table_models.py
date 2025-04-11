@@ -1,7 +1,6 @@
 from sqlalchemy import Column, Integer, String, Text, ForeignKey, Date, TIMESTAMP
 from sqlalchemy.orm import relationship
 from sqlalchemy.orm import declarative_base
-from datetime import datetime, timezone
 from sqlalchemy.sql.functions import current_date
 
 Base = declarative_base()
@@ -18,13 +17,13 @@ class Platform(Base):
 
 
 # Stores the ids for each category
-class Category(Base):
+class GeneralCategory(Base):
     __tablename__ = 'Categories'
 
     category_id = Column(Integer, primary_key=True, autoincrement=True)
     category_name = Column(String(255), unique=True, nullable=False)
 
-    trend_categories = relationship("TrendCategory", back_populates="category")
+    trend_categories = relationship("GeneralTrendCategory", back_populates="category")
 
 
 # Stores the ids for each safety category
@@ -54,7 +53,7 @@ class AITrendResponse(Base):
 
     platform = relationship("Platform", back_populates="trends")
     safety_trend_categories = relationship("SafetyTrendCategory", back_populates="trend")
-    trend_categories = relationship("TrendCategory", back_populates="trend")
+    trend_categories = relationship("GeneralTrendCategory", back_populates="trend")
     youtube_trend_data = relationship("YoutubeTrendData", uselist=False, back_populates="trend")
     tiktok_video_data = relationship("TikTokVideoData", uselist=False, back_populates="trend")
     twitter_trend_data = relationship("TwitterTrendData", uselist=False, back_populates="trend")
@@ -71,14 +70,14 @@ class SafetyTrendCategory(Base):
     safety_category = relationship("SafetyCategory", back_populates="safety_trend_categories")
 
 
-class TrendCategory(Base):
+class GeneralTrendCategory(Base):
     __tablename__ = 'TrendCategories'
 
     trend_id = Column(Integer, ForeignKey('AITrendResponses.trend_id'), primary_key=True)
     category_id = Column(Integer, ForeignKey('Categories.category_id'), primary_key=True)
 
     trend = relationship("AITrendResponse", back_populates="trend_categories")
-    category = relationship("Category", back_populates="trend_categories")
+    category = relationship("GeneralCategory", back_populates="trend_categories")
 
 
 class YoutubeTrendData(Base):
