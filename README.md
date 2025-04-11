@@ -54,6 +54,38 @@ You can also follow our social media pages:
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/company/tcd-scss-sweng/posts/?feedView=all)
 
 # Getting Started
+## Pre-Requirements
+
+Before running the project, ensure the following setup steps are completed. All necessary credentials should be stored in a `.env` file located at the root of your project.
+
+### 1. Obtain Gemini API Key
+- Go to [Gemini](https://aistudio.google.com/) and sign in or create an account.
+- Navigate to your account settings and generate an API key.
+- Add the key to your `.env` file as follows:
+   ```
+   GEMINI_API_KEY = your_gemini_api_key
+  ```
+### 2. Obtain RapidAPI Keys
+- Visit [RapidAPI](https://rapidapi.com/) and create an account if you don’t already have one.
+- Subscribe to the APIs listed below in marketplace.
+   - [YoutubeAPI](https://rapidapi.com/Glavier/api/youtube138/pricing)
+      - Tier required for application to run: PRO
+   - [TwitterAPI](https://rapidapi.com/omarmhaimdat/api/twitter-v24/pricing)
+      - Tier required for application to run: PRO
+   - [TikTokAPI](https://rapidapi.com/congco88/api/tiktok-private1)
+      - Tier required for application to run: PRO
+- Find your API key in **My Apps > Security**.
+- Add the key to your `.env` file as below
+```
+PLATFORMNAME_API_KEY = platform_api_key 
+```
+### 3. Set Up MySQL Database
+- Install MySQL or use an online database such as google cloud and create a new database.
+- Construct your database URL in the following format:
+```
+mysql+pymysql://username:password@localhost:3306/database_name
+```
+> **Note:** Do not commit your `.env` file to version control. Add it to your `.gitignore` to keep your credentials secure.
 # Manual Setup
 ## Running the Backend
 1. **📥 Clone the repository**:
@@ -78,17 +110,19 @@ You can also follow our social media pages:
     uvicorn server:app --reload
     ```
 
-5. **📂 Navigate to the frontend directory and install dependencies**:
-    ```sh
-    cd frontend
-    npm install
-    ```
+
 ## Running the Frontend
 1. **💻 Run the frontend**:
 In order to run the frontend for the first time you need 'Node.js' and 'npm' installed
 If you don't have these tools installed yet, you can download them from the official websites:
 - [Download Node.js](https://nodejs.org/)
 - [Install npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
+
+2. **📂 Navigate to the frontend directory and install dependencies**:
+    ```sh
+    cd frontend
+    npm install
+    ```
     ```sh
     npm run dev
     ```
