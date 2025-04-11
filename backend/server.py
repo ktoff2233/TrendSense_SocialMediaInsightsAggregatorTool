@@ -327,13 +327,13 @@ def insert_categories(trend_id: int, safety_categories: list, general_categories
     :return: None
     """
     for gen_category in general_categories:
-        gen_cat_id = get_general_category_id(next(get_db()), gen_category)
+        gen_cat_id = get_category_id(next(get_db()), gen_category)
         with get_db_session() as db:
-            insert_general_trend_category(db, trend_id, gen_cat_id)
+            insert_trend_category(db, trend_id, gen_cat_id)
     for safety_category in safety_categories:
         safe_cat_id = get_safety_category_id(next(get_db()), safety_category)
         with get_db_session() as db:
-            insert_safety_trend_category(db, trend_id, safe_cat_id)
+            insert_trend_safety_category(db, trend_id, safe_cat_id)
 
 def insert_twitter_data(trend_limit: int = 5, tweet_limit: int = 12, media_limit: int = 2) -> None:
     try:

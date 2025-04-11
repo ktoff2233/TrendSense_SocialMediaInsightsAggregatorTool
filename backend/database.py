@@ -1,15 +1,24 @@
-import os
-
 from contextlib import contextmanager
-from sqlalchemy.orm import sessionmaker, Session
-from database_table_models import Base, Platform, GeneralCategory, SafetyCategory, AITrendResponse, SafetyTrendCategory, \
-    GeneralTrendCategory, YoutubeTrendData, TikTokVideoData, TikTokComment, TwitterTrendData, TrendUrl
-from sqlalchemy import create_engine, text
-from sqlalchemy.exc import SQLAlchemyError
-from dotenv import load_dotenv
 
+from fastapi import Depends
+from requests import session
+from sqlalchemy.orm import sessionmaker, declarative_base, relationship, Session, aliased
+from database_table_models import Base, Platform, Category, SafetyCategory, AITrendResponse, SafetyTrendCategory, \
+    TrendCategory, YoutubeTrendData, TikTokVideoData, TikTokComment, TwitterTrendData, TwitterPostVolume, TrendUrl
+from sqlalchemy import Column, Integer, String, Text, ForeignKey, TIMESTAMP, create_engine, func, text
+from sqlalchemy.ext.declarative import declarative_base
+from datetime import datetime, timedelta
+from sqlalchemy.exc import SQLAlchemyError
+import os
+from dotenv import load_dotenv
+from urllib.parse import quote_plus
+# password = ""
+# encoded_password = quote_plus(password)
+import random
 load_dotenv()
+
 DATABASE_URL = os.environ.get("DATABASE_URL_Final")
+
 engine = create_engine(DATABASE_URL,
                        pool_size=15,
                        max_overflow=20,
@@ -29,8 +38,6 @@ def get_db():
         yield db
     finally:
         db.close()
-
-
 @contextmanager
 def get_db_session():
     db = SessionLocal()
@@ -38,7 +45,6 @@ def get_db_session():
         yield db
     finally:
         db.close()
-
 
 def init_categories(db: Session):
     """
@@ -66,9 +72,9 @@ def init_categories(db: Session):
     ]
     try:
         for category_name in categories:
-            exists = db.query(GeneralCategory).filter_by(category_name=category_name).first()
+            exists = db.query(Category).filter_by(category_name=category_name).first()
             if not exists:
-                db.add(GeneralCategory(category_name=category_name))
+                db.add(Category(category_name=category_name))
 
         db.commit()
     except SQLAlchemyError as e:
@@ -177,11 +183,11 @@ def insert_trending_content_summary(db: Session, platform_id: int, trend_name: s
         print(f"Unexpected error: {str(e)}")
 
 
-def insert_general_trend_category(db: Session, trend_id, category_id):
+def insert_trend_category(db: Session, trend_id, category_id):
     try:
         if not trend_id or not db:
             return "Trend id not provided"
-        trend_category = GeneralTrendCategory(trend_id=trend_id, category_id=category_id)
+        trend_category = TrendCategory(trend_id=trend_id, category_id=category_id)
         db.add(trend_category)
         db.commit()
     except SQLAlchemyError as e:
@@ -192,7 +198,7 @@ def insert_general_trend_category(db: Session, trend_id, category_id):
         print(f"Unexpected error: {str(e)}")
 
 
-def insert_safety_trend_category(db: Session, trend_id, safety_category_id):
+def insert_trend_safety_category(db: Session, trend_id, safety_category_id):
     try:
         if not trend_id or not db:
             return "Trend id not provided"
@@ -236,8 +242,8 @@ def insert_youtube_trend_data(db: Session, trend_id: int, title: str, author: st
 
 
 def insert_tiktok_trend_data(db: Session, trend_id: int, author: str, author_bio: str,
-                             author_region: str, date: str, desc: str, lang: str, play_count: int, like_count: int,
-                             comment_count: int):
+                       author_region: str, date: str, desc: str, lang: str, play_count: int, like_count: int,
+                       comment_count: int):
     try:
         if not trend_id:
             return "Trend id not provided"
@@ -321,7 +327,7 @@ def insert_twitter_trend_data(db: Session, trend_id: int, tweet_name: str, favou
 
 
 def get_trends_by_platform_date(db: Session, start_date, end_date, platform_name: str, query_limit: int = 50,
-                                offset: int = 0, category_filter=None, safety_category_filter: str = None):
+                                offset: int = 0,category_filter = None,safety_category_filter:str = None):
     try:
         start_date_format = start_date.strftime('%Y-%m-%d')
         end_date_format = end_date.strftime('%Y-%m-%d')
@@ -390,8 +396,8 @@ def get_trends_by_platform_date(db: Session, start_date, end_date, platform_name
             'end_date': end_date_format,
             'query_limit': query_limit,
             'offset': offset,
-            'category_filter': category_filter,
-            'safety_category_filter': safety_category_filter
+            'category_filter':category_filter,
+            'safety_category_filter':safety_category_filter
         })
 
         trends = result.fetchall()
@@ -403,6 +409,7 @@ def get_trends_by_platform_date(db: Session, start_date, end_date, platform_name
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
         return None
+
 
 
 def get_twitter_trend_data(db: Session, start_date, end_date, query_limit: int = 0):
@@ -439,7 +446,6 @@ def get_twitter_trend_data(db: Session, start_date, end_date, query_limit: int =
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
         return None
-
 
 def get_youtube_trend_data(db: Session, start_date, end_date, query_limit: int = 0):
     try:
@@ -523,9 +529,9 @@ def get_platform_id(db: Session, platform_name: str):
         print(f"Unexpected error: {str(e)}")
 
 
-def get_general_category_id(db: Session, general_category_name: str):
+def get_category_id(db: Session, category_name: str):
     try:
-        category = db.query(GeneralCategory).filter(GeneralCategory.category_name == general_category_name).first()
+        category = db.query(Category).filter(Category.category_name == category_name).first()
         if category:
             return category.category_id
         else:
@@ -563,7 +569,7 @@ def get_all_platforms(db: Session):
 
 def get_all_categories(db: Session):
     try:
-        categories = db.query(GeneralCategory).all()
+        categories = db.query(Category).all()
         return categories
     except SQLAlchemyError as e:
         print(f"Error during database operation: {str(e)}")
@@ -581,7 +587,7 @@ def get_all_safety_categories(db: Session):
         print(f"Unexpected error: {str(e)}")
 
 
-def get_all_trend_categories(db: Session, start_date, end_date, platform_name: str, query_limit: int = 50):
+def get_all_trend_categories(db: Session, start_date, end_date,platform_name: str,query_limit: int = 50):
     try:
         start_date_format = start_date.strftime('%Y-%m-%d')
         end_date_format = end_date.strftime('%Y-%m-%d')
@@ -603,7 +609,7 @@ def get_all_trend_categories(db: Session, start_date, end_date, platform_name: s
         result = db.execute(text(get_trend_categories_query), {
             'start_date': start_date_format,
             'end_date': end_date_format,
-            'platform_name': platform_name,
+            'platform_name':platform_name,
             'query_limit': query_limit  # Pass the limit as a parameter
         })
 
@@ -616,7 +622,7 @@ def get_all_trend_categories(db: Session, start_date, end_date, platform_name: s
         print(f"Unexpected error: {str(e)}")
 
 
-def get_all_trend_safety_categories(db: Session, start_date, end_date, platform_name: str, query_limit: int = 50):
+def get_all_trend_safety_categories(db: Session, start_date, end_date,platform_name: str,query_limit: int = 50):
     try:
         start_date_format = start_date.strftime('%Y-%m-%d')
         end_date_format = end_date.strftime('%Y-%m-%d')
@@ -638,7 +644,7 @@ def get_all_trend_safety_categories(db: Session, start_date, end_date, platform_
         result = db.execute(text(get_trend_safety_categories_query), {
             'start_date': start_date_format,
             'end_date': end_date_format,
-            'platform_name': platform_name,
+            'platform_name':platform_name,
             'query_limit': query_limit  # Pass the limit as a parameter
         })
 
