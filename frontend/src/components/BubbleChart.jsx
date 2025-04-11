@@ -1,0 +1,287 @@
+import React, { useEffect, useRef } from 'react';
+import * as d3 from 'd3';
+
+const BubbleChart = ({data, postData, chartTitle}) => {
+  const svgRef = useRef();
+  const tooltipRef = useRef();
+    
+  useEffect(() => {
+    if(!data || data.length === 0) return; // Check if data is available
+
+    const categoryCounts = {};
+    data.forEach((category) => {
+      categoryCounts[category] = (categoryCounts[category] || 0) + 1;
+    });
+
+    const bubbles = Object.entries(categoryCounts).map(([name, value]) => ({
+      name,
+      value,
+    }));
+
+    // 2. Set up SVG
+    const width = svgRef.current.clientWidth || 600;
+    const height = svgRef.current.clientHeight || 600;
+
+    
+    const svg = d3.select(svgRef.current);
+    svg.selectAll('*').remove(); // clear on rerender
+
+    // Scale Radius of Bubbles
+    const radiusScale = d3.scaleSqrt()
+      .domain([0, d3.max(bubbles, d => d.value)])
+      .range([5, Math.min(width, height) / 10]); // Adjust based on screen size
+    
+
+    // 4. Force simulation with slight floating movement
+    const simulation = d3.forceSimulation(bubbles)
+      .force('charge', d3.forceManyBody().strength(5))
+      .force('center', d3.forceCenter(width / 2, height / 2))
+      .force('collision', d3.forceCollide(d => radiusScale(d.value) + 2))
+      .force('x', d3.forceX().strength(0.05))  // Small force on X axis for slight horizontal movement
+      .force('y', d3.forceY().strength(0.05))  // Small force on Y axis for slight vertical movement
+      .on('tick', ticked);
+
+    const node = svg
+      .selectAll('circle')
+      .data(bubbles)
+      .enter()
+      .append('circle')
+      .attr('r', d => radiusScale(d.value))
+      .attr('fill', (d, i) => d3.rgb(d3.schemeCategory10[i % 10]).darker(0.5)) // Darker color
+      .attr('stroke', '#333')
+      .attr('stroke-width', 1.5)
+      .style('opacity', 0.8);
+
+    const watercolorColors = [
+      "#FF99C8", "#FCF6BD", "#D0F4DE", "#A9DEF9", "#E4C1F9"
+    ];
+    // Apply coloiurs
+    node.attr('fill', (d, i) => watercolorColors[i % watercolorColors.length]);
+
+    // 7. Create labels with black text
+    const label = svg
+      .selectAll('text')
+      .data(bubbles)
+      .enter()
+      .append('text')
+      .text(d => d.name)
+      .attr('text-anchor', 'middle')
+      .attr('alignment-baseline', 'middle')
+      .attr('font-size', '10px')
+      .style('pointer-events', 'none')
+      .style('fill', '#000');  // Black text
+
+      // Legend
+    const legend = svg.append('g')
+      .attr('transform', `translate(${width - 150}, 20)`);
+
+    bubbles.forEach((bubble, i) => {
+      legend.append('circle')
+        .attr('cx', 10)
+        .attr('cy', i * 20)
+        .attr('r', 5)
+        .attr('fill', watercolorColors[i % watercolorColors.length]);
+
+      legend.append('text')
+        .attr('x', 20)
+        .attr('y', i * 20 + 5)
+        .text(bubble.name) // Use the actual category name
+        .attr('font-size', '12px')
+        .attr('fill', '#000');
+    });
+
+    // 8. Update positions on tick
+    function ticked() {
+      node
+        .attr('cx', d => d.x)
+        .attr('cy', d => d.y);
+
+      label
+        .attr('x', d => d.x)
+        .attr('y', d => d.y);
+    }
+
+    // 9. Tooltip setup
+    const tooltip = d3.select(tooltipRef.current)
+      .style('position', 'absolute')
+      .style('visibility', 'hidden')
+      .style('background-color', '#fff')
+      .style('border', '1px solid #ccc')
+      .style('padding', '5px')
+      .style('border-radius', '3px')
+      .style('font-size', '12px')
+      .style('pointer-events', 'none');
+
+      node.on('click', (event, d) => {
+        svg.selectAll('.expanded-bubble').remove();
+        d3.select(event.target).style('visibility', 'hidden');
+        label.style('visibility', 'hidden');
+      
+        const expandedBubble = svg.append('g')
+          .attr('class', 'expanded-bubble');
+      
+        const categoryColor = watercolorColors[bubbles.indexOf(d) % watercolorColors.length];
+        const brighterColor = d3.color(categoryColor).brighter(1);
+      
+        const expandedRadius = radiusScale(d.value) * 3;
+        const centerX = width / 2;
+        const centerY = height / 2;
+      
+        d3.select(event.target)
+          .attr('fill', brighterColor);
+      
+        // 🔁 Use actual postData
+        const categoryKey = d.category || d.data?.category || d.name; // use appropriate key
+        const placeholderTrends = postData[categoryKey] || [];
+
+      
+        const innerRadiusScale = d3.scaleSqrt()
+          .domain([0, d3.max(placeholderTrends, t => t.favorite_count)])
+          .range([5, radiusScale(d.value) / 2]);
+      
+        simulation
+          .force('x', d3.forceX(b => (b === d ? centerX : b.x > centerX ? centerX + expandedRadius : centerX - expandedRadius)).strength(0.5))
+          .force('y', d3.forceY(b => (b === d ? centerY : b.y > centerY ? centerY + expandedRadius : centerY - expandedRadius)).strength(0.5))
+          .alpha(1)
+          .restart();
+      
+        expandedBubble.append('circle')
+          .attr('cx', centerX)
+          .attr('cy', centerY)
+          .attr('r', expandedRadius)
+          .attr('fill', brighterColor)
+          .attr('stroke', '#333')
+          .attr('stroke-width', 1.5)
+          .style('opacity', 0.5);
+      
+        const innerSimulation = d3.forceSimulation(placeholderTrends)
+          .force('charge', d3.forceManyBody().strength(5))
+          .force('center', d3.forceCenter(centerX, centerY))
+          .force('collision', d3.forceCollide(t => innerRadiusScale(t.favorite_count) + 2))
+          .on('tick', () => {
+            innerNode
+              .attr('cx', t => t.x)
+              .attr('cy', t => t.y);
+            innerLabel
+              .attr('x', t => t.x)
+              .attr('y', t => t.y);
+          });
+      
+        const innerNode = expandedBubble.selectAll('circle.inner')
+          .data(placeholderTrends)
+          .enter()
+          .append('circle')
+          .attr('class', 'inner')
+          .attr('r', t => innerRadiusScale(t.favorite_count))
+          .attr('fill', (t, i) => watercolorColors[i % watercolorColors.length])
+          .attr('stroke', '#333')
+          .attr('stroke-width', 1.5)
+          .style('opacity', 0.8);
+      
+        const innerLabel = expandedBubble.selectAll('text.inner')
+          .data(placeholderTrends)
+          .enter()
+          .append('text')
+          .attr('class', 'inner')
+          .text(t => t.trend_name) // 👈 Display summary
+          .attr('text-anchor', 'middle')
+          .attr('alignment-baseline', 'middle')
+          .attr('font-size', '8px')
+          .style('pointer-events', 'none')
+          .style('fill', '#000');
+      
+        expandedBubble.append('text')
+          .attr('x', centerX)
+          .attr('y', centerY + expandedRadius + 20)
+          .attr('text-anchor', 'middle')
+          .attr('font-size', '16px')
+          .attr('fill', '#ff0000')
+          .style('cursor', 'pointer')
+          .text('Close')
+          .on('click', () => {
+            expandedBubble.remove();
+            d3.select(event.target)
+              .attr('fill', categoryColor);
+            simulation
+              .force('x', d3.forceX(width / 2).strength(0.05))
+              .force('y', d3.forceY(height / 2).strength(0.05))
+              .alpha(1)
+              .restart();
+            d3.select(event.target).style('visibility', 'visible');
+            label.style('visibility', 'visible');
+          });
+      });
+      
+    // Animation Effect
+    node.transition()
+      .duration(1000)
+      .attr('r', d => radiusScale(d.value));
+
+    node.on('mouseover', (event, d) => {
+      d3.select(event.target)
+        .transition()
+        .duration(200)
+        .attr('r', radiusScale(d.value) * 1.2); // Enlarge on hover
+    })
+    .on('mouseout', (event, d) => {
+      d3.select(event.target)
+        .transition()
+        .duration(200)
+        .attr('r', radiusScale(d.value)); // Reset size
+    });
+
+    const totalVolume = d3.sum(bubbles, d => d.value);
+    // Hover effects to show both volume and percentage
+    node
+    .on('mouseover', (event, d) => {
+      const percentage = ((d.value / totalVolume) * 100).toFixed(2);
+      tooltip.style('visibility', 'visible')
+        .text(`Category: ${d.name} - Volume: ${d.value} (${percentage}%)`)
+        .style('left', `${event.pageX + 10}px`)
+        .style('top', `${event.pageY + 10}px`)
+        .style('background-color', '#333')
+        .style('color', '#fff')
+        .style('padding', '10px')
+        .style('border-radius', '5px')
+        .style('box-shadow', '0px 4px 6px rgba(0, 0, 0, 0.1)');
+
+      d3.select(event.target)
+        .transition()
+        .duration(200)
+        .attr('r', radiusScale(d.value) * 1.2); // Enlarge on hover
+    })
+    .on('mouseout', (event, d) => {
+      tooltip.style('visibility', 'hidden')
+      .style('background-color', '#333')
+      .style('color', '#fff')
+      .style('padding', '10px')
+      .style('border-radius', '5px')
+      .style('box-shadow', '0px 4px 6px rgba(0, 0, 0, 0.1)');
+
+      d3.select(event.target)
+        .transition()
+        .duration(200)
+        .attr('r', radiusScale(d.value)); // Reset size
+    });
+  }, [data]);
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <h2 style={{ textAlign: 'center' }}>{chartTitle} Bubble Chart</h2>
+      <div
+        style={{
+          border: '2px solid #ccc', // Add a border
+          borderRadius: '10px', // Optional: rounded corners
+          padding: '10px', // Add padding inside the border
+          boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.1)', // Optional: shadow for better appearance
+          backgroundColor: '#f9f9f9', // Optional: background color
+        }}
+      >
+        <svg ref={svgRef} width={600} height={600} />
+      </div>
+      <div ref={tooltipRef}></div>
+    </div>
+  );
+};
+
+export default BubbleChart;

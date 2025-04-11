@@ -1,170 +1,361 @@
 import React, { useState, useEffect } from 'react';
+
 import TrendingCard from './TrendingCard';
 import '../styles/Dashboard.css';
-import { useParams } from 'react-router-dom';
+// do not import react router dom, it breaks everything
+import ChatAssistant from './ChatAssistant';
+import Graph from "./Graphs.jsx";
 
-function StatCard({ title, value, change }) {
-  const growth = value !== 0 ? ((change / value) * 100).toFixed(2) : 0;
-  const growthSymbol = change >= 0 ? "↑" : "↓";
+const Dashboard = ({ searchTerm, socialMedia, timePeriod, setTimePeriod,queryLimit}) => {
 
-  return (
-    <div className="stat-card">
-      <span>{title}</span>
-      <h3>{value.toLocaleString()}</h3>
-      <span className="growth">
-        {change.toLocaleString()} {growthSymbol} {Math.abs(growth)}%
-      </span>
-    </div>
-  );
-}
-
-
-const Dashboard = ({ searchTerm, socialMedia }) => {
-  let overview = [
-    {
-      "title": "Emergency Contact Videos",
-      "rating": 4,
-      "opportunity": "Brands can engage by encouraging users to share humorous 'emergency contact' videos featuring their products, fostering organic promotion.",
-      "risk": "Misinterpretation of the trend could lead to insensitivity, especially in serious contexts."
-    },
-    {
-      "title": "Nonchalant Elevator Entrances",
-      "rating": 3,
-      "opportunity": "Fashion brands can showcase apparel through smooth, stylish elevator entrances, aligning with the trend's cool aesthetic.",
-      "risk": "Overuse may render the content monotonous, reducing audience engagement."
-    },
-    {
-      "title": "Phone-Free February",
-      "rating": 5,
-      "opportunity": "Wellness brands can promote digital detox products and experiences, aligning with the movement towards reduced screen time.",
-      "risk": "Brands heavily reliant on digital engagement may see decreased interaction during this period."
-    },
-    {
-      "title": "AI-Powered Content Creation",
-      "rating": 5,
-      "opportunity": "Advertising firms can utilize AI to generate personalized content at scale, enhancing campaign efficiency and relevance.",
-      "risk": "Overreliance on AI may lead to a lack of human touch, potentially alienating audiences seeking authenticity."
-    },
-    {
-      "title": "Social Commerce Expansion",
-      "rating": 5,
-      "opportunity": "Brands can leverage in-app shopping features on platforms like TikTok and Instagram to streamline purchases and boost sales.",
-      "risk": "Consumer skepticism towards in-app purchases due to privacy concerns may hinder adoption."
-    },
-    {
-      "title": "Micro-Influencer Partnerships",
-      "rating": 4,
-      "opportunity": "Collaborating with micro-influencers allows brands to reach niche audiences with higher engagement rates at a lower cost.",
-      "risk": "Ensuring brand alignment and managing numerous partnerships can be resource-intensive."
-    },
-    {
-      "title": "Short-Form Video Dominance",
-      "rating": 5,
-      "opportunity": "Brands can create engaging, bite-sized content for platforms like TikTok and Instagram Reels to capture audience attention quickly.",
-      "risk": "The fast-paced nature of short-form content may lead to rapid content fatigue among audiences."
-    },
-    {
-      "title": "Sustainability and Social Responsibility",
-      "rating": 4,
-      "opportunity": "Brands showcasing genuine eco-friendly practices can attract environmentally conscious consumers.",
-      "risk": "Superficial or misleading claims (greenwashing) can lead to public backlash and damage credibility."
-    },
-    {
-      "title": "Live Social Media Shopping",
-      "rating": 4,
-      "opportunity": "Real-time product demonstrations can drive immediate purchases and enhance customer engagement.",
-      "risk": "Technical issues during live sessions can negatively impact user experience and brand perception."
-    },
-    {
-      "title": "Video Podcasts on YouTube",
-      "rating": 3,
-      "opportunity": "Brands can sponsor video podcasts to reach engaged audiences seeking in-depth content.",
-      "risk": "The oversaturation of podcasts may make it challenging for new entries to gain traction."
-    },
-    {
-      "title": "Fusion of Fashion and Food",
-      "rating": 4,
-      "opportunity": "Collaborations between fashion brands and eateries can create unique experiential marketing opportunities.",
-      "risk": "Misalignment between brand identities may confuse consumers and dilute brand messaging."
-    },
-    {
-      "title": "Decentralized Social Networks",
-      "rating": 3,
-      "opportunity": "Brands can explore emerging platforms that prioritize user control and privacy, appealing to tech-savvy audiences.",
-      "risk": "These platforms may have smaller user bases, limiting reach and impact."
-    },
-    {
-      "title": "Indie Sleaze Revival",
-      "rating": 3,
-      "opportunity": "Brands can tap into nostalgia by incorporating early 2000s aesthetics into their marketing campaigns.",
-      "risk": "The niche appeal may not resonate with broader audiences, limiting the trend's effectiveness."
-    },
-    {
-      "title": "Increased Focus on Mental Health",
-      "rating": 5,
-      "opportunity": "Brands promoting mental wellness can engage authentically with audiences by supporting mental health initiatives.",
-      "risk": "Insensitive or insincere approaches can lead to criticism and harm brand reputation."
-    },
-    {
-      "title": "User-Generated Content Emphasis",
-      "rating": 4,
-      "opportunity": "Encouraging customers to create content fosters community and authentic promotion.",
-      "risk": "Lack of control over user-generated content can lead to off-brand or negative associations."
-    }
+// state tracking for chatbox
+  const [openChat,setOpenChat] = useState(false);
+  const [trends, setTrends] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const trendsPerPage = 30; // Number of trends per page
+  const [offset, setOffset] = useState(0);
+  const [generalCategoryFilter, setGeneralCategoryFilter] = useState("");
+  const [safetyCategoryFilter, setSafetyCategoryFilter] = useState("");
+  const platforms = ["Twitter", "YouTube", "TikTok"];
+  const GENERAL_CATEGORIES = [
+    "Sports", "News", "Politics", "Games", "Entertainment",
+    "Fashion", "Music", "Comedy", "Meme", "Video", "Technology",
+    "Business", "Environmental Awareness", "Climate Change Concerns", "Other"
   ];
 
-  /* Fetches trending data from the backend and stores it in the trends state */
-  const [trends, setTrends] = useState([]);
-  useEffect(() => {
+  const SAFETY_CATEGORIES = [
+    "Adult & Explicit Sexual Content",
+    "Arms & Ammunition",
+    "Crime & Harmful Acts to Individuals and Society and Human Right Violations",
+    "Death Injury, or Military Conflict",
+    "Online Piracy",
+    "Hate Speech & Acts of Aggression",
+    "Obscenity and Profanity",
+    "Illegal Drugs/Tobacco/E-Cigarettes/Vaping/Alcohol",
+    "Spam or Harmful Content",
+    "Terrorism",
+    "Sensitive Social Issues",
+    "Environmental Misinformation",
+    "Eco-Terrorism",
+    "Other"
+  ];
+
+
     const fetchTrends = async () => {
+      if (!socialMedia) {
+        setError("Please select a social media platform.");
+        setLoading(false);
+        return;
+      }
+
+      setLoading(true);
+      setError(null);
       try {
-        console.log("fetching trends");
-        const response = await fetch('http://localhost:8000/get_trends/?platform=twitter');
+        let url = `http://localhost:8000/get_trends/?platform=${socialMedia}`;
+        if (timePeriod)
+          url += `&time_period=${timePeriod}`;
+        url += `&query_limit=${trendsPerPage}`;
+        url += `&offset=${offset}`;
+        if (generalCategoryFilter) {
+          url += `&category_filter=${encodeURIComponent(generalCategoryFilter)}`;
+        }
+        if (safetyCategoryFilter) {
+          url += `&safety_category_filter=${encodeURIComponent(safetyCategoryFilter)}`;
+        }
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+          const errorText = await response.text(); // Get error details
+          throw new Error(`Failed to fetch trends: ${errorText}`);
+        }
+
         const data = await response.json();
-        console.log("data", data);
-        console.log("data twitter", data.twitter);
         setTrends(data || []);
-        console.log("trends", trends)
       } catch (error) {
         console.error('Error fetching trends:', error);
+        setError(error.message);
+      } finally {
+        setLoading(false);
       }
     };
+  const fetch_all_trends = async () => {
+    setLoading(true);
+    setError(null);
+
+    let allTrends = [];
+
+    try {
+      const fetchPromises = platforms.map(async (plat) => {
+        let url = `http://localhost:8000/get_trends/?platform=${plat}`;
+        if (timePeriod) url += `&time_period=${timePeriod}`;
+        url += `&query_limit=10`;
+        url += `&offset=${offset}`;
+        if (generalCategoryFilter) {
+          url += `&category_filter=${encodeURIComponent(generalCategoryFilter)}`;
+        }
+        if (safetyCategoryFilter) {
+          url += `&safety_category_filter=${encodeURIComponent(safetyCategoryFilter)}`;
+        }
+
+        const response = await fetch(url);
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`Failed to fetch trends for ${plat}: ${errorText}`);
+        }
+
+        const data = await response.json();
+
+        // ✅ Add platform info to each trend object
+        const trendsWithPlatform = data.map(trend => ({
+          ...trend,
+          platform: plat,
+        }));
+
+        allTrends = [...allTrends, ...trendsWithPlatform];
+      });
+
+      await Promise.all(fetchPromises);
+
+      setTrends(allTrends); // Set the fetched trends into state
+    } catch (error) {
+      console.error('Error in fetching all trends:', error);
+      setError("An error occurred while fetching all trends.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetch_all_trends();
+  }, [timePeriod, queryLimit, offset, generalCategoryFilter, safetyCategoryFilter]);
+  useEffect(() => {
     fetchTrends();
-  }, []);
-
-  /* Filters the trends array to include only trends whose title contains the search term */
-  const filteredTrends = trends.filter(trend => trend.title.toLowerCase().includes(searchTerm.toLowerCase()));
-
-  return (
-    <div className="dashboard">
-      {socialMedia == null ? (
-        <h1>Hi Group 20!</h1>
-      ) : (
-        <h1>{socialMedia}</h1>
-      )}
+  }, [socialMedia, timePeriod, queryLimit, offset,generalCategoryFilter,safetyCategoryFilter]);
 
 
-
-      <div className="trending-posts">
-        <h2>Trending Posts</h2>
-        <select>
-          <option>Daily</option>
-          <option>Monthly</option>
-          <option>Yearly</option>
-        </select>
-      </div>
-      <div className="stats">
-        <StatCard title = "Views" value={150000} change={28000}></StatCard>
-        <StatCard title = "Likes" value={12445} change={1020}></StatCard>
-        <StatCard title = "Clicks" value={1800} change={100}></StatCard>
-      </div>
-      <div className="trending-cards">
-        {filteredTrends.map((trend, index) => (
-          <TrendingCard key={index} {...trend} searchTerm={searchTerm} />
-        ))}
-      </div>
-    </div>
+  const filteredTrends = trends.filter(trend =>
+      trend.trend_name.toLowerCase().includes(searchTerm.toLowerCase())  // Use trend_name instead of title
   );
-};
+
+  // Pagination handlers
+  const handleNextPage = () => {
+    if (filteredTrends.length >= trendsPerPage) {
+      setCurrentPage((prev) => prev + 1);
+      setOffset((prev) => prev + trendsPerPage);
+    }
+  };
+
+  const handlePreviousPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage((prev) => prev - 1);
+      setOffset((prev) => prev - trendsPerPage);
+    }
+  };
+  useEffect(() => {
+    setCurrentPage(1);
+    setOffset(0);
+  }, [generalCategoryFilter, safetyCategoryFilter]);
+
+  const [safetyCategories, setSafetyCategories] = useState([]);
+  const [trendCategories, settrendCategories] = useState([]);
+  const groupByPlatform = (trends) => {
+    return trends.reduce((acc, trend) => {
+      const platform = trend["platform"] || 'Unknown';
+      if (!acc[platform]) acc[platform] = [];
+      acc[platform].push(trend);
+      return acc;
+    }, {});
+  };
+
+  const groupedTrends = groupByPlatform(trends);
+  return (
+      <div className="dashboard">
+        {socialMedia == null || !platforms.includes(socialMedia) ? (
+            <>
+              <h1>Top Trends Overview</h1>
+              <div className="trending-posts">
+                <h2>Trending Posts</h2>
+                <select value={timePeriod} onChange={(e) => setTimePeriod(e.target.value)}>
+                  <option value="daily">Daily</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                  <option value="yearly">Yearly</option>
+                </select>
+                <select
+                    value={generalCategoryFilter}
+                    onChange={(e) => setGeneralCategoryFilter(e.target.value)}
+                >
+                  <option value="">View Trends by Category</option>
+                  {GENERAL_CATEGORIES.map((cat) => (
+                      <option key={cat} value={cat}>{cat}</option>
+                  ))}
+                </select>
+
+                <select
+                    value={safetyCategoryFilter}
+                    onChange={(e) => setSafetyCategoryFilter(e.target.value)}
+                >
+                  <option value="">View trends by Safety Category</option>
+                  {SAFETY_CATEGORIES.map((cat) => (
+                      <option key={cat} value={cat}>{cat}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="graph-section">
+                <Graph label={'Trending Posts'}
+                       socialMedia={socialMedia}
+                       dataType="Trending Posts"
+                       queryLimit={queryLimit}
+
+
+                />
+                <Graph label={'Trending Categories'}
+                       socialMedia={socialMedia}
+                       dataType="Categories"
+                       queryLimit={queryLimit}
+                       chartTitle="Trending Categories"
+
+
+                />
+                <Graph label={'Trending Safety Categories'}
+                       socialMedia={socialMedia}
+                       dataType="Safety Categories"
+                       queryLimit={queryLimit}
+                       chartTitle="Safety Categories"
+                />
+
+              </div>
+              {Object.keys(groupedTrends).map((platform) => (
+
+                  <div key={platform}>
+                    <h3>{platform}</h3> {/* Display the platform name */}
+                    <div className="trending-cards">
+                      {groupedTrends[platform].map((trend) => (
+                          <TrendingCard
+                              key={trend.trend_id}
+                              trend_id={trend.trend_id}
+                              trend_name={trend.trend_name}
+                              opportunity={trend.opportunity}
+                              risk={trend.risk}
+                              sentiment={trend.sentiment}
+                              branding_strategy={trend.branding_strategy || ''}
+                              categories={trend.categories}
+                              safety_categories={trend.safety_categories || []}
+                              urls={trend.urls}
+                              created_at={trend.created_at}
+                              summary={trend.summary}
+                              searchTerm={searchTerm}
+                          />
+                      ))}
+                    </div>
+                  </div>
+
+              ))}
+
+
+            </>
+
+        ) : (<> <h1>{socialMedia}</h1>
+
+              <div className="trending-posts">
+                <h2>Trending Posts</h2>
+                <select value={timePeriod} onChange={(e) => setTimePeriod(e.target.value)}>
+                  <option value="daily">Daily</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                  <option value="yearly">Yearly</option>
+                </select>
+                <select
+                    value={generalCategoryFilter}
+                    onChange={(e) => setGeneralCategoryFilter(e.target.value)}
+                >
+                  <option value="">View Trends by Category</option>
+                  {GENERAL_CATEGORIES.map((cat) => (
+                      <option key={cat} value={cat}>{cat}</option>
+                  ))}
+                </select>
+
+                <select
+                    value={safetyCategoryFilter}
+                    onChange={(e) => setSafetyCategoryFilter(e.target.value)}
+                >
+                <option value="">View trends by Safety Category</option>
+                  {SAFETY_CATEGORIES.map((cat) => (
+                      <option key={cat} value={cat}>{cat}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="graph-section">
+                <Graph label={'Trending Posts'}
+                       socialMedia={socialMedia}
+                       dataType="Trending Posts"
+                       queryLimit={queryLimit}
+
+
+                />
+                <Graph label={'Trending Categories'}
+                       socialMedia={socialMedia}
+                       dataType="Categories"
+                       queryLimit={queryLimit}
+                       chartTitle="Trending Categories"
+
+
+                />
+                <Graph label={'Trending Safety Categories'}
+                       socialMedia={socialMedia}
+                       dataType="Safety Categories"
+                       queryLimit={queryLimit}
+                       chartTitle="Safety Categories"
+                />
+
+              </div>
+              <div className="trending-cards">
+
+                {filteredTrends.map((trend, index) => (
+                    <TrendingCard
+                        key={trend.trend_id}
+                        trend_id={trend.trend_id}
+                        trend_name={trend.trend_name}
+                        opportunity={trend.opportunity}
+                        risk={trend.risk}
+                        sentiment={trend.sentiment}
+                        branding_strategy={trend.branding_strategy || ''}
+                        categories={trend.categories}
+                        safety_categories={trend.safety_categories || []}
+                        urls={trend.urls}
+                        created_at={trend.created_at}
+                        summary={trend.summary}
+                        searchTerm={searchTerm}
+                    />
+                ))}
+              </div>
+
+              {/* Pagination Controls */}
+              <div className="pagination-controls">
+                <button onClick={handlePreviousPage} disabled={currentPage === 1}>
+                  Previous
+                </button>
+                <span>Page {currentPage}</span>
+                <button onClick={handleNextPage} disabled={filteredTrends.length < trendsPerPage}>
+                  Next
+                </button>
+              </div>
+
+              {/* Assistant Button */}
+              <div className='assistant-box' onClick={() => setOpenChat(prev => !prev)}>
+                <p className="assistant-text">
+                  {openChat ? 'X' : 'TS'}
+                </p>
+              </div>
+
+              {openChat && <ChatAssistant />}
+            </>
+        )}
+      </div>
+  );
+}
 
 export default Dashboard;

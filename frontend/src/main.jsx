@@ -8,8 +8,7 @@ import NotFoundPage from './components/NotFoundPage.jsx';
 import SocialMedia from './components/SocialMedia.jsx';
 
 
-
-// Define your routes (even if just for the main page for now)
+// Define your routes here
 const router = createBrowserRouter([
   {
     path: "/",
@@ -29,7 +28,7 @@ const router = createBrowserRouter([
 ]);
 
 
-
+// Render the application
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <RouterProvider router={router} />

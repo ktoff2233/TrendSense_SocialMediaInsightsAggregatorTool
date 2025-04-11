@@ -72,5 +72,5 @@ class TestAIModel(TestCase):
 
         assert model1.top_k != model2.top_k
 
-if __name__ == '__main__':
-    unittest.main()
+# if __name__ == '__main__':
+#     unittest.main()

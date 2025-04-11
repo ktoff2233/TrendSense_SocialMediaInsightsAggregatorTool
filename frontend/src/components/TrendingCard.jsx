@@ -1,48 +1,83 @@
-import React from 'react';
+import React, { useState } from 'react';
 import '../styles/TrendingCard.css';
+import '../styles/Modal.css';
+import Popup from './Popup';
 
-const TrendingCard = ({ title, rating, opportunity, risk, searchTerm, onClick }) => {
-    
+export const TrendingCard = ({ trend_id, trend_name, opportunity, risk, searchTerm, sentiment, branding_strategy,categories, safety_categories = [], urls=[], created_at, summary}) => {
+
   // Function to highlight the search term in the title
   const highlightSearchTerm = (text) => {
     if (!searchTerm) return text;
     const parts = text.split(new RegExp(`(${searchTerm})`, 'gi'));
     return parts.map((part, index) =>
-      part.toLowerCase() === searchTerm.toLowerCase() ? (
-        <span key={index} style={{ backgroundColor: 'lightgrey', fontSize: 'inherit'}}>{part}</span> // Highlight the matching part
-      ) : (
-        part
-      )
+        part.toLowerCase() === searchTerm.toLowerCase() ? (
+            <span key={index} style={{ backgroundColor: 'lightgrey', fontSize: 'inherit' }}>{part}</span>
+        ) : (
+            part
+        )
     );
   };
 
+  // pop up modal when a trending card is clicked
+  const [modal, setModal] = useState(false);
+  const trendId = [trend_id]
+  const toggleModal = () => { setModal(!modal); };
+  const handleCardClick = () => {
+    toggleModal();
+  };
+
+
   return (
-    <div className="trending-card" onClick={() => onClick({ title, rating, opportunity, risk })}>
-      <div className="card-header">
-        <span>Global Trending</span>
-        <h3>{highlightSearchTerm(title)}</h3>
-        <div className="rating">
-          {[...Array(5)].map((_, i) => (
-            <span key={i} className={i < rating ? 'star filled' : 'star'}>★</span>
-          ))}
+      <>
+        <div className="trending-card" onClick={handleCardClick}>
+          <div className="card-header">
+            <span> {created_at} </span>
+            <h3>{highlightSearchTerm(trend_name)}</h3>
+          </div>
+
+          <div className="card-content">
+            {/* Display multiple categories */}
+            <div className="categories">
+              {categories.map((cat, index) => (
+                  <button key={index} className="category">{cat}</button>
+              ))}
+            </div>
+            {/* Display safety categories in red */}
+            <div className="safety-categories">
+              {safety_categories.map((safetyCat, index) => (
+                  <button key={index} className="safety-category">{safetyCat}</button>
+              ))}
+            </div>
+
+          </div>
+
         </div>
-      </div>
-      <div className="card-content">
-        <div className="opportunity">
-          <h4 style={{ color: 'green' }}>Opportunity:</h4>
-          <p>{opportunity}</p>
-        </div>
-        <div className="risk">
-          <h4 style={{ color: 'red' }}>Risk:</h4>
-          <p>{risk}</p>
-        </div>
-        <button className="create-post-btn"
-                onClick={() => window.open("https://x.com", "_blank")}>
-          Create Post
-        </button>
-      </div>
-    </div>
+
+
+        {modal && (
+            <div className='modal'>
+              <div className="overlay"></div>
+              <div className='modal-content'>
+
+                <Popup
+                    trend_id={trend_id}
+                    trend_name={trend_name}
+                    opportunity={opportunity}
+                    risk={risk}
+                    urls={urls}
+                    created_at={created_at}
+                    summary={summary}
+                    sentiment={sentiment}
+                    branding_strategy={branding_strategy}
+                    trendId={trendId}
+                />
+
+                <button className="close-modal" onClick={toggleModal}>×</button>
+              </div>
+            </div>
+        )}
+      </>
   );
 };
 
-export default TrendingCard
+export default TrendingCard;

@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
-import Sidebar from './Sidebar';
 import Header from './Header';
 import Dashboard from './Dashboard';
-import {useParams} from 'react-router-dom';
 
 import '../styles/Sidebar.css';
 import '../styles/Header.css';
@@ -11,7 +9,6 @@ import '../styles/index.css';
 
 function TrendingPage() {
   const [searchTerm, setSearchTerm] = useState('');
-  const params = useParams();
   return (
     <div className='app'>
         <main>

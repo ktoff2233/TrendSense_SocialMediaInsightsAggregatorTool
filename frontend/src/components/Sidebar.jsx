@@ -5,28 +5,25 @@ import { NavLink} from 'react-router-dom';
 import twitterIcon from '../images/twitter-icon.png';
 import tiktokIcon from '../images/tiktok-icon.png';
 import youtubeIcon from '../images/youtube-icon.png';
-import instagramIcon from '../images/instagram-icon.png';
 
 
 const Sidebar = () => {
+
   const socialMedias = [
     { name: 'Twitter', icon: twitterIcon },
-    { name: 'Tiktok', icon: tiktokIcon },
-    { name: 'Youtube', icon: youtubeIcon },
-    { name: 'Instagram', icon: instagramIcon }
+    { name: 'TikTok', icon: tiktokIcon },
+    { name: 'YouTube', icon: youtubeIcon },
   ];
 
   return (
     <aside className="sidebar">
+      {/* logo homepage button */}
       <div className="logo">
         <NavLink to='/'><img src={logo} alt="TrendSenseLogo" /></NavLink>
       </div>
 
       <nav>{/* side bar part with links */}
       <NavLink to='/Trending'>Overview</NavLink>
-        <a href="#">Tasks</a>
-        <a href="#">Team</a>
-        <a href="#">Messages</a>
         <div className="trending-section">
           <span>Trending</span>
           {socialMedias.map(({ name, icon }) => (
@@ -36,7 +33,7 @@ const Sidebar = () => {
           ))
           }
         </div>
-        {/* Add More*/}
+        {/* Add More Sidebar buttons*/}
       </nav>
     </aside>
   )

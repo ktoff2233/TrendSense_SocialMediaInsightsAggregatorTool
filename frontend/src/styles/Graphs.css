@@ -1,0 +1,49 @@
+.graphs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Styling the Graph card */
+.graph-wrapper {
+  margin: 20px; 
+  width: 300px; 
+  display: flex;
+  flex-direction: column; 
+  align-items: stretch;
+  background-color: #f9f9f9;
+  border-radius: 8px; 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+  padding: 50px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #078907;
+  text-align: center; 
+  height: 40px; 
+  align-items: center;
+  justify-content: center; 
+  margin-bottom: 30px;
+}
+
+.graph {
+  height: 165px;
+  width: 100%;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.graph:hover {
+  cursor: pointer;
+  transform: scale(1.05);
+}
+
+.graph-section {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 30px;
+}
