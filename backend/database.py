@@ -40,7 +40,7 @@ def get_db_session():
         db.close()
 
 
-def init_categories(db: Session):
+def init_general_categories(db: Session):
     """
     Initializes predefined categories in the database if they do not already exist.
 
@@ -144,7 +144,7 @@ def init_platforms(db: Session):
 def create_db():
     Base.metadata.drop_all(bind=engine)
     init_db()
-    init_categories(next(get_db()))
+    init_general_categories(next(get_db()))
     init_safety_categories(next(get_db()))
     init_platforms(next(get_db()))
 
@@ -298,12 +298,12 @@ def insert_trend_url(db: Session, trend_id: int, url: str):
         print(f"Unexpected error: {str(e)}")
 
 
-def insert_twitter_trend_data(db: Session, trend_id: int, tweet_name: str, favourite_count: int, reply_count: int,
+def insert_twitter_trend_data(db: Session, trend_id: int, trend_name: str, favourite_count: int, reply_count: int,
                               retweet_count: int, tweet_language: str):
     try:
         twitter_trend_data = TwitterTrendData(
             trend_id=trend_id,
-            tweet_name=tweet_name,
+            trend_name=trend_name,
             favourite_count=favourite_count,
             reply_count=reply_count,
             retweet_count=retweet_count,
@@ -341,8 +341,8 @@ def get_trends_by_platform_date(db: Session, start_date, end_date, platform_name
             GROUP_CONCAT(DISTINCT tu.trend_url) AS trend_urls
             FROM AITrendResponses t
             JOIN Platforms p ON t.platform_id = p.platform_id
-            JOIN TrendCategories tc ON t.trend_id = tc.trend_id
-            JOIN Categories c ON tc.category_id = c.category_id
+            JOIN GeneralTrendCategories tc ON t.trend_id = tc.trend_id
+            JOIN GeneralCategories c ON tc.category_id = c.category_id
             JOIN SafetyTrendCategories tsc ON t.trend_id = tsc.trend_id
             JOIN SafetyCategories sc ON tsc.safety_category_id = sc.safety_category_id
             LEFT JOIN TrendUrls tu ON t.trend_id = tu.trend_id
@@ -589,8 +589,8 @@ def get_all_trend_categories(db: Session, start_date, end_date, platform_name: s
             SELECT 
                 tc.trend_id,
                 GROUP_CONCAT(DISTINCT c.category_name) AS categories
-            FROM TrendCategories tc
-            JOIN Categories c ON tc.category_id = c.category_id
+            FROM GeneralTrendCategories tc
+            JOIN GeneralCategories c ON tc.category_id = c.category_id
             JOIN AITrendResponses ait ON tc.trend_id = ait.trend_id
             JOIN Platforms p ON ait.platform_id = p.platform_id
             WHERE ait.created_at BETWEEN :start_date AND :end_date
@@ -660,8 +660,8 @@ def get_trend_by_id(db: Session, trend_id: int):
             GROUP_CONCAT(DISTINCT sc.safety_category_name) AS safety_categories,
             GROUP_CONCAT(DISTINCT tu.trend_url) AS trend_urls
             FROM AITrendResponses t
-            LEFT JOIN TrendCategories tc ON t.trend_id = tc.trend_id
-            LEFT JOIN Categories c ON tc.category_id = c.category_id
+            LEFT JOIN GeneralTrendCategories tc ON t.trend_id = tc.trend_id
+            LEFT JOIN GeneralCategories c ON tc.category_id = c.category_id
             LEFT JOIN SafetyTrendCategories tsc ON t.trend_id = tsc.trend_id
             LEFT JOIN SafetyCategories sc ON tsc.safety_category_id = sc.safety_category_id
             LEFT JOIN TrendUrls tu ON t.trend_id = tu.trend_id

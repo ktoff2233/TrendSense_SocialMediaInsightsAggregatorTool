@@ -18,7 +18,7 @@ class Platform(Base):
 
 # Stores the ids for each category
 class GeneralCategory(Base):
-    __tablename__ = 'Categories'
+    __tablename__ = 'GeneralCategories'
 
     category_id = Column(Integer, primary_key=True, autoincrement=True)
     category_name = Column(String(255), unique=True, nullable=False)
@@ -71,10 +71,10 @@ class SafetyTrendCategory(Base):
 
 
 class GeneralTrendCategory(Base):
-    __tablename__ = 'TrendCategories'
+    __tablename__ = 'GeneralTrendCategories'
 
     trend_id = Column(Integer, ForeignKey('AITrendResponses.trend_id'), primary_key=True)
-    category_id = Column(Integer, ForeignKey('Categories.category_id'), primary_key=True)
+    category_id = Column(Integer, ForeignKey('GeneralCategories.category_id'), primary_key=True)
 
     trend = relationship("AITrendResponse", back_populates="trend_categories")
     category = relationship("GeneralCategory", back_populates="trend_categories")
@@ -102,7 +102,7 @@ class TwitterTrendData(Base):
 
     trend_id = Column(Integer, ForeignKey('AITrendResponses.trend_id'), nullable=False)
     twitter_post_id = Column(Integer, primary_key=True, autoincrement=True)
-    tweet_name = Column(String(100))
+    trend_name = Column(String(100))
     favourite_count = Column(Integer, default=0)
     reply_count = Column(Integer, default=0)
     retweet_count = Column(Integer, default=0)

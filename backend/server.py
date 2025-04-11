@@ -1,4 +1,5 @@
 import sys, os, json, calendar
+from datetime import datetime, timedelta
 from pprint import pprint
 from typing import List
 from fastapi import FastAPI, HTTPException, Query, Depends
@@ -363,7 +364,7 @@ def insert_twitter_data(trend_limit: int = 5, tweet_limit: int = 12, media_limit
                 insert_twitter_trend_data(
                     next(get_db()),
                     trend_id=trend_id,
-                    tweet_name=trend["name"],
+                    trend_name=trend["name"],
                     favourite_count=post["favorite_count"],
                     reply_count=post["reply_count"],
                     retweet_count=post["retweet_count"],
@@ -384,7 +385,7 @@ def insert_youtube_data(limit: int = 15):
                 print("Skipped video, too long (> 30 mins)")
                 continue
             prompts = [video["keywords"], video["url"]]
-            trend_id, safety_categories, general_categories = generate_and_insert_ai_summary(prompt=prompts, platform=2)
+            trend_id, safety_categories, general_categories = generate_and_insert_ai_summary(prompt=prompts, platform_id=2)
             if not trend_id:
                 print("Failed to insert the trend.")
                 continue
@@ -413,7 +414,7 @@ def insert_tiktok_data():
             tiktok.add_comments(vid_id=video["id"], count=30)
             pprint(video)
             prompts = [video["desc"], video["url"], video["comments"]]
-            trend_id, safety_categories, general_categories = generate_and_insert_ai_summary(prompt=prompts, platform=3)
+            trend_id, safety_categories, general_categories = generate_and_insert_ai_summary(prompt=prompts, platform_id=3)
             if not trend_id:
                 print("Failed to insert the trend.")
                 continue
