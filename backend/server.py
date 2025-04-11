@@ -133,11 +133,9 @@ def get_twitter_data(query_limit: int = 50,
         trends = get_twitter_trend_data(db, start_date, end_date, int(query_limit))
         if not trends:
             return []
-        #print("Trends are", trends)
         # Process results into structured response
         trend_list = []
         for trend in trends:
-            trend_post_volume = get_tweet_volume_by_trend_id(db, trend[0])
             trend_dict = {
                 "trend_id": trend[0],
                 "tweet_name": trend[1],
@@ -146,7 +144,6 @@ def get_twitter_data(query_limit: int = 50,
                 "retweet_count": trend[4],
                 "tweet_language": trend[5],
                 "tweet_creation_date": trend[6],
-                "tweet_post_volume": trend_post_volume,
             }
             trend_list.append(trend_dict)
         return trend_list
@@ -321,7 +318,14 @@ def extract_trend_data(aiSummaryList):
 
     return extracted_data
 
-def insert_categories(trend_id: int, safety_categories: list, general_categories: list):
+def insert_categories(trend_id: int, safety_categories: list, general_categories: list) -> None:
+    """
+    Insert given safety and general categories into the database
+    :param trend_id: Trend ID
+    :param safety_categories: Safety Categories
+    :param general_categories: General Categories
+    :return: None
+    """
     for gen_category in general_categories:
         gen_cat_id = get_category_id(next(get_db()), gen_category)
         with get_db_session() as db:
@@ -331,7 +335,7 @@ def insert_categories(trend_id: int, safety_categories: list, general_categories
         with get_db_session() as db:
             insert_trend_safety_category(db, trend_id, safe_cat_id)
 
-def insert_twitter_data(trend_limit: int = 5, tweet_limit: int = 12, media_limit: int = 2):
+def insert_twitter_data(trend_limit: int = 5, tweet_limit: int = 12, media_limit: int = 2) -> None:
     try:
         twitter_api = TwitterAPI()
         # Return data from scraping side
@@ -364,8 +368,6 @@ def insert_twitter_data(trend_limit: int = 5, tweet_limit: int = 12, media_limit
                     reply_count=post["reply_count"],
                     retweet_count=post["retweet_count"],
                     tweet_language=post["lang"])
-            tweet_volume = trend["tweet_volume"]
-            insert_twitter_post_volume(next(get_db()), trend_id, tweet_volume if tweet_volume else 0)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -377,9 +379,9 @@ def insert_youtube_data(limit: int = 15):
         yt_api.download_trending_videos_data()
         for videoId in yt_api.trending_video_ids:
             video = yt_api.get_video_data(videoId)
-            # 30min video limit
+            # 30 mins video limit
             if video["length_secs"] > 1800:
-                print("Skipped video, too long (>30mins)")
+                print("Skipped video, too long (> 30 mins)")
                 continue
             prompts = [video["keywords"], video["url"]]
             trend_id, safety_categories, general_categories = generate_and_insert_ai_summary(prompt=prompts, platform=2)

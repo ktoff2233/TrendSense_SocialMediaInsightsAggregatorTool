@@ -326,32 +326,13 @@ def insert_twitter_trend_data(db: Session, trend_id: int, tweet_name: str, favou
         print(f"Unexpected error: {str(e)}")
 
 
-def insert_twitter_post_volume(db: Session, trend_id: int, tweet_volume: int):
-    try:
-        twitter_post_volume = TwitterPostVolume(
-            trend_id=trend_id,
-            tweet_volume=tweet_volume
-        )
-
-        db.add(twitter_post_volume)
-        db.commit()
-
-    except SQLAlchemyError as e:
-        db.rollback()
-        print(f"Error during database operation: {str(e)}")
-    except Exception as e:
-        db.rollback()
-        print(f"Unexpected error: {str(e)}")
-
-
-#Get content
 def get_trends_by_platform_date(db: Session, start_date, end_date, platform_name: str, query_limit: int = 50,
                                 offset: int = 0,category_filter = None,safety_category_filter:str = None):
     try:
         start_date_format = start_date.strftime('%Y-%m-%d')
         end_date_format = end_date.strftime('%Y-%m-%d')
         if platform_name.lower() == "twitter":
-            order_by_clause = "ORDER BY tpv.tweet_volume DESC"
+            order_by_clause = "ORDER BY ttd.favourite_count DESC"
         elif platform_name.lower() == "youtube":
             order_by_clause = "ORDER BY ytd.view_count DESC"
         elif platform_name.lower() == "tiktok":
@@ -371,7 +352,7 @@ def get_trends_by_platform_date(db: Session, start_date, end_date, platform_name
             JOIN SafetyTrendCategories tsc ON t.trend_id = tsc.trend_id
             JOIN SafetyCategories sc ON tsc.safety_category_id = sc.safety_category_id
             LEFT JOIN TrendUrls tu ON t.trend_id = tu.trend_id
-            LEFT JOIN TwitterPostsVolume tpv ON t.trend_id = tpv.trend_id
+            LEFT JOIN TwitterTrendsData ttd ON t.trend_id = ttd.trend_id
             LEFT JOIN YoutubeTrendsData ytd ON t.trend_id = ytd.trend_id
             LEFT JOIN TikTokVideoData tv ON t.trend_id = tv.trend_id
             WHERE p.platform_name = :platform_name AND t.created_at BETWEEN :start_date AND :end_date
@@ -576,20 +557,6 @@ def get_safety_category_id(db: Session, safety_category_name: str):
         print(f"Unexpected error: {str(e)}")
 
 
-def get_twitter_post_volume(db: Session, trend_id: int):
-    try:
-        twitter_post_volume = db.query(TwitterPostVolume).filter(TwitterPostVolume.trend_id == trend_id).first()
-
-        if twitter_post_volume:
-            return twitter_post_volume.tweet_volume
-        else:
-            return None
-    except SQLAlchemyError as e:
-        print(f"Error during database operation: {str(e)}")
-    except Exception as e:
-        print(f"Unexpected error: {str(e)}")
-
-
 def get_all_platforms(db: Session):
     try:
         platforms = db.query(Platform).all()
@@ -718,16 +685,3 @@ def get_trend_by_id(db: Session, trend_id: int):
     except Exception as e:
         print(f"Unexpected error: {str(e)}")
         return None
-
-def get_tweet_volume_by_trend_id(db: Session, trend_id: int) -> int:
-    try:
-        volume_record = db.query(TwitterPostVolume).filter(TwitterPostVolume.trend_id == trend_id).first()
-        return volume_record.tweet_volume if volume_record else 0
-    except SQLAlchemyError as e:
-        print(f"Database error: {e}")
-        return 0
-    except Exception as e:
-        print(f"Unexpected error: {e}")
-        return 0
-
-    # for i in range(12,16):

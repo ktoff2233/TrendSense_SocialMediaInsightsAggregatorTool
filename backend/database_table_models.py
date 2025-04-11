@@ -58,7 +58,6 @@ class AITrendResponse(Base):
     youtube_trend_data = relationship("YoutubeTrendData", uselist=False, back_populates="trend")
     tiktok_video_data = relationship("TikTokVideoData", uselist=False, back_populates="trend")
     twitter_trend_data = relationship("TwitterTrendData", uselist=False, back_populates="trend")
-    twitter_post_volume = relationship("TwitterPostVolume", uselist=False, back_populates="trend")
     trend_urls = relationship("TrendUrl", back_populates="trend", cascade="all, delete-orphan")
 
 
@@ -111,15 +110,6 @@ class TwitterTrendData(Base):
     tweet_language = Column(String(20))
 
     trend = relationship("AITrendResponse", back_populates="twitter_trend_data")
-
-
-class TwitterPostVolume(Base):
-    __tablename__ = 'TwitterPostsVolume'
-
-    trend_id = Column(Integer, ForeignKey('AITrendResponses.trend_id'), primary_key=True)
-    tweet_volume = Column(Integer, default=0)
-
-    trend = relationship("AITrendResponse", back_populates="twitter_post_volume")
 
 
 class TrendUrl(Base):
