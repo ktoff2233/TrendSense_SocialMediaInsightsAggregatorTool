@@ -27,7 +27,7 @@ local_storage = localStoragePy("TrendSense", "json")
 # Initialize AI Model and Twitter API
 ai_model = text_analysis.AIModel()
 
-origins = ["http://localhost:5173", "http://localhost:5175", "*"]
+origins = ["http://localhost:5173", "http://localhost:5175"] # Check what you're frontend url is and add it in, if required removed current origins
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -36,9 +36,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
 
 #---------------------------------------------------------------
@@ -467,23 +464,13 @@ def generate_and_insert_ai_summary(prompt: list, platform_id: int, name: str = "
 # Scheduler Configuration
 # ---------------------------------------------------------------
 # Configure Scheduler for periodic database updates
-# scheduler = BackgroundScheduler()
-# update_times = [6, 8, 12, 23]
-# for hour in update_times:
-#     scheduler.add_job(insert_youtube_data, 'cron', hour=hour)
-#     scheduler.add_job(insert_twitter_data, 'cron', hour=hour)
-#     scheduler.add_job(insert_tiktok_data, 'cron', hour=hour)
-# scheduler.start()
+scheduler = BackgroundScheduler()
+update_times = [6, 8, 12, 23]
+for hour in update_times:
+    scheduler.add_job(insert_youtube_data, 'cron', hour=hour)
+    scheduler.add_job(insert_twitter_data, 'cron', hour=hour)
+    scheduler.add_job(insert_tiktok_data, 'cron', hour=hour)
+scheduler.start()
 
 # ---------------------------------------------------------------
 # ---------------------------------------------------------------
-# start_date = datetime.now() - timedelta(days=10)
-# print(start_date)
-# end_date = datetime.now()
-# trends = get_trends("Twitter",10,"weekly")
-# print(trends)
-# print(f"Raw database trends: {trends}")  # Debugging lin
-# # print(get_twitter_data(time_period="monthly"))
-# start_date = datetime.now() - timedelta(days=30)
-# end_date = datetime.now()
-# print(get_trend_safety_categories(time_period="monthly"))
